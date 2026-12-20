@@ -2,7 +2,6 @@ import { useFrame, useThree } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
 import { useEffect, useMemo, useRef, type ReactNode } from "react";
 import * as THREE from "three";
-import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import { LazyCanvas } from "./LazyCanvas";
 import { createFighter } from "@/lib/figure/fighter";
 import { blend, solve, type FigurePose, type V3 } from "@/lib/figure/solver";
@@ -34,7 +33,7 @@ function Actor({ pasos, indice, repeticion, reproduciendo, velocidad, onFin, bel
   const oscuro = !useLightTheme();
   const fighter = useMemo(() => createFighter(beltColor, { oscuro, dan }), [beltColor, oscuro, dan]);
   useEffect(() => () => fighter.dispose(), [fighter]);
-  const controls = useThree((state) => state.controls) as OrbitControlsImpl | null;
+  const controls = useThree((state) => state.controls) as { target: THREE.Vector3 } | null;
   const camera = useThree((state) => state.camera);
   const onda = useRef<THREE.Mesh>(null);
   const estado = useRef({
