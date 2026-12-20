@@ -1,15 +1,7 @@
 import hero from "@/assets/hero.jpg";
-import { grados, principios } from "@/data/home";
-import type { CSSProperties, PointerEvent } from "react";
-
-const beltStages = [
-  "Inicio",
-  "Raíz",
-  "Crecimiento",
-  "Altura",
-  "Control",
-  "Madurez",
-];
+import { BeltJourney } from "@/components/taekwondo/BeltJourney";
+import { principios } from "@/data/home";
+import type { PointerEvent } from "react";
 
 export function HomeHeroSection() {
   function tiltHeadline(event: PointerEvent<HTMLElement>) {
@@ -228,42 +220,7 @@ export function HomeBeltsSection() {
             Avanzar es volver a lo esencial con más control.
           </p>
         </div>
-        <ol
-          className="home-belt-track mt-16 grid grid-cols-6"
-          aria-label="Progresión de cinturones de Taekwondo"
-        >
-          {grados.map((grade, index) => (
-            <li
-              key={grade.c}
-              className="home-belt group relative flex min-w-0 flex-col items-center text-center"
-              style={
-                {
-                  "--belt-color": grade.hex,
-                  "--belt-node-size": "clamp(4.75rem, 6.5vw, 5.75rem)",
-                } as CSSProperties
-              }
-            >
-              <span className="home-belt__node">
-                <span className="home-belt__disc" />
-              </span>
-              <span className="mt-5 font-display text-sm uppercase sm:text-base">
-                {grade.c}
-              </span>
-              <span className="mt-1 text-xs text-muted-foreground">
-                {beltStages[index]}
-              </span>
-              <span className="mt-2 text-[0.65rem] text-muted-foreground/80">
-                {grade.n}
-              </span>
-              <span className="mt-4 text-[0.65rem] text-muted-foreground/70">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <span className="mt-3 max-w-24 text-[0.65rem] leading-relaxed text-muted-foreground/80">
-                {grade.t}
-              </span>
-            </li>
-          ))}
-        </ol>
+        <BeltJourney />
       </div>
     </section>
   );

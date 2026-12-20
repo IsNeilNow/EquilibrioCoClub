@@ -1,8 +1,14 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import {
+  createFileRoute,
+  Link,
+  Outlet,
+  useRouterState,
+} from "@tanstack/react-router";
 import { categorias, terminos } from "@/data/vocabularioData";
 import { useMemo, useState } from "react";
 import { TechniqueVisual } from "@/components/taekwondo/TechniqueVisual";
 import { createPageTitle } from "@/utils/pageTitle";
+import { AntiqueArtRails } from "@/components/sections/AntiqueArtRails";
 
 export const Route = createFileRoute("/vocabulario")({
   head: () => ({
@@ -29,6 +35,15 @@ export const Route = createFileRoute("/vocabulario")({
 function Vocabulario() {
   const [categoriaSeleccionada, setCategoriaSeleccionada] = useState("Todos");
   const [busqueda, setBusqueda] = useState("");
+  const isTermDetail = useRouterState({
+    select: (state) => {
+      const segments = state.location.pathname
+        .split("/")
+        .filter((segment) => segment.length > 0);
+      const vocabularyIndex = segments.lastIndexOf("vocabulario");
+      return vocabularyIndex >= 0 && segments.length > vocabularyIndex + 1;
+    },
+  });
 
   const terminosFiltrados = useMemo(
     () =>
@@ -44,8 +59,11 @@ function Vocabulario() {
     [categoriaSeleccionada, busqueda],
   );
 
+  if (isTermDetail) return <Outlet />;
+
   return (
-    <div className="mx-auto max-w-[90rem] px-6 py-16 sm:px-8 sm:py-20 lg:px-10">
+    <div className="archive-art-page archive-art-page--vocabulary mx-auto max-w-[90rem] px-6 py-16 sm:px-8 sm:py-20 lg:px-10">
+      <AntiqueArtRails />
       <p className="eyebrow reveal">한국어 · Lenguaje del dojang</p>
       <h1 className="reveal mt-4 text-4xl uppercase leading-[0.95] sm:text-5xl">
         Vocabulario <span className="text-primary">coreano</span>
@@ -92,7 +110,7 @@ function Vocabulario() {
             key={termino.slug}
             to="/vocabulario/$slug"
             params={{ slug: termino.slug }}
-            className="vocabulary-card group grid grid-cols-[7.25rem_1fr] gap-4 border border-border bg-background p-4 transition-all duration-300 hover:-translate-y-1 hover:border-primary/70 hover:bg-card"
+            className="vocabulary-card group grid grid-cols-[9rem_1fr] gap-4 border border-border bg-background p-4 transition-all duration-300 hover:-translate-y-1 hover:border-primary/70 hover:bg-card"
           >
             <TechniqueVisual
               label={termino.romanizacion}

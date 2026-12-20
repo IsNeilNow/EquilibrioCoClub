@@ -4,6 +4,8 @@ import poomsaeImg from "@/assets/poomsae.jpg";
 import { TaegeukElement } from "@/components/taekwondo/TaegeukElement";
 import { TechniqueAcademySection } from "@/components/sections/TechniqueAcademySection";
 import { createPageTitle } from "@/utils/pageTitle";
+import { PoomsaeStudio } from "@/components/taekwondo/PoomsaeStudio";
+import { AntiqueArtRails } from "@/components/sections/AntiqueArtRails";
 
 export const Route = createFileRoute("/poomsae")({
   head: () => ({
@@ -156,7 +158,8 @@ function Poomsae() {
   const [activa, setActiva] = useState<Forma>(() => formas[0]);
 
   return (
-    <div className="poomsae-page">
+    <div className="poomsae-page archive-art-page archive-art-page--poomsae">
+      <AntiqueArtRails />
       <section className="poomsae-hero relative overflow-hidden border-b border-border">
         <img
           src={poomsaeImg}
@@ -169,7 +172,7 @@ function Poomsae() {
         <div className="poomsae-hero__glyph" aria-hidden="true">
           八
         </div>
-        <div className="relative mx-auto min-h-[65vh] max-w-[90rem] px-6 py-20 sm:flex sm:items-end sm:px-8 sm:py-24 lg:min-h-[72vh] lg:px-10 lg:py-28">
+        <div className="relative mx-auto min-h-[42vh] max-w-[90rem] px-6 py-14 sm:flex sm:items-center sm:px-8 sm:py-16 lg:min-h-[54vh] lg:px-10 lg:py-20">
           <div className="max-w-3xl">
             <p className="eyebrow reveal">품새 · El lenguaje de las formas</p>
             <h1 className="reveal mt-5 text-5xl uppercase leading-[0.9] sm:text-7xl lg:text-8xl">
@@ -178,7 +181,8 @@ function Poomsae() {
             <p className="reveal mt-6 max-w-2xl text-base text-muted-foreground sm:text-lg">
               Ocho formas Taegeuk y Koryo basadas en los trigramas del I Ching. Cada una tiene
               un significado, un contenido técnico y un grado asociado.
-              Selecciona una para ver su video.
+              Selecciona una para ver su lámina,
+              convertirla en modelo 3D paso a paso y estudiar su video.
             </p>
             <div className="mt-10 grid max-w-xl grid-cols-3 border-y border-border/70 py-5">
               <div>
@@ -211,7 +215,7 @@ function Poomsae() {
       </section>
 
       <section className="mx-auto max-w-[90rem] px-6 py-12 sm:px-8 sm:py-16 lg:px-10">
-        <div className="poomsae-selector sticky top-[4.6rem] z-30 -mx-5 flex gap-2 overflow-x-auto border-y border-border bg-background/90 px-5 py-3 backdrop-blur-xl">
+        <div className="poomsae-selector -mx-5 flex gap-2 overflow-x-auto border-y border-border bg-background px-5 py-3">
           {formas.map((f, index) => (
             <button
               key={f.n}
@@ -229,9 +233,11 @@ function Poomsae() {
           ))}
         </div>
 
+        <PoomsaeStudio key={`estudio-${activa.n}`} index={activa.index} titulo={activa.n} />
+
         <div
           key={activa.n}
-          className="poomsae-focus reveal mt-12 grid gap-0 border border-border lg:grid-cols-[1.2fr_.8fr]"
+          className="poomsae-focus reveal mt-8 grid gap-0 border border-border lg:grid-cols-[1.2fr_.8fr]"
         >
           <div className="poomsae-video aspect-video w-full bg-card lg:aspect-auto lg:min-h-[34rem]">
             <iframe

@@ -2,6 +2,10 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { getTermino, terminos } from "@/data/vocabularioData";
 import { TechniqueVisual } from "@/components/taekwondo/TechniqueVisual";
 import { createPageTitle } from "@/utils/pageTitle";
+import { DojangProp, hasDojangProp } from "@/components/taekwondo/DojangProps";
+import { DesgloseNombre, MovementPlayer } from "@/components/taekwondo/MovementPlayer";
+import { movimientoDe } from "@/data/vocabularioMotion";
+import { AntiqueArtRails } from "@/components/sections/AntiqueArtRails";
 
 export const Route = createFileRoute("/vocabulario/$slug")({
   loader: ({ params }) => {
@@ -40,7 +44,8 @@ export const Route = createFileRoute("/vocabulario/$slug")({
 
 function TerminoNoEncontrado() {
   return (
-    <div className="mx-auto max-w-3xl px-5 py-24">
+    <div className="archive-art-page archive-art-page--vocabulary mx-auto max-w-3xl px-5 py-24">
+      <AntiqueArtRails />
       <h1 className="text-4xl uppercase">Término no encontrado</h1>
       <Link to="/vocabulario" className="mt-6 inline-block text-primary">
         ← Volver al vocabulario
@@ -51,6 +56,7 @@ function TerminoNoEncontrado() {
 
 function TerminoDetalle() {
   const { termino } = Route.useLoaderData();
+  const movimiento = movimientoDe(termino.slug);
   const relacionados = terminos
     .filter(
       (otroTermino) =>
@@ -61,7 +67,8 @@ function TerminoDetalle() {
   const busqueda = `taekwondo ${termino.romanizacion} ${termino.significado}`;
 
   return (
-    <div className="mx-auto max-w-5xl px-6 py-16 sm:px-8 sm:py-20">
+    <div className="archive-art-page archive-art-page--vocabulary vocabulary-detail mx-auto max-w-5xl px-6 py-16 sm:px-8 sm:py-20">
+      <AntiqueArtRails />
       <Link
         to="/vocabulario"
         className="font-display text-xs uppercase tracking-[0.2em] text-muted-foreground transition-colors hover:text-primary"
@@ -69,24 +76,25 @@ function TerminoDetalle() {
         ← Vocabulario
       </Link>
 
-      <p className="eyebrow reveal mt-8">{termino.categoria}</p>
-      <p className="reveal mt-4 text-5xl text-primary">{termino.hangul}</p>
-      <h1 className="reveal mt-3 text-4xl uppercase leading-[0.95] sm:text-5xl">
-        {termino.romanizacion}
-      </h1>
-      <p className="reveal mt-3 text-xl text-muted-foreground">
-        {termino.significado}
-      </p>
-
-      <div className="reveal mt-8">
+      <header className="vocabulary-detail__hero mt-8 grid gap-8 sm:gap-10 md:grid-cols-[1fr_0.8fr] md:items-center">
+        <div>
+          <p className="eyebrow">{termino.categoria}</p>
+          <p className="mt-4 text-5xl text-primary">{termino.hangul}</p>
+          <h1 className="mt-3 text-4xl uppercase leading-[0.95] sm:text-5xl">
+            {termino.romanizacion}
+          </h1>
+          <p className="mt-3 text-xl text-muted-foreground">
+            {termino.significado}
+          </p>
+        </div>
         <TechniqueVisual
           label={termino.romanizacion}
           category={termino.categoria}
           technique={termino.slug}
         />
-      </div>
+      </header>
 
-      <section className="reveal mt-12 border-l-2 border-primary pl-6">
+      <section className="mt-12 border-l-2 border-primary pl-6">
         <h2 className="font-display text-sm uppercase tracking-[0.2em] text-primary">
           De qué se trata
         </h2>
@@ -99,19 +107,38 @@ function TerminoDetalle() {
         <h2 className="font-display text-sm uppercase tracking-[0.2em] text-primary">
           Cómo se hace
         </h2>
-        <ol className="mt-5 divide-y divide-border border-y border-border">
-          {termino.pasos.map((paso, indice) => (
-            <li
-              key={paso}
-              className="flex gap-5 py-4 transition-[padding] duration-300 hover:pl-3"
-            >
-              <span className="font-display text-lg text-primary">
-                {String(indice + 1).padStart(2, "0")}
-              </span>
-              <span className="text-sm text-muted-foreground">{paso}</span>
-            </li>
-          ))}
-        </ol>
+        {movimiento ? (
+          <MovementPlayer
+            key={termino.slug}
+            titulo={termino.romanizacion}
+            automatico
+            vista={movimiento.vista}
+            camara={movimiento.camara}
+            pasos={movimiento.pasos.map((paso, indice) => ({
+              ...paso,
+              etiqueta: String(indice + 1).padStart(2, "0"),
+              texto: termino.pasos[indice] ?? termino.significado,
+              nombre: movimiento.nombre,
+            }))}
+          >
+            {hasDojangProp(termino.slug) && (
+              <group position-y={0.71} scale={0.42}>
+                <DojangProp technique={termino.slug} />
+              </group>
+            )}
+          </MovementPlayer>
+        ) : (
+          <ol className="mt-5 divide-y divide-border border-y border-border">
+            {termino.pasos.map((paso, indice) => (
+              <li key={paso} className="flex gap-5 py-4">
+                <span className="font-display text-lg text-primary">
+                  {String(indice + 1).padStart(2, "0")}
+                </span>
+                <span className="text-sm text-muted-foreground">{paso}</span>
+              </li>
+            ))}
+          </ol>
+        )}
       </section>
 
       <section className="mt-12">

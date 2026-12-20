@@ -7,25 +7,28 @@ import andresPhoto from "@/assets/maestros/AndresMaestro.jpeg";
 import { ClubProgram } from "@/components/sections/HomeClubProgram";
 import { HomeIdentityLab } from "@/components/sections/HomeIdentityLab";
 import { HomeAcademyOverview } from "@/components/sections/HomeAcademyOverview";
+import { ViperSystemSection } from "@/components/sections/ViperSystemSection";
+import { AntiqueArtRails } from "@/components/sections/AntiqueArtRails";
 import { createPageTitle } from "@/utils/pageTitle";
+import "@/styles/global/home-experience.css";
 
 export const Route = createFileRoute("/fundacion")({
   head: () => ({
     meta: [
-      { title: createPageTitle("Fundación") },
+      { title: createPageTitle("Fundación y sistema VIPER") },
       {
         name: "description",
         content:
-          "Conoce la Fundación Deportiva Equilibrio de Colombia: su misión, su historia y el cuerpo de maestros con rangos, estudios y contacto.",
+          "Conoce la Fundación Deportiva Equilibrio, su historia, sus maestros y el sistema de combate VIPER.",
       },
       {
         property: "og:title",
-        content: "La Fundación y sus Maestros | Equilibrio",
+        content: "Fundación, sistema VIPER y maestros | Equilibrio",
       },
       {
         property: "og:description",
         content:
-          "Misión, valores y cuerpo técnico de la Fundación Deportiva Equilibrio.",
+          "Historia, símbolos, sistema de combate VIPER y cuerpo técnico de la Fundación Deportiva Equilibrio.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -39,12 +42,12 @@ const maestros = [
     nombre: "Nelson Andrés Pérez Zuluaga",
     foto: andresPhoto,
     rango: "Maestro fundador",
-    rol: "Fundador y creador de VAIPER",
+    rol: "Fundador y creador de VIPER",
     descripcion:
-      "Fundador del Club Equilibrio el 12 de junio de 2009 y creador del Sistema de Combate VAIPER.",
+      "Fundador del Club Equilibrio el 12 de junio de 2009 y creador del Sistema de Combate VIPER.",
     estudios: [
       "Maestro fundador del Club Equilibrio",
-      "Creador del Sistema de Combate VAIPER",
+      "Creador del Sistema de Combate VIPER",
     ],
   },
   {
@@ -80,14 +83,15 @@ const maestros = [
       "Ingeniera en Sistemas y competidora en Open Internacional e Intercolegiados.",
     estudios: [
       "Ingeniería en Sistemas",
-      "Taekwondo, Defensa Personal Militar, Defensa Personal Femenina y VAIPER",
+      "Taekwondo, Defensa Personal Militar, Defensa Personal Femenina y VIPER",
     ],
   },
 ];
 
 function Fundacion() {
   return (
-    <div>
+    <div className="archive-art-page archive-art-page--foundation">
+      <AntiqueArtRails />
       <section className="relative border-b border-border">
         <img
           src={dojang}
@@ -97,17 +101,17 @@ function Fundacion() {
           className="absolute inset-0 h-full w-full object-cover opacity-25"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-background to-background/60" />
-        <div className="relative mx-auto max-w-[90rem] px-6 py-20 sm:px-8 sm:py-24 lg:px-10">
+        <div className="relative mx-auto max-w-[90rem] px-6 py-20 text-center sm:px-8 sm:py-24 lg:px-10">
           <p className="eyebrow reveal">Colombia · Desde 2009</p>
-          <h1 className="reveal mt-5 max-w-4xl text-4xl uppercase leading-[0.95] sm:text-5xl lg:text-6xl">
+          <h1 className="reveal mx-auto mt-5 max-w-4xl text-4xl uppercase leading-[0.95] sm:text-5xl lg:text-6xl">
             Fundación Deportiva <span className="text-primary">Equilibrio</span>
           </h1>
-          <p className="reveal mt-6 max-w-2xl text-muted-foreground">
+          <p className="reveal mx-auto mt-6 max-w-2xl text-muted-foreground">
             Formamos personas antes que atletas. Usamos el Taekwondo como
             herramienta social, educativa y competitiva para niños, jóvenes y
             adultos de nuestras comunidades.
           </p>
-          <p className="reveal mt-8 max-w-2xl font-display text-xl uppercase tracking-[0.12em] text-primary sm:text-2xl">
+          <p className="reveal mx-auto mt-8 max-w-2xl font-display text-xl uppercase tracking-[0.12em] text-primary sm:text-2xl">
             Del débil, fuerte. Del fuerte, noble.
           </p>
         </div>
@@ -129,8 +133,8 @@ function Fundacion() {
         </div>
         <div className="grid gap-px bg-border md:grid-cols-3">
           {[
-            ["Misión", "Potencializar las capacidades psicosociales y emocionales de cada integrante, promoviendo el uso adecuado del tiempo libre y la formación en valores, disciplina y respeto."],
-            ["Visión", "Generar interacción y formación de líderes, fomentar la inversión del tiempo libre y brindar un entorno sano y libre de costos para toda la población."],
+            ["Misión", "Potenciar las capacidades psicosociales y emocionales de cada integrante, promover el uso adecuado del tiempo libre y formar en valores, disciplina y respeto."],
+            ["Visión", "Generar espacios de interacción y formación de líderes, promover el uso adecuado del tiempo libre y ofrecer un entorno sano y gratuito para la comunidad."],
             ["Fundación", "Asociación deportiva de derecho privado, sin ánimo de lucro, fundada el 12 de junio de 2009 por Nelson Andrés Pérez Zuluaga."],
           ].map(([t, d]) => (
             <div key={t} className="bg-background p-8">
@@ -140,6 +144,8 @@ function Fundacion() {
           ))}
         </div>
       </section>
+
+      <ViperSystemSection />
 
       <section className="border-t border-border bg-card/40">
         <div className="mx-auto max-w-[90rem] px-6 py-16 sm:px-8 sm:py-20 lg:px-10">
@@ -206,9 +212,9 @@ function Fundacion() {
           </div>
         </div>
       </section>
-      <section className="mx-auto max-w-[90rem] px-6 pt-16 sm:px-8 sm:pt-24 lg:px-10">
+      <section className="foundation-club-heading mx-auto max-w-[90rem] px-6 pt-16 pb-12 sm:px-8 sm:pt-24 sm:pb-16 lg:px-10">
         <p className="eyebrow">Nuestro club</p>
-        <h2 className="mt-3 text-4xl uppercase sm:text-6xl">
+        <h2 className="mt-3 max-w-5xl text-4xl uppercase leading-[1.05] sm:text-6xl">
           Identidad, formación y <span className="text-primary">camino.</span>
         </h2>
       </section>

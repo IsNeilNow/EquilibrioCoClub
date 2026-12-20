@@ -8,7 +8,7 @@ export function RouteExperience({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="route-experience" data-route={pathname}>
-      <RouteAmbient3D />
+      <RouteAmbient3D pathname={pathname} />
       <span
         className="route-experience__stroke route-experience__stroke--one"
         aria-hidden="true"

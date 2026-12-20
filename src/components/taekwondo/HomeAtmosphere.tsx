@@ -1,38 +1,28 @@
-import { lazy, Suspense, useEffect, useState } from "react";
-
-const HomeScene3d = lazy(() => import("./HomeScene3d"));
+import { useEffect } from "react";
 
 export type HomeSceneMode = "dojo" | "history" | "world" | "aurora";
 
+/** Publica el avance de la página; el paisaje lo dibuja RouteAmbient3D. */
 export function HomeAtmosphere() {
-  const [isReady, setIsReady] = useState(false);
-
   useEffect(() => {
-    const appContent = document.querySelector<HTMLElement>(".app-content");
-    if (!appContent || !appContent.hasAttribute("inert")) {
-      setIsReady(true);
-      return;
-    }
-
-    const observer = new MutationObserver(() => {
-      if (!appContent.isConnected || appContent.hasAttribute("inert")) return;
-      setIsReady(true);
-      observer.disconnect();
-    });
-    observer.observe(appContent, {
-      attributes: true,
-      attributeFilter: ["inert"],
-    });
-    return () => observer.disconnect();
+    const home = document.querySelector<HTMLElement>(".home-experience");
+    if (!home) return;
+    let frame = 0;
+    const medir = () => {
+      frame = 0;
+      const limite = document.documentElement.scrollHeight - window.innerHeight;
+      home.style.setProperty("--home-scroll", String(limite > 0 ? window.scrollY / limite : 0));
+    };
+    const alDesplazar = () => {
+      frame ||= requestAnimationFrame(medir);
+    };
+    medir();
+    window.addEventListener("scroll", alDesplazar, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", alDesplazar);
+    };
   }, []);
 
-  return (
-    <div className="home-atmosphere" aria-hidden="true">
-      {isReady && (
-        <Suspense fallback={null}>
-          <HomeScene3d />
-        </Suspense>
-      )}
-    </div>
-  );
+  return null;
 }

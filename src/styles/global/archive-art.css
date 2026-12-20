@@ -1,0 +1,942 @@
+.archive-art-page {
+  position: relative;
+  isolation: isolate;
+  color: var(--color-foreground);
+  background-color: var(--color-background);
+  background-image:
+    radial-gradient(ellipse at 12% 18%, color-mix(in oklab, var(--color-primary) 9%, transparent), transparent 34%),
+    radial-gradient(ellipse at 88% 72%, color-mix(in oklab, var(--color-foreground) 5%, transparent), transparent 42%);
+}
+
+.archive-art-page--foundation {
+  background-image:
+    radial-gradient(ellipse at 4% 18%, color-mix(in oklab, var(--color-primary) 16%, transparent), transparent 31%),
+    radial-gradient(ellipse at 96% 86%, color-mix(in oklab, var(--color-foreground) 8%, transparent), transparent 35%),
+    linear-gradient(160deg, color-mix(in oklab, var(--color-card) 28%, transparent), transparent 52%);
+}
+
+.archive-art-page--vocabulary {
+  background-image:
+    radial-gradient(circle at 92% 8%, transparent 0 7rem, color-mix(in oklab, var(--color-primary) 16%, transparent) 7.08rem 7.2rem, transparent 7.3rem 10rem, color-mix(in oklab, var(--color-foreground) 8%, transparent) 10.08rem 10.2rem, transparent 10.3rem),
+    radial-gradient(ellipse at 0% 50%, color-mix(in oklab, var(--color-primary) 11%, transparent), transparent 27rem),
+    linear-gradient(180deg, color-mix(in oklab, var(--color-card) 20%, transparent), transparent 38%);
+}
+
+.archive-art-page--poomsae {
+  background-image:
+    radial-gradient(ellipse at 100% 0%, color-mix(in oklab, var(--color-primary) 17%, transparent), transparent 36%),
+    radial-gradient(ellipse at 0% 55%, color-mix(in oklab, var(--color-foreground) 7%, transparent), transparent 30%),
+    linear-gradient(155deg, transparent 35%, color-mix(in oklab, var(--color-primary) 5%, transparent) 72%, transparent);
+}
+
+.archive-art-page--achievements {
+  background-image:
+    radial-gradient(circle at 9% 12%, transparent 0 3rem, color-mix(in oklab, var(--color-primary) 18%, transparent) 3.08rem 3.2rem, transparent 3.3rem 5rem, color-mix(in oklab, var(--color-foreground) 8%, transparent) 5.08rem 5.2rem, transparent 5.3rem),
+    radial-gradient(ellipse at 100% 72%, color-mix(in oklab, var(--color-primary) 12%, transparent), transparent 32%),
+    linear-gradient(35deg, color-mix(in oklab, var(--color-card) 18%, transparent), transparent 45%);
+}
+
+.archive-art-page--foundation {
+  --archive-rail-color: color-mix(in oklab, var(--color-primary) 78%, var(--color-foreground));
+}
+
+.archive-art-page--vocabulary {
+  --archive-rail-color: color-mix(in oklab, var(--color-foreground) 72%, var(--color-primary));
+}
+
+.archive-art-page--poomsae {
+  --archive-rail-color: color-mix(in oklab, var(--color-primary) 68%, var(--color-foreground));
+}
+
+.archive-art-page--achievements {
+  --archive-rail-color: color-mix(in oklab, var(--color-gold) 55%, var(--color-primary));
+}
+
+.archive-art-page > :not(.antique-art-rails) {
+  position: relative;
+  z-index: 1;
+}
+
+.archive-art-page section {
+  position: relative;
+  isolation: isolate;
+}
+
+.archive-art-page section::before,
+.archive-art-page section::after {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.archive-art-page section::before {
+  content: "";
+  inset: 0;
+  opacity: 0.28;
+}
+
+.archive-art-page section::after {
+  right: clamp(1.25rem, 4vw, 4rem);
+  bottom: 12%;
+  color: color-mix(in oklab, var(--color-primary) 36%, var(--color-foreground));
+  font-family: "Noto Serif KR", "Batang", Georgia, serif;
+  font-size: clamp(2.4rem, 6vw, 5rem);
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  opacity: 0.16;
+  text-shadow: 2px 3px 0 color-mix(in oklab, var(--color-primary) 20%, transparent);
+  writing-mode: vertical-rl;
+}
+
+.archive-art-page section:nth-of-type(3n + 1)::before {
+  background-image:
+    radial-gradient(ellipse at 100% 0%, color-mix(in oklab, var(--color-primary) 12%, transparent), transparent 42%),
+    radial-gradient(ellipse at 0% 100%, color-mix(in oklab, var(--color-foreground) 5%, transparent), transparent 34%);
+}
+
+.archive-art-page section:nth-of-type(3n + 2)::before {
+  background-image:
+    radial-gradient(ellipse at 0% 0%, color-mix(in oklab, var(--color-primary) 10%, transparent), transparent 38%),
+    radial-gradient(ellipse at 100% 100%, color-mix(in oklab, var(--color-foreground) 4%, transparent), transparent 36%);
+}
+
+.archive-art-page section:nth-of-type(3n)::before {
+  background-image:
+    radial-gradient(circle at 100% 0%, transparent 0 2rem, color-mix(in oklab, var(--color-primary) 16%, transparent) 2.08rem 2.2rem, transparent 2.3rem 3.3rem),
+    radial-gradient(ellipse at 0% 100%, color-mix(in oklab, var(--color-primary) 7%, transparent), transparent 40%);
+}
+
+.archive-art-page section:nth-of-type(3n + 1)::after {
+  content: "태극";
+  opacity: 0.1;
+}
+
+.archive-art-page section:nth-of-type(3n + 2)::after {
+  content: "수련";
+  right: auto;
+  left: clamp(1.25rem, 4vw, 4rem);
+  opacity: 0.1;
+}
+
+.archive-art-page section:nth-of-type(3n)::after {
+  content: "균형";
+  opacity: 0.1;
+}
+
+.archive-art-page section > :not(.absolute):not(.poomsae-hero__glyph) {
+  position: relative;
+  z-index: 1;
+}
+
+.archive-art-page--foundation > section:first-child > .absolute.inset-0 {
+  background-image:
+    radial-gradient(circle at 92% 18%, transparent 0 2.3rem, color-mix(in oklab, var(--color-primary) 22%, transparent) 2.35rem 2.42rem, transparent 2.48rem 3.2rem),
+    linear-gradient(to top, var(--color-background), color-mix(in oklab, var(--color-background) 60%, transparent));
+}
+
+.antique-art-rails {
+  position: fixed;
+  z-index: 0;
+  inset: 5rem 0 0;
+  display: flex;
+  justify-content: space-between;
+  overflow: hidden;
+  color: var(--archive-rail-color, color-mix(in oklab, var(--color-primary) 68%, var(--color-foreground)));
+  opacity: 0.78;
+  pointer-events: none;
+}
+
+.antique-art-rails::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 0% 45%, color-mix(in oklab, var(--color-primary) 16%, transparent), transparent 20rem),
+    radial-gradient(ellipse at 100% 55%, color-mix(in oklab, var(--color-primary) 14%, transparent), transparent 21rem),
+    linear-gradient(90deg, color-mix(in oklab, var(--color-background) 35%, transparent), transparent 17%, transparent 83%, color-mix(in oklab, var(--color-background) 30%, transparent));
+  content: "";
+  opacity: 0.78;
+  -webkit-mask-image: linear-gradient(90deg, #000 0, transparent 22rem, transparent calc(100% - 22rem), #000 100%);
+  mask-image: linear-gradient(90deg, #000 0, transparent 22rem, transparent calc(100% - 22rem), #000 100%);
+}
+
+.antique-art-rails::after {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background:
+    linear-gradient(90deg, color-mix(in oklab, var(--color-primary) 34%, transparent), transparent 1px) left / 1px 100% no-repeat,
+    linear-gradient(270deg, color-mix(in oklab, var(--color-primary) 34%, transparent), transparent 1px) right / 1px 100% no-repeat,
+    linear-gradient(90deg, color-mix(in oklab, var(--color-foreground) 12%, transparent), transparent 1px) 0.65rem 0 / 1px 100% no-repeat,
+    linear-gradient(270deg, color-mix(in oklab, var(--color-foreground) 12%, transparent), transparent 1px) calc(100% - 0.65rem) 0 / 1px 100% no-repeat;
+  content: "";
+  opacity: 0.7;
+}
+
+.antique-art-rails__side {
+  position: relative;
+  display: flex;
+  z-index: 1;
+  flex: 0 0 clamp(9rem, 15vw, 15rem);
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse at 50% 48%, color-mix(in oklab, var(--color-primary) 11%, transparent), transparent 62%),
+    linear-gradient(90deg, transparent, color-mix(in oklab, var(--color-foreground) 5%, transparent) 48%, transparent);
+  box-shadow:
+    inset 0 0 2.5rem color-mix(in oklab, var(--color-background) 68%, transparent),
+    inset 0.45rem 0 0.85rem color-mix(in oklab, var(--color-primary) 8%, transparent),
+    0 0 2rem color-mix(in oklab, var(--color-primary) 7%, transparent);
+  filter: drop-shadow(2px 4px 0 color-mix(in oklab, var(--color-background) 86%, transparent))
+    drop-shadow(0 0 1.25rem color-mix(in oklab, var(--color-primary) 20%, transparent));
+}
+
+.antique-art-rails__side--left {
+  transform: translateX(-50%) rotate(-6deg);
+  transform-origin: left center;
+}
+
+.antique-art-rails__side--right {
+  transform: translateX(50%) rotate(6deg);
+  transform-origin: right center;
+}
+
+.antique-art-rails__side svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(1px 1px 0 color-mix(in oklab, var(--color-background) 82%, transparent))
+    drop-shadow(0 0 0.45rem color-mix(in oklab, var(--color-primary) 16%, transparent));
+}
+
+.antique-art-rails__calligraphy {
+  position: absolute;
+  z-index: 1;
+  top: 15%;
+  left: 50%;
+  color: color-mix(in oklab, var(--color-foreground) 82%, var(--color-primary));
+  font-family: "Noto Serif KR", "Batang", Georgia, serif;
+  font-size: clamp(2.1rem, 4vw, 3.8rem);
+  font-weight: 900;
+  letter-spacing: 0.2em;
+  line-height: 1.15;
+  text-shadow:
+    1px 1px 0 color-mix(in oklab, var(--color-primary) 78%, var(--color-background)),
+    2px 3px 0 color-mix(in oklab, var(--color-foreground) 28%, transparent),
+    4px 5px 0 color-mix(in oklab, var(--color-primary) 20%, transparent);
+  writing-mode: vertical-rl;
+  transform: translateX(-50%);
+}
+
+.antique-art-rails__side--right .antique-art-rails__calligraphy {
+  top: 27%;
+}
+
+.antique-art-rails__seal {
+  position: absolute;
+  z-index: 1;
+  bottom: 17%;
+  left: 50%;
+  display: grid;
+  width: clamp(2.4rem, 4vw, 3.6rem);
+  aspect-ratio: 1;
+  place-items: center;
+  border: 2px solid color-mix(in oklab, var(--color-primary) 72%, var(--color-foreground));
+  background: color-mix(in oklab, var(--color-card) 82%, transparent);
+  color: color-mix(in oklab, var(--color-primary) 78%, var(--color-foreground));
+  font-family: "Noto Serif KR", "Batang", Georgia, serif;
+  font-size: clamp(0.9rem, 1.4vw, 1.25rem);
+  font-weight: 900;
+  line-height: 1;
+  text-shadow: 1px 1px 0 color-mix(in oklab, var(--color-foreground) 30%, transparent);
+  writing-mode: vertical-rl;
+  transform: translateX(-50%) rotate(-5deg);
+  box-shadow:
+    2px 3px 0 color-mix(in oklab, var(--color-foreground) 36%, transparent),
+    inset 0 0 0 3px color-mix(in oklab, var(--color-primary) 14%, transparent);
+}
+
+.antique-art-rails__side--right .antique-art-rails__seal {
+  bottom: 31%;
+  transform: translateX(-50%) rotate(5deg);
+}
+
+.archive-art-page .eyebrow,
+.archive-art-page .font-display {
+  letter-spacing: 0.13em;
+}
+
+.archive-art-page :is(button, input, a).border,
+.archive-art-page article.border {
+  box-shadow: 2px 3px 0 color-mix(in oklab, var(--color-foreground) 10%, transparent);
+}
+
+.archive-art-page article {
+  border-color: color-mix(in oklab, var(--color-border) 84%, var(--color-primary));
+  background-image:
+    radial-gradient(ellipse at 100% 0%, color-mix(in oklab, var(--color-primary) 7%, transparent), transparent 58%);
+}
+
+.archive-art-page article.border:hover {
+  border-color: color-mix(in oklab, var(--color-primary) 58%, var(--color-border));
+  box-shadow:
+    0 0.6rem 1.5rem color-mix(in oklab, var(--color-background) 35%, transparent),
+    2px 3px 0 color-mix(in oklab, var(--color-primary) 18%, transparent);
+}
+
+.archive-art-page :is(.club-program, .academy-overview) {
+  background:
+    radial-gradient(ellipse at 100% 0%, color-mix(in oklab, var(--color-primary) 8%, transparent), transparent 34rem),
+    color-mix(in oklab, var(--color-background) 96%, transparent);
+}
+
+.archive-art-page .academy-overview a.group {
+  position: relative;
+  isolation: isolate;
+  min-height: 14rem;
+  border: 1px solid color-mix(in oklab, var(--color-primary) 24%, var(--color-border));
+  background:
+    radial-gradient(ellipse at 100% 0%, color-mix(in oklab, var(--color-primary) 11%, transparent), transparent 54%),
+    color-mix(in oklab, var(--color-background) 92%, var(--color-card));
+  box-shadow:
+    0 0.3rem 0 color-mix(in oklab, var(--color-foreground) 12%, transparent),
+    inset 0 1px 0 color-mix(in oklab, var(--color-foreground) 8%, transparent);
+  transition: border-color 250ms ease, box-shadow 250ms ease, transform 250ms ease;
+}
+
+.archive-art-page .academy-overview a.group:hover {
+  border-color: color-mix(in oklab, var(--color-primary) 70%, var(--color-border));
+  box-shadow: 0 0.75rem 1.6rem color-mix(in oklab, var(--color-background) 45%, transparent);
+  transform: translateY(-0.25rem);
+}
+
+.archive-art-page .academy-overview a.group > * {
+  position: relative;
+  z-index: 1;
+}
+
+.archive-art-page .club-program__activity {
+  position: relative;
+  min-height: 15rem;
+  border: 1px solid transparent;
+  background:
+    radial-gradient(ellipse at 100% 0%, color-mix(in oklab, var(--color-primary) 8%, transparent), transparent 58%),
+    color-mix(in oklab, var(--color-background) 94%, var(--color-card));
+  transition: border-color 250ms ease, box-shadow 250ms ease, background-color 250ms ease;
+}
+
+.archive-art-page .club-program__activity:hover {
+  z-index: 1;
+  border-color: color-mix(in oklab, var(--color-primary) 52%, var(--color-border));
+  box-shadow: 0 0.75rem 1.5rem color-mix(in oklab, var(--color-background) 40%, transparent);
+}
+
+.archive-art-page .club-program__activity > span {
+  display: inline-flex;
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid color-mix(in oklab, var(--color-primary) 38%, var(--color-border));
+  background: color-mix(in oklab, var(--color-primary) 10%, var(--color-card));
+}
+
+.archive-art-page .club-program__activity h3 {
+  min-height: 2.4em;
+  line-height: 1.2;
+}
+
+.archive-art-page .club-program__schedule {
+  border-radius: var(--radius-md);
+  background: color-mix(in oklab, var(--color-background) 88%, var(--color-card));
+  box-shadow:
+    0 0.6rem 1.8rem color-mix(in oklab, var(--color-background) 28%, transparent),
+    inset 0 1px 0 color-mix(in oklab, var(--color-foreground) 8%, transparent);
+}
+
+.archive-art-page .club-program__schedule-head th {
+  padding-block: 1rem;
+  background: color-mix(in oklab, var(--color-card) 86%, var(--color-primary) 4%);
+}
+
+.archive-art-page .club-program__schedule-row {
+  transition: background-color 180ms ease;
+}
+
+.archive-art-page .club-program__schedule-row:hover {
+  background: color-mix(in oklab, var(--color-primary) 8%, var(--color-card));
+}
+
+.archive-art-page .club-program__schedule-row td:first-child {
+  color: var(--color-foreground);
+}
+
+.archive-art-page .club-program__events {
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background:
+    radial-gradient(ellipse at 100% 0%, color-mix(in oklab, var(--color-primary) 12%, transparent), transparent 60%),
+    color-mix(in oklab, var(--color-card) 46%, var(--color-background));
+}
+
+.archive-art-page .club-program__event {
+  display: grid;
+  grid-template-columns: minmax(5.5rem, auto) minmax(0, 1fr);
+  column-gap: 1rem;
+  align-items: baseline;
+  border: 1px solid color-mix(in oklab, var(--color-border) 84%, var(--color-primary));
+  border-left: 3px solid var(--color-primary);
+  background: color-mix(in oklab, var(--color-background) 88%, var(--color-card));
+  transition: border-color 200ms ease, transform 200ms ease;
+}
+
+.archive-art-page .club-program__event:hover {
+  border-color: color-mix(in oklab, var(--color-primary) 68%, var(--color-border));
+  transform: translateX(0.2rem);
+}
+
+.archive-art-page .club-program__event-cadence {
+  grid-column: 1;
+  grid-row: span 2;
+}
+
+.archive-art-page .club-program__event h3,
+.archive-art-page .club-program__event p {
+  grid-column: 2;
+}
+
+.archive-art-page :is(button, a):focus-visible,
+.archive-art-page input:focus-visible {
+  outline-color: var(--color-primary);
+}
+
+.archive-art-page--foundation > section:first-child {
+  background:
+    linear-gradient(90deg, color-mix(in oklab, var(--color-background) 94%, transparent), color-mix(in oklab, var(--color-background) 68%, transparent)),
+    radial-gradient(ellipse at 86% 28%, color-mix(in oklab, var(--color-primary) 14%, transparent), transparent 34rem);
+}
+
+.archive-art-page--foundation .foundation-club-heading {
+  isolation: isolate;
+  padding-inline: clamp(1.5rem, 5vw, 4.5rem);
+  border-bottom: 1px solid color-mix(in oklab, var(--color-primary) 26%, var(--color-border));
+  background:
+    radial-gradient(ellipse at 92% 50%, color-mix(in oklab, var(--color-primary) 12%, transparent), transparent 32rem),
+    color-mix(in oklab, var(--color-background) 88%, transparent);
+}
+
+.archive-art-page--foundation .foundation-club-heading::before {
+  background:
+    radial-gradient(ellipse at 100% 50%, color-mix(in oklab, var(--color-foreground) 5%, transparent), transparent 28rem);
+  opacity: 0.6;
+}
+
+.archive-art-page--foundation .foundation-club-heading::after {
+  display: none;
+}
+
+.archive-art-page--foundation > section:first-child img {
+  filter: grayscale(0.75) contrast(1.12);
+  mix-blend-mode: normal;
+  opacity: 0.2;
+}
+
+.archive-art-page .identity-lab {
+  background:
+    radial-gradient(circle at 82% 18%, color-mix(in oklab, var(--color-primary) 8%, transparent), transparent 28%),
+    color-mix(in oklab, var(--color-background) 94%, transparent);
+}
+
+.archive-art-page .identity-lab__mark,
+.archive-art-page .viper-system__visual {
+  border: 1px solid color-mix(in srgb, var(--color-primary) 60%, var(--color-border));
+  background:
+    radial-gradient(circle at 50% 42%, color-mix(in oklab, var(--color-primary) 12%, transparent), transparent 61%),
+    color-mix(in oklab, var(--color-card) 82%, var(--color-background));
+  box-shadow: 3px 4px 0 color-mix(in oklab, var(--color-foreground) 12%, transparent);
+  transform: none;
+}
+
+.archive-art-page .viper-system {
+  background:
+    radial-gradient(ellipse at 10% 50%, color-mix(in oklab, var(--color-primary) 8%, transparent), transparent 34%),
+    color-mix(in oklab, var(--color-background) 94%, var(--color-card));
+}
+
+.archive-art-page .viper-system__visual {
+  display: grid;
+  min-height: 24rem;
+  place-items: center;
+  overflow: hidden;
+  border-width: 2px;
+  box-shadow:
+    0 0 0 0.45rem color-mix(in oklab, var(--color-primary) 8%, transparent),
+    0 1.5rem 4rem color-mix(in oklab, var(--color-foreground) 16%, transparent);
+}
+
+.archive-art-page .viper-system__visual .antique-illustration {
+  width: min(100%, 28rem);
+  filter: drop-shadow(0 0.5rem 0 color-mix(in oklab, var(--color-primary) 18%, transparent));
+}
+
+.archive-art-page .viper-system__maxim {
+  max-width: 70rem;
+  margin-inline: auto;
+  padding: 1.75rem 1rem 0;
+  border-top: 1px solid color-mix(in oklab, var(--color-primary) 48%, var(--color-border));
+  text-align: center;
+}
+
+.archive-art-page .viper-system__maxim p:last-child {
+  max-width: 48rem;
+  margin-inline: auto;
+}
+
+.archive-art-page .viper-system__visual-label {
+  top: 1rem;
+  left: 1rem;
+  color: var(--color-primary);
+  padding: 0.35rem 0.55rem;
+  border: 1px solid color-mix(in oklab, var(--color-primary) 55%, var(--color-border));
+  background: color-mix(in oklab, var(--color-background) 86%, transparent);
+}
+
+.antique-illustration {
+  display: grid;
+  width: 100%;
+  aspect-ratio: 1;
+  place-items: center;
+  margin: 0;
+  color: var(--color-foreground);
+}
+
+.antique-illustration svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.antique-illustration__frame {
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-width: 1.5;
+  opacity: 0.8;
+}
+
+.antique-illustration__frame--inner {
+  stroke: var(--color-foreground);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+  opacity: 0.7;
+}
+
+.antique-illustration__ink {
+  fill: var(--color-foreground);
+  stroke: var(--color-foreground);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.antique-illustration__snake-body {
+  fill: none;
+  stroke: var(--color-foreground);
+  stroke-width: 22;
+}
+
+.antique-illustration__cut {
+  fill: var(--color-background);
+  stroke: var(--color-foreground);
+  stroke-width: 3.5;
+}
+
+.antique-illustration__eye,
+.antique-illustration__tongue {
+  fill: var(--color-primary);
+  stroke: var(--color-primary);
+}
+
+.antique-illustration__hatch,
+.antique-illustration__thorn {
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-width: 3.5;
+  opacity: 0.9;
+}
+
+.antique-illustration__hatch {
+  display: none;
+}
+
+.antique-illustration__stem {
+  fill: none;
+  stroke: var(--color-foreground);
+  stroke-width: 10;
+}
+
+.antique-illustration__ring {
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-width: 5;
+  stroke-dasharray: none;
+}
+
+.antique-illustration--cobra {
+  width: min(100%, 34rem);
+  aspect-ratio: 1;
+  padding: 3%;
+  color: var(--color-foreground);
+  filter: drop-shadow(0 1rem 1.6rem color-mix(in oklab, var(--color-background) 44%, transparent));
+}
+
+.antique-illustration--cobra svg {
+  overflow: visible;
+}
+
+.antique-illustration--cobra .antique-illustration__frame {
+  stroke: color-mix(in oklab, var(--color-primary) 76%, var(--color-foreground));
+  stroke-width: 3;
+  opacity: 0.9;
+}
+
+.antique-illustration--cobra .antique-illustration__frame--inner {
+  stroke: color-mix(in oklab, var(--color-primary) 38%, var(--color-foreground));
+  stroke-width: 1.2;
+  stroke-dasharray: none;
+  opacity: 0.5;
+}
+
+.antique-illustration__cobra-mass,
+.antique-illustration__cobra-head {
+  fill: var(--color-foreground);
+  stroke: var(--color-foreground);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.antique-illustration__cobra-cut {
+  fill: var(--color-background);
+  stroke: var(--color-background);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.antique-illustration__cobra-mark {
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.antique-illustration__cobra-eye {
+  fill: var(--color-primary);
+  stroke: var(--color-primary);
+  stroke-width: 1.5;
+}
+
+.antique-illustration__cobra-tongue {
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.antique-illustration__cobra-dry {
+  fill: none;
+  stroke: var(--color-background);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.72;
+}
+
+.archive-art-page .identity-lab__tab,
+.archive-art-page .identity-lab__level {
+  color: var(--color-foreground);
+}
+
+.archive-art-page .identity-lab__tab[aria-selected="true"],
+.archive-art-page .identity-lab__level.is-active {
+  background-color: color-mix(in srgb, var(--color-primary) 18%, var(--color-card));
+}
+
+.archive-art-page--vocabulary .technique-visual {
+  border-color: color-mix(in srgb, var(--color-primary) 55%, var(--color-border));
+  background:
+    color-mix(in oklab, var(--color-card) 84%, var(--color-background));
+  box-shadow: inset 0 0 0 4px color-mix(in oklab, var(--color-foreground) 4%, transparent);
+}
+
+.archive-art-page--vocabulary .vocabulary-detail__hero .technique-visual {
+  min-height: 16rem;
+  perspective: none;
+  transform-style: flat;
+}
+
+.archive-art-page--vocabulary .vocabulary-detail__hero .technique-visual * {
+  transform-style: flat;
+}
+
+.archive-art-page--vocabulary .vocabulary-card,
+.archive-art-page--achievements article {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.archive-art-page--vocabulary .vocabulary-card::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background:
+    radial-gradient(circle at 100% 0%, color-mix(in oklab, var(--color-primary) 15%, transparent), transparent 45%),
+    radial-gradient(ellipse at 0% 100%, color-mix(in oklab, var(--color-foreground) 4%, transparent), transparent 45%);
+  content: "";
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.archive-art-page--vocabulary .vocabulary-card::after,
+.archive-art-page--achievements article::after {
+  position: absolute;
+  z-index: 0;
+  right: 0.6rem;
+  bottom: 0.35rem;
+  color: color-mix(in oklab, var(--color-primary) 36%, var(--color-foreground));
+  font-family: "Noto Serif KR", "Batang", Georgia, serif;
+  font-size: 2rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  opacity: 0.14;
+  pointer-events: none;
+  writing-mode: vertical-rl;
+}
+
+.archive-art-page--vocabulary .vocabulary-card::after {
+  content: "수련";
+}
+
+.archive-art-page--achievements article::after {
+  content: "명예";
+  font-size: 2.5rem;
+}
+
+.archive-art-page--vocabulary .vocabulary-card > *,
+.archive-art-page--achievements article > * {
+  position: relative;
+  z-index: 1;
+}
+
+.archive-art-page--vocabulary .technique-visual::after {
+  display: none;
+}
+
+.archive-art-page--vocabulary .technique-visual__symbol {
+  background:
+    radial-gradient(circle, color-mix(in oklab, var(--color-primary) 12%, transparent), transparent 60%),
+    transparent;
+}
+
+.archive-art-page--vocabulary .technique-visual__vocab-symbol svg {
+  filter: none;
+  stroke-width: 1.8;
+}
+
+.archive-art-page--vocabulary .technique-visual__vocab-symbol--red,
+.archive-art-page--vocabulary .technique-visual__vocab-symbol--blue,
+.archive-art-page--vocabulary .technique-visual__vocab-symbol--gold,
+.archive-art-page--vocabulary .technique-visual__vocab-symbol--green,
+.archive-art-page--vocabulary .technique-visual__vocab-symbol--violet,
+.archive-art-page--vocabulary .technique-visual__vocab-symbol--orange {
+  color: var(--color-primary);
+}
+
+.archive-art-page--poomsae .poomsae-hero__image {
+  filter: grayscale(0.5) contrast(1.14) brightness(0.72);
+  mix-blend-mode: normal;
+  opacity: 0.38;
+}
+
+.archive-art-page--poomsae .poomsae-hero > div:last-child {
+  min-height: clamp(24rem, 48svh, 38rem);
+}
+
+.archive-art-page--poomsae .poomsae-hero__wash {
+  background:
+    radial-gradient(ellipse at 84% 20%, color-mix(in oklab, var(--color-primary) 11%, transparent), transparent 32rem),
+    radial-gradient(circle at 88% 18%, transparent 0 2.8rem, color-mix(in oklab, var(--color-primary) 15%, transparent) 2.86rem 2.93rem, transparent 3rem 4rem),
+    linear-gradient(90deg, color-mix(in oklab, var(--color-background) 98%, transparent) 8%, color-mix(in oklab, var(--color-background) 78%, transparent) 54%, color-mix(in oklab, var(--color-background) 34%, transparent)),
+    linear-gradient(0deg, var(--color-background), transparent 70%);
+}
+
+.archive-art-page--poomsae .poomsae-hero__glyph {
+  -webkit-text-stroke-color: color-mix(in oklab, var(--color-primary) 45%, transparent);
+}
+
+.archive-art-page--poomsae .poomsae-video {
+  background-color: var(--color-background);
+}
+
+.archive-art-page--achievements article {
+  background:
+    radial-gradient(ellipse at 0% 0%, color-mix(in oklab, var(--color-primary) 8%, transparent), transparent 55%),
+    color-mix(in oklab, var(--color-card) 86%, var(--color-background));
+}
+
+.archive-art-page--foundation .identity-lab > .mx-auto {
+  display: grid;
+}
+
+.archive-art-page--foundation .identity-lab > .mx-auto > div:first-child {
+  text-align: center;
+}
+
+.archive-art-page--foundation .identity-lab__display {
+  grid-template-columns: minmax(12rem, 16rem) minmax(0, 1fr);
+  justify-content: center;
+  max-width: 58rem;
+  margin: 3rem auto 0;
+}
+
+.archive-art-page--foundation .identity-lab__mark {
+  width: min(16rem, 100%);
+  transform: none;
+}
+
+.archive-art-page--foundation .identity-lab__display:hover .identity-lab__mark {
+  transform: none;
+}
+
+.archive-art-page--foundation .identity-lab__display > div:last-child {
+  max-width: 34rem;
+  padding-inline: 1.25rem;
+}
+
+.archive-art-page--foundation .identity-lab__display h3 {
+  color: var(--color-primary);
+}
+
+.archive-art-page--foundation .identity-lab__tabs {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 58rem;
+  margin-inline: auto;
+}
+
+.archive-art-page--foundation .identity-lab > .mx-auto > .mt-12 {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  justify-items: center;
+}
+
+.archive-art-page--foundation .identity-lab > .mx-auto > .mt-12 > div:first-child {
+  max-width: 52rem;
+  text-align: center;
+}
+
+.archive-art-page--foundation .identity-lab__pyramid-wrap {
+  width: min(100%, 56rem);
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 1rem;
+}
+
+.archive-art-page--foundation .identity-lab__pyramid {
+  width: 100%;
+  min-height: 25rem;
+  gap: 0.7rem;
+  padding-block: 1.5rem;
+}
+
+.archive-art-page--foundation .identity-lab__level {
+  height: 3.3rem;
+  border-color: color-mix(in oklab, var(--color-primary) 60%, var(--color-border));
+  background: color-mix(in oklab, var(--color-card) 78%, transparent);
+  box-shadow: 0 3px 0 color-mix(in oklab, var(--color-foreground) 12%, transparent);
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  transform: none;
+}
+
+.archive-art-page--foundation .identity-lab__level.is-active,
+.archive-art-page--foundation .identity-lab__level:hover {
+  transform: none;
+}
+
+.archive-art-page--foundation .identity-lab__level--1 { width: 42%; }
+.archive-art-page--foundation .identity-lab__level--2 { width: 56%; }
+.archive-art-page--foundation .identity-lab__level--3 { width: 70%; }
+.archive-art-page--foundation .identity-lab__level--4 { width: 84%; }
+.archive-art-page--foundation .identity-lab__level--5 { width: 98%; }
+
+.archive-art-page--foundation .identity-lab__pyramid-detail {
+  width: 100%;
+  max-width: 44rem;
+}
+
+@media (max-width: 767px) {
+  .antique-art-rails {
+    display: none;
+  }
+
+  .archive-art-page .viper-system__visual {
+    min-height: 18rem;
+  }
+
+  .archive-art-page--foundation .identity-lab__display {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
+  }
+
+  .archive-art-page--foundation .identity-lab__tabs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .archive-art-page--foundation .identity-lab__mark {
+    width: min(16rem, 68vw);
+  }
+
+  .archive-art-page--foundation .identity-lab__level {
+    height: 2.8rem;
+    font-size: 0.62rem;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1100px) {
+  .antique-art-rails {
+    opacity: 0.58;
+  }
+
+  .antique-art-rails__side {
+    flex-basis: 9rem;
+  }
+
+  .antique-art-rails__calligraphy {
+    font-size: 2.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .archive-art-page *,
+  .archive-art-page *::before,
+  .archive-art-page *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+}

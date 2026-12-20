@@ -447,9 +447,9 @@ iframe:focus-visible {
 }
 
 .app-content--revealing {
-  filter: blur(0);
+  filter: none;
   opacity: 1;
-  transform: scale(1);
+  transform: none;
 }
 
 .breaking-board-intro {

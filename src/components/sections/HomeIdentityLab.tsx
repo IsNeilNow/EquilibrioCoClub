@@ -1,7 +1,8 @@
-import { useEffect, useState } from "react";
-import { InteractiveSymbolScene } from "@/components/taekwondo/InteractiveSymbolScene";
+import { useState } from "react";
+import { InteractiveSymbolScene, PyramidScene } from "@/components/taekwondo/InteractiveSymbolScene";
+import { SymbolEmblem } from "@/components/taekwondo/SymbolEmblem";
 
-type IdentityId = "cobra" | "rosa" | "taegeuk" | "cinturones";
+type IdentityId = "cobra" | "rosa" | "taegeuk";
 
 const identities: {
   id: IdentityId;
@@ -11,31 +12,24 @@ const identities: {
 }[] = [
   {
     id: "cobra",
-    label: "Cobra VAIPER",
+    label: "La cobra · VIPER",
     hangul: "용기",
     description:
-      "La cobra representa la alerta y el valor: observar antes de actuar, moverse con precisión y proteger sin perder el control.",
+      "La cobra es nuestro escudo de armas y representa VIPER, el sistema de combate creado en la Fundación. Más que una técnica, expresa una filosofía de supervivencia y control basada en dos fases: agarrar y golpear.",
   },
   {
     id: "rosa",
     label: "Rosa",
     hangul: "강인함",
     description:
-      "La rosa representa la feminidad, la belleza y la fortaleza de las mujeres. Sus pétalos hablan de delicadeza; sus espinas, de una fuerza capaz de defenderse.",
+      "Representa la esencia de la mujer en nuestra Fundación. Sus pétalos simbolizan belleza, gracia y sensibilidad; sus espinas, fuerza, determinación y capacidad de defensa. Es equilibrio entre delicadeza exterior y poder interior inquebrantable.",
   },
   {
     id: "taegeuk",
-    label: "Yin-yang",
+    label: "Yin-yang en movimiento",
     hangul: "조화",
     description:
-      "El Taegeuk une los opuestos: potencia y suavidad, ataque y defensa, esfuerzo y recuperación. El equilibrio es una práctica.",
-  },
-  {
-    id: "cinturones",
-    label: "Cinturones",
-    hangul: "성장",
-    description:
-      "Cada color registra una etapa de comprensión. Avanzar no es acumular rangos, sino volver a lo esencial con más control.",
+      "El símbolo clásico, rodeado de aspas, representa un ciclo perpetuo. El giro desdibuja los límites entre blanco y negro y crea un gris integrador: el equilibrio también consiste en aceptar el cambio constante.",
   },
 ];
 
@@ -43,12 +37,12 @@ const priorityLevels = [
   {
     title: "BIENESTAR",
     detail:
-      "Tu bienestar es lo primero. Cuida tu cuerpo, recupera tus lesiones y adapta el entrenamiento con ayuda de tu profesor.",
+      "Es la base de todo. Cuida tu cuerpo, atiende tus lesiones y adapta el entrenamiento con ayuda de tu profesor.",
   },
   {
     title: "FAMILIA",
     detail:
-      "La familia da apoyo y amor. Es válido estar presente en los momentos importantes con tus seres queridos.",
+      "La familia ofrece apoyo y afecto. Estar presente para tus seres queridos también forma parte de una vida equilibrada.",
   },
   {
     title: "ESTUDIO",
@@ -70,28 +64,8 @@ const priorityLevels = [
 export function HomeIdentityLab() {
   const [activeIdentity, setActiveIdentity] = useState<IdentityId>("cobra");
   const [activePriority, setActivePriority] = useState(0);
-  const [secondsLeft, setSecondsLeft] = useState(8);
   const identity = identities.find(({ id }) => id === activeIdentity) ?? identities[0];
   const priority = priorityLevels[activePriority];
-
-  useEffect(() => {
-    const timer = window.setInterval(() => {
-      setSecondsLeft((current) => {
-        if (current <= 1) {
-          setActivePriority((selected) => (selected + 1) % priorityLevels.length);
-          return 8;
-        }
-        return current - 1;
-      });
-    }, 1000);
-
-    return () => window.clearInterval(timer);
-  }, []);
-
-  const selectPriority = (index: number) => {
-    setActivePriority(index);
-    setSecondsLeft(8);
-  };
 
   return (
     <section
@@ -102,13 +76,13 @@ export function HomeIdentityLab() {
       <div className="mx-auto max-w-[90rem] px-6 py-20 sm:px-8 sm:py-28 lg:px-10">
         <div className="grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-end">
           <div>
-            <p className="eyebrow">02 — Identidad</p>
+            <p className="eyebrow">02 — Símbolos de equilibrio</p>
             <h2 className="mt-3 max-w-3xl text-4xl uppercase sm:text-6xl">
               Un símbolo también
               <span className="text-primary"> entrena.</span>
             </h2>
             <p className="mt-6 max-w-xl text-sm leading-relaxed text-muted-foreground">
-              Explora los cuatro signos que acompañan el camino de Equilibrio.
+              Explora los símbolos que acompañan el camino de Equilibrio.
               Cada uno traduce una actitud del dojang y se activa con teclado,
               toque o puntero.
             </p>
@@ -128,7 +102,7 @@ export function HomeIdentityLab() {
             </div>
           </div>
         </div>
-        <div className="identity-lab__tabs mt-10 grid sm:grid-cols-4" role="tablist" aria-label="Símbolos de identidad">
+        <div className="identity-lab__tabs mt-10 grid sm:grid-cols-3" role="tablist" aria-label="Símbolos de identidad">
           {identities.map((item) => (
             <button
               key={item.id}
@@ -138,72 +112,44 @@ export function HomeIdentityLab() {
               className="identity-lab__tab"
               onClick={() => setActiveIdentity(item.id)}
             >
+              <SymbolEmblem kind={item.id} />
               <span>{item.hangul}</span>
               {item.label}
             </button>
           ))}
         </div>
-        <div className="mt-20 grid gap-10 border-t border-border/80 pt-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
-          <div>
-            <p className="eyebrow">03 — El equilibrio de la vida</p>
+        <div className="mt-12 border-t border-border/80 pt-10">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="eyebrow">03 — La pirámide del equilibrio</p>
             <h2 className="mt-3 text-3xl uppercase sm:text-5xl">
               Organizar para <span className="text-primary">avanzar.</span>
             </h2>
-            <p className="mt-5 max-w-md text-sm leading-relaxed text-muted-foreground">
-              Pulsa cada nivel para recordar qué debe sostener tu camino antes
-              de volver al dojang.
+            <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+              El recorrido empieza por el bienestar, pasa por la familia, el
+              estudio y el trabajo, y busca el equilibrio en la vida diaria.
             </p>
-            <div className="mt-7 flex flex-wrap items-center gap-2" role="tablist" aria-label="Niveles de prioridad">
+          </div>
+          <div className="identity-lab__pyramid-wrap">
+            <PyramidScene
+              niveles={priorityLevels.map(({ title }) => title)}
+              activo={activePriority}
+              onSelect={setActivePriority}
+            />
+            <div className="pyramid-levels" role="group" aria-label="Niveles de la pirámide, de la cima a la base">
               {priorityLevels.map((level, index) => (
                 <button
                   key={level.title}
                   type="button"
-                  role="tab"
-                  aria-selected={index === activePriority}
-                  className="identity-lab__priority-button"
-                  onClick={() => selectPriority(index)}
+                  className="pyramid-levels__button"
+                  onClick={() => setActivePriority(index)}
+                  aria-pressed={index === activePriority}
+                  aria-label={`Nivel ${index + 1}: ${level.title}`}
                 >
-                  {index + 1}
+                  <span>{index + 1}</span>
+                  {level.title}
                 </button>
               ))}
-              <span className="identity-lab__priority-timer" aria-live="polite">
-                Siguiente nivel en {secondsLeft}s
-              </span>
             </div>
-            <p className="mt-6 font-display text-xs uppercase tracking-[0.18em] text-muted-foreground">
-              Nivel seleccionado
-            </p>
-            <p className="mt-2 font-display text-lg uppercase text-primary" aria-live="polite">
-              {priority.title}
-            </p>
-            <p className="mt-2 max-w-md text-sm leading-relaxed text-muted-foreground" aria-live="polite">
-              {priority.detail}
-            </p>
-          </div>
-          <div className="identity-lab__pyramid-wrap">
-            <div className="identity-lab__pyramid" aria-label="Pirámide interactiva de prioridades">
-              {[...priorityLevels].reverse().map((level, displayIndex) => {
-                const priorityIndex = priorityLevels.length - 1 - displayIndex;
-                return (
-                <button
-                  key={level.title}
-                  type="button"
-                  className={`identity-lab__level identity-lab__level--${displayIndex + 1} ${priorityIndex === activePriority ? "is-active" : ""}`}
-                  onClick={() => selectPriority(priorityIndex)}
-                  aria-pressed={priorityIndex === activePriority}
-                  aria-label={`Nivel ${priorityIndex + 1}: ${level.title}`}
-                >
-                  <span>{level.title}</span>
-                </button>
-                );
-              })}
-            </div>
-            <InteractiveSymbolScene
-              kind="taegeuk"
-              priority={activePriority + 1}
-              label={`Prioridad ${priority.title}`}
-              onPrioritySelect={selectPriority}
-            />
             <div className="identity-lab__pyramid-detail" aria-live="polite">
               <span>{String(activePriority + 1).padStart(2, "0")}</span>
               <div>
@@ -212,6 +158,23 @@ export function HomeIdentityLab() {
               </div>
             </div>
           </div>
+        </div>
+        <div className="mt-16 border-t border-border/80 pt-10">
+          <p className="eyebrow">Jerarquía Sambombi</p>
+          <h3 className="mt-3 text-3xl uppercase">
+            Poder <span className="text-primary">responsable.</span>
+          </h3>
+          <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+            El Maestro Sambombi lidera el grupo y porta el uniforme negro. Su
+            poder no significa dominar a otros: es la responsabilidad de guiar,
+            proteger, enseñar con el ejemplo y tomar decisiones en beneficio de
+            la comunidad.
+          </p>
+          <blockquote className="mt-6 max-w-3xl border-l-2 border-primary pl-5 text-sm leading-relaxed text-foreground">
+            <strong className="text-primary">Poder:</strong> la capacidad de
+            liderar con responsabilidad, proteger con valentía y actuar con
+            determinación al servicio de la comunidad.
+          </blockquote>
         </div>
       </div>
     </section>

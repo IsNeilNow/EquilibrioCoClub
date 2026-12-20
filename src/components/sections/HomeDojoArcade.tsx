@@ -1,7 +1,8 @@
+import { SymbolEmblem } from "@/components/taekwondo/SymbolEmblem";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { KeyboardEvent as ReactKeyboardEvent } from "react";
 import { createPortal } from "react-dom";
-import { ArrowLeft, ArrowUp, Pause, X } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Pause, X } from "lucide-react";
 import "@/styles/global/home-dojo-arcade.css";
 
 type GameId = "cobra" | "flower" | "balance";
@@ -461,35 +462,105 @@ function drawCobraHead(
   context.rotate(angle[direction]);
   context.shadowColor = "rgba(17, 12, 9, 0.48)";
   context.shadowBlur = 6;
-  context.fillStyle = "#d6a16f";
+  context.lineJoin = "round";
+  context.lineCap = "round";
+  context.strokeStyle = "#b9302a";
+  context.lineWidth = 1.6;
   context.beginPath();
-  context.moveTo(13, 0);
-  context.quadraticCurveTo(8, 8, 0, 8);
-  context.quadraticCurveTo(-7, 8, -9, 2);
-  context.quadraticCurveTo(-11, -6, -4, -9);
-  context.quadraticCurveTo(0, -12, 4, -8);
-  context.quadraticCurveTo(11, -7, 13, 0);
+  context.moveTo(17, 0);
+  context.lineTo(24, 0);
+  context.lineTo(28, -3);
+  context.moveTo(24, 0);
+  context.lineTo(28, 3);
+  context.stroke();
+  context.strokeStyle = "#120d0a";
+  context.lineWidth = 2;
+  context.fillStyle = "#a8342b";
+  context.beginPath();
+  context.moveTo(8, 0);
+  context.bezierCurveTo(6, -16, -8, -20, -18, -5);
+  context.lineTo(-18, 5);
+  context.bezierCurveTo(-8, 20, 6, 16, 8, 0);
   context.fill();
   context.shadowBlur = 0;
-  context.strokeStyle = "#f0c997";
-  context.lineWidth = 1.4;
+  context.stroke();
+  context.strokeStyle = "#f0cf9f";
+  context.lineWidth = 1.6;
   context.beginPath();
-  context.moveTo(-4, -7);
-  context.quadraticCurveTo(0, -15, 5, -8);
+  context.arc(-6, -6.5, 3, 0, Math.PI * 2);
+  context.moveTo(-3, 6.5);
+  context.arc(-6, 6.5, 3, 0, Math.PI * 2);
+  context.stroke();
+  context.fillStyle = "#e0ae79";
+  context.strokeStyle = "#120d0a";
+  context.lineWidth = 1.8;
+  context.beginPath();
+  context.moveTo(18, 0);
+  context.bezierCurveTo(16, -8, 4, -9, 0, 0);
+  context.bezierCurveTo(4, 9, 16, 8, 18, 0);
   context.fill();
   context.stroke();
-  context.fillStyle = "#29231d";
+  context.fillStyle = "#120d0a";
   context.beginPath();
-  context.arc(4, -4, 1.35, 0, Math.PI * 2);
-  context.arc(4, 4, 1.35, 0, Math.PI * 2);
+  context.arc(9, -4, 1.6, 0, Math.PI * 2);
+  context.arc(9, 4, 1.6, 0, Math.PI * 2);
   context.fill();
-  context.strokeStyle = "#704735";
-  context.lineWidth = 1.2;
+  context.restore();
+}
+
+function drawRose(context: CanvasRenderingContext2D, x: number, y: number, radius: number, angle: number) {
+  context.save();
+  context.translate(x, y);
+  context.rotate(angle);
+  context.shadowBlur = 0;
+  context.strokeStyle = "rgba(42, 15, 13, 0.55)";
+  context.lineWidth = 0.5;
+  for (const [size, color, turn] of [[1, "#8e231d", 0], [0.68, "#b9302a", 0.6], [0.38, "#dd6a58", 0.2]] as const) {
+    context.fillStyle = color;
+    for (let petal = 0; petal < 5; petal += 1) {
+      const a = turn + (petal / 5) * Math.PI * 2;
+      context.beginPath();
+      context.arc(Math.cos(a) * radius * size * 0.55, Math.sin(a) * radius * size * 0.55, radius * size * 0.52, 0, Math.PI * 2);
+      context.fill();
+      context.stroke();
+    }
+  }
+  context.restore();
+}
+
+function drawBlossom(context: CanvasRenderingContext2D, x: number, y: number, radius: number) {
+  context.fillStyle = "rgba(255, 238, 222, 0.92)";
+  for (let petal = 0; petal < 5; petal += 1) {
+    const a = -Math.PI / 2 + (petal / 5) * Math.PI * 2;
+    context.beginPath();
+    context.arc(x + Math.cos(a) * radius * 0.62, y + Math.sin(a) * radius * 0.62, radius * 0.46, 0, Math.PI * 2);
+    context.fill();
+  }
+  context.fillStyle = "#b9302a";
   context.beginPath();
-  context.moveTo(10, -1.5);
-  context.lineTo(15, -2.5);
-  context.moveTo(10, 1.5);
-  context.lineTo(15, 2.5);
+  context.arc(x, y, radius * 0.28, 0, Math.PI * 2);
+  context.fill();
+}
+
+function drawTaegeuk(context: CanvasRenderingContext2D, x: number, y: number, radius: number, angle: number) {
+  context.save();
+  context.translate(x, y);
+  context.rotate(angle);
+  context.fillStyle = "#b9302a";
+  context.beginPath();
+  context.arc(0, 0, radius, 0, Math.PI * 2);
+  context.fill();
+  context.shadowBlur = 0;
+  context.fillStyle = "#234a78";
+  context.beginPath();
+  context.arc(0, 0, radius, 0, Math.PI);
+  context.arc(-radius / 2, 0, radius / 2, Math.PI, 0);
+  context.arc(radius / 2, 0, radius / 2, Math.PI, 0, true);
+  context.fill();
+  context.strokeStyle = "#f4ead3";
+  context.lineWidth = 1.6;
+  context.beginPath();
+  context.arc(0, 0, radius, 0, Math.PI * 2);
   context.stroke();
   context.restore();
 }
@@ -550,9 +621,9 @@ function drawGame(context: CanvasRenderingContext2D, session: ArcadeSession) {
       offsetX + fieldWidth,
       offsetY + fieldHeight,
     );
-    bodyGradient.addColorStop(0, "#e0ae79");
-    bodyGradient.addColorStop(0.5, "#bc7953");
-    bodyGradient.addColorStop(1, "#875039");
+    bodyGradient.addColorStop(0, "#d0483c");
+    bodyGradient.addColorStop(0.5, "#b9302a");
+    bodyGradient.addColorStop(1, "#8e231d");
     context.lineCap = "round";
     context.lineJoin = "round";
     context.beginPath();
@@ -603,25 +674,8 @@ function drawGame(context: CanvasRenderingContext2D, session: ArcadeSession) {
       context.fill();
       context.strokeStyle = "rgba(255, 232, 205, 0.4)";
       context.stroke();
-      context.strokeStyle = "rgba(255, 235, 207, 0.23)";
-      context.beginPath();
-      context.moveTo(brick.x + 7, brick.y + 4);
-      context.lineTo(brick.x + 45, brick.y + 4);
-      context.stroke();
-      context.fillStyle = "rgba(255, 235, 207, 0.72)";
-      context.beginPath();
-      context.arc(brick.x + 26, brick.y + 8, 1.2, 0, Math.PI * 2);
-      context.fill();
+      drawBlossom(context, brick.x + 26, brick.y + 7.5, 6.5);
     });
-    context.save();
-    context.globalAlpha = 0.72;
-    context.strokeStyle = "#e4c7aa";
-    context.lineWidth = 1.5;
-    context.beginPath();
-    context.moveTo(session.ball.x, session.ball.y + 10);
-    context.quadraticCurveTo(session.ball.x - 17, session.ball.y + 28, session.ball.x - 27, session.ball.y + 16);
-    context.stroke();
-    context.restore();
     context.fillStyle = "#d6b58d";
     roundRect(context, session.paddleX - 48, HEIGHT - 35, 96, 9, 5);
     context.fill();
@@ -629,10 +683,7 @@ function drawGame(context: CanvasRenderingContext2D, session: ArcadeSession) {
     context.fillRect(session.paddleX - 28, HEIGHT - 33, 56, 2);
     context.shadowColor = "rgba(229, 185, 132, 0.7)";
     context.shadowBlur = 16;
-    context.fillStyle = "#f1d1a1";
-    context.beginPath();
-    context.arc(session.ball.x, session.ball.y, 7, 0, Math.PI * 2);
-    context.fill();
+    drawRose(context, session.ball.x, session.ball.y, 13, session.elapsed * 2.4);
     context.shadowBlur = 0;
     return;
   }
@@ -653,10 +704,7 @@ function drawGame(context: CanvasRenderingContext2D, session: ArcadeSession) {
   context.fill();
   context.shadowColor = "rgba(236, 212, 174, 0.75)";
   context.shadowBlur = 18;
-  context.fillStyle = "#ead3b2";
-  context.beginPath();
-  context.arc(session.ball.x, session.ball.y, 9, 0, Math.PI * 2);
-  context.fill();
+  drawTaegeuk(context, session.ball.x, session.ball.y, 12, session.elapsed * 4);
   context.restore();
   context.font = "600 32px Oswald, sans-serif";
   context.fillStyle = "rgba(229, 208, 176, 0.72)";
@@ -1055,10 +1103,10 @@ function ArcadeCanvas({
             <ArrowLeft />
           </button>
           <button onClick={() => direction("down")} aria-label="Abajo">
-            <ArrowUp className="rotate-180" />
+            <ArrowDown />
           </button>
           <button onClick={() => direction("right")} aria-label="Derecha">
-            <ArrowLeft className="rotate-180" />
+            <ArrowRight />
           </button>
         </div>
       )}
@@ -1093,49 +1141,10 @@ function ArcadeCanvas({
   );
 }
 
+const emblemas = { cobra: "cobra", flower: "rosa", balance: "taegeuk" } as const;
+
 function Emblem({ game }: { game: GameId }) {
-  if (game === "flower") {
-    return (
-      <svg viewBox="0 0 100 100" aria-hidden="true">
-        <g className="arcade-emblem__flower">
-          {Array.from({ length: 5 }, (_, index) => (
-            <path
-              key={index}
-              d="M50 51c-7-5-11-12-10-20 1-7 5-12 10-16 5 4 9 9 10 16 1 8-3 15-10 20Z"
-              transform={`rotate(${index * 72} 50 50)`}
-            />
-          ))}
-        </g>
-        <circle className="arcade-emblem__flower-center" cx="50" cy="50" r="6" />
-        <path className="arcade-emblem__flower-stamen" d="M50 44v-7m-4 9-5-5m13 5 5-5" />
-      </svg>
-    );
-  }
-  if (game === "balance") {
-    return (
-      <svg viewBox="0 0 100 100" aria-hidden="true">
-        <circle className="arcade-emblem__taegeuk-base" cx="50" cy="50" r="38" />
-        <path className="arcade-emblem__taegeuk-dark" d="M50 12a38 38 0 0 1 0 76 19 19 0 0 1 0-38 19 19 0 0 0 0-38Z" />
-        <circle className="arcade-emblem__taegeuk-dot-dark" cx="50" cy="31" r="6" />
-        <circle className="arcade-emblem__taegeuk-dot-light" cx="50" cy="69" r="6" />
-        <circle className="arcade-emblem__taegeuk-ring" cx="50" cy="50" r="43" />
-        <g className="arcade-emblem__trigram">
-          <path d="M8 37h8m-8 4h8m-8 4h8" />
-          <path d="M84 55h8m-8 4h8m-8 4h8" />
-        </g>
-      </svg>
-    );
-  }
-  return (
-    <svg viewBox="0 0 100 100" aria-hidden="true">
-      <path className="arcade-emblem__cobra-body" d="M48 39c-3 8-12 10-19 17-7 8-4 19 5 25 12 10 34 9 43-2 8-10 1-21-10-23-8-2-16 1-17 7-1 5 4 9 10 9" />
-      <path className="arcade-emblem__cobra-neck" d="M49 42c-1-5-5-8-8-12" />
-      <path className="arcade-emblem__cobra-hood" d="M35 27c-6-7-5-16 2-20 4-2 8 1 13 1s9-3 13-1c7 4 8 13 2 20l-6 9c-5-3-13-3-18 0l-6-9Z" />
-      <path className="arcade-emblem__cobra-face" d="M39 28c4 3 8 4 11 4s7-1 11-4m-11 4v5" />
-      <circle className="arcade-emblem__eye" cx="43" cy="20" r="2.2" />
-      <circle className="arcade-emblem__eye" cx="57" cy="20" r="2.2" />
-    </svg>
-  );
+  return <SymbolEmblem kind={emblemas[game]} />;
 }
 
 export function HomeDojoArcade() {

@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-type VideoCategory = "paz" | "todos" | "femenina";
+type VideoCategory = "paz" | "todos" | "femenina" | "club";
 
 const activities = [
   ["01", "Intercambios", "Entrenamientos grupales con otros clubes para compartir conocimientos y experiencias."],
@@ -10,6 +10,7 @@ const activities = [
   ["05", "Acompañamiento psicológico", "Apoyo psicológico para los integrantes de la corporación."],
   ["06", "Liderazgo", "Formación de personas íntegras con valores y enseñanzas para la vida."],
   ["07", "Crecimiento personal", "Talleres cada dos meses orientados por el psicólogo."],
+  ["08", "Proyección comunitaria", "Jornadas abiertas para compartir el Taekwondo y fortalecer la convivencia en la comunidad."],
 ];
 
 const schedule = [
@@ -28,6 +29,15 @@ const videos: { category: VideoCategory; title: string; id: string; description:
   { category: "paz", title: "Artes Marciales por la Paz III", id: "AnpFferFjDc", description: "El deporte como espacio de convivencia." },
   { category: "todos", title: "Artes Marciales para Todos", id: "kjMV3Z7InZY", description: "Una práctica abierta a la comunidad." },
   { category: "femenina", title: "Defensa Personal Femenina", id: "Sw40sLAyX4o", description: "Fortaleza, prevención y autonomía." },
+  { category: "club", title: "Video del club 01", id: "CZowysyMAdU", description: "Material audiovisual de Club Equilibrio." },
+  { category: "club", title: "Video del club 02", id: "dkSNjNQaNvU", description: "Material audiovisual de Club Equilibrio." },
+  { category: "club", title: "Video del club 03", id: "ziUv78zZ7Jk", description: "Material audiovisual de Club Equilibrio." },
+  { category: "club", title: "Video del club 04", id: "GVc1vwOeyXw", description: "Material audiovisual de Club Equilibrio." },
+  { category: "club", title: "Video del club 05", id: "VjdRu3qNomQ", description: "Material audiovisual de Club Equilibrio." },
+  { category: "club", title: "Video del club 06", id: "3qtv5nFEQTE", description: "Material audiovisual de Club Equilibrio." },
+  { category: "club", title: "Video corto del club 01", id: "F0Zm1BpAxY8", description: "Video corto de Club Equilibrio." },
+  { category: "club", title: "Video corto del club 02", id: "6rJQJVMGs9M", description: "Video corto de Club Equilibrio." },
+  { category: "club", title: "Video corto del club 03", id: "N8n_CKakeV0", description: "Video corto de Club Equilibrio." },
 ];
 
 export function ClubProgram() {
@@ -68,7 +78,7 @@ export function ClubProgram() {
           </div>
           <div className="mt-16">
             <p className="eyebrow">Nuestras actividades</p>
-            <div className="mt-6 grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-4">
+            <div className="club-program__activities mt-6 grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-4">
               {activities.map(([number, title, detail]) => (
                 <article key={title} className="club-program__activity group bg-background p-5 transition-transform duration-300 hover:-translate-y-1">
                   <span className="font-display text-xs text-primary">{number}</span>
@@ -81,29 +91,37 @@ export function ClubProgram() {
           <div className="mt-16 grid gap-10 lg:grid-cols-[1.2fr_0.8fr]">
             <div>
               <p className="eyebrow">Cronograma semanal</p>
-              <div className="mt-5 overflow-x-auto border border-border">
+              <div className="club-program__schedule mt-5 overflow-x-auto border border-border">
                 <table className="w-full min-w-[34rem] text-left text-sm">
-                  <thead className="bg-card font-display text-xs uppercase tracking-[0.15em] text-primary">
+                  <thead className="club-program__schedule-head bg-card font-display text-xs uppercase tracking-[0.15em] text-primary">
                     <tr><th className="p-4">Día</th><th className="p-4">Horario</th><th className="p-4">Grupo</th></tr>
                   </thead>
                   <tbody>
                     {schedule.map(([day, time, group]) => (
-                      <tr key={`${day}-${time}`} className="border-t border-border/70">
-                        <td className="p-4">{day}</td><td className="p-4 text-muted-foreground">{time}</td><td className="p-4 text-muted-foreground">{group}</td>
+                      <tr key={`${day}-${time}`} className="club-program__schedule-row border-t border-border/70">
+                        <td className="p-4 font-medium">{day}</td><td className="p-4 text-muted-foreground">{time}</td><td className="p-4 text-muted-foreground">{group}</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
             </div>
-            <div>
-              <p className="eyebrow">Datos del plan deportivo</p>
-              <ul className="mt-5 space-y-3 text-sm text-muted-foreground">
-                <li>Entrenamientos semestrales: 72 días.</li>
-                <li>Intercolegiados: anualmente, en julio.</li>
-                <li>Talleres de crecimiento personal: cada dos meses.</li>
-                <li>Intercambios con otros clubes: cuatro veces al año.</li>
-              </ul>
+            <div className="club-program__events">
+              <p className="eyebrow">Eventos y plan deportivo</p>
+              <div className="mt-5 grid gap-3">
+                {[
+                  ["72 días", "Entrenamientos semestrales", "Formación continua durante cada semestre."],
+                  ["Julio", "Intercolegiados", "Encuentro deportivo anual."],
+                  ["Cada 2 meses", "Talleres de crecimiento", "Espacios orientados por el psicólogo."],
+                  ["4 al año", "Intercambios de clubes", "Jornadas para compartir experiencias y entrenamiento."],
+                ].map(([cadence, title, detail]) => (
+                  <article key={title} className="club-program__event bg-background p-4">
+                    <span className="club-program__event-cadence font-display text-xs uppercase text-primary">{cadence}</span>
+                    <h3 className="mt-2 font-display text-base uppercase">{title}</h3>
+                    <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{detail}</p>
+                  </article>
+                ))}
+              </div>
             </div>
           </div>
         </div>
@@ -117,6 +135,7 @@ export function ClubProgram() {
               ["paz", "Artes Marciales por la Paz"],
               ["todos", "Artes Marciales para Todos"],
               ["femenina", "Defensa Personal Femenina"],
+              ["club", "Videos del club"],
             ].map(([value, label]) => (
               <button key={value} type="button" role="tab" aria-selected={value === category} onClick={() => setCategory(value as VideoCategory)} className="border border-border px-4 py-3 font-display text-xs uppercase tracking-[0.1em] transition-colors hover:border-primary aria-selected:border-primary">
                 {label}
