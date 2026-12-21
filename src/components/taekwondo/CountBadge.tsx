@@ -2,9 +2,9 @@ import { useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { extensionAt } from "@/hooks/useTechniqueMotion";
-import { COUNT_TERMS } from "@/hooks/useTechniquePoses";
+import { countTerms } from "@/hooks/useTechniquePoses";
 
-const HANGUL = [
+const hangul = [
   "하나",
   "둘",
   "셋",
@@ -25,7 +25,7 @@ export function CountBadge({
   technique: string;
   position?: [number, number, number];
 }) {
-  const idx = COUNT_TERMS.indexOf(technique);
+  const idx = countTerms.indexOf(technique);
   const material = useRef<THREE.SpriteMaterial>(null);
   const sprite = useRef<THREE.Sprite>(null);
   const texture = useMemo(() => {
@@ -47,7 +47,7 @@ export function CountBadge({
     ctx.fillText(String(idx + 1), 82, 80);
     ctx.fillStyle = "#f4f4f5";
     ctx.font = "600 38px sans-serif";
-    ctx.fillText(HANGUL[idx] ?? "", 176, 82);
+    ctx.fillText(hangul[idx] ?? "", 176, 82);
     const result = new THREE.CanvasTexture(canvas);
     result.colorSpace = THREE.SRGBColorSpace;
     return result;

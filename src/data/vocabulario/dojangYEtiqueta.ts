@@ -4,6 +4,7 @@ export const dojangYEtiqueta: ITermino[] = [
   {
     slug: "dojang",
     hangul: "도장",
+    hanja: "道場",
     romanizacion: "Dojang",
     significado: "Sala de entrenamiento",
     categoria: "Dojang y etiqueta",
@@ -18,6 +19,7 @@ export const dojangYEtiqueta: ITermino[] = [
   {
     slug: "dobok",
     hangul: "도복",
+    hanja: "道服",
     romanizacion: "Dobok",
     significado: "Uniforme",
     categoria: "Dojang y etiqueta",
@@ -46,6 +48,7 @@ export const dojangYEtiqueta: ITermino[] = [
   {
     slug: "sabeomnim",
     hangul: "사범님",
+    hanja: "師範님",
     romanizacion: "Sabeomnim",
     significado: "Maestro (4º Dan o más)",
     categoria: "Dojang y etiqueta",
@@ -60,6 +63,7 @@ export const dojangYEtiqueta: ITermino[] = [
   {
     slug: "kwanjangnim",
     hangul: "관장님",
+    hanja: "館長님",
     romanizacion: "Kwanjangnim",
     significado: "Director de la escuela",
     categoria: "Dojang y etiqueta",
@@ -73,6 +77,7 @@ export const dojangYEtiqueta: ITermino[] = [
   {
     slug: "poomsae",
     hangul: "품새",
+    hanja: "品勢",
     romanizacion: "Poomsae",
     significado: "Formas",
     categoria: "Dojang y etiqueta",
@@ -102,6 +107,7 @@ export const dojangYEtiqueta: ITermino[] = [
   {
     slug: "kyokpa",
     hangul: "격파",
+    hanja: "擊破",
     romanizacion: "Kyokpa",
     significado: "Rotura de tablas",
     categoria: "Dojang y etiqueta",
@@ -116,6 +122,7 @@ export const dojangYEtiqueta: ITermino[] = [
   {
     slug: "kamsahamnida",
     hangul: "감사합니다",
+    hanja: "感謝합니다",
     romanizacion: "Kamsahamnida",
     significado: "Gracias",
     categoria: "Dojang y etiqueta",

@@ -3,15 +3,15 @@ import { figureStrokes } from "./FigureIcon";
 import { MovementPlayer } from "./MovementPlayer";
 import { pasosDeForma, type PasoFigura } from "@/data/poomsaeForms";
 
-const TRIGRAMAS = ["111", "110", "101", "100", "011", "010", "001", "000"];
+const trigramas = ["111", "110", "101", "100", "011", "010", "001", "000"];
 
 /** Colores del recorrido, tomados de los esquemas del club. */
-const RECORRIDOS = ["#e0b13a", "#e48a1f", "#e48a1f", "#2f8f4e", "#2f8f4e", "#2f86c4", "#2f86c4", "#8a5a34"];
+const recorridos = ["#e0b13a", "#e48a1f", "#e48a1f", "#2f8f4e", "#2f8f4e", "#2f86c4", "#2f86c4", "#8a5a34"];
 
 function Trigrama({ index, x, y }: { index: number; x: number; y: number }) {
   return (
     <g transform={`translate(${x} ${y})`} fill="var(--hanji-ink)">
-      {[...(TRIGRAMAS[index - 1] ?? "111")].reverse().map((linea, fila) =>
+      {[...(trigramas[index - 1] ?? "111")].reverse().map((linea, fila) =>
         linea === "1" ? (
           <rect key={fila} y={fila * 13} width={46} height={7} />
         ) : (
@@ -52,7 +52,7 @@ function Lamina({ index, pasos }: { index: number; pasos: PasoFigura[] }) {
     h: Math.max(...ys) - Math.min(...ys) + 150,
   };
   const fondo = Math.max(...pasos.map((paso) => paso.final.center[2])) * escala * 1.6;
-  const color = RECORRIDOS[index - 1];
+  const color = recorridos[index - 1];
   return (
     <svg className="poomsae-sheet" viewBox={`${caja.x} ${caja.y} ${caja.w} ${caja.h}`} role="img" aria-label="Lámina con el recorrido completo de la forma">
       <g fill={color} opacity={0.42}>
@@ -104,7 +104,7 @@ export function PoomsaeStudio({ index, titulo }: { index: number; titulo: string
       </div>
       {modelo ? (
         <div className="poomsae-studio__model">
-          <MovementPlayer titulo={titulo} pasos={guion} automatico camara={[1.3, 2.1, 4.4]} vista={0} recorrido={RECORRIDOS[index - 1]} />
+          <MovementPlayer titulo={titulo} pasos={guion} automatico camara={[1.3, 2.1, 4.4]} vista={0} recorrido={recorridos[index - 1]} />
         </div>
       ) : (
         <button type="button" className="poomsae-studio__sheet" onClick={() => setModelo(true)} aria-label={`Convertir la lámina de ${titulo} en modelo 3D`}>

@@ -98,16 +98,61 @@ const fichas: Record<string, Ficha> = {
   kyorugi: [["kyorugi"], "Combate", "Sparring", [guardia, [{ ...guardia, at: [0, 0.25] }, { ...guardia, at: [0, -0.15] }, guardia], [patea("cargaLado"), patea("dollyo"), patea("cargaLado"), guardia]]],
   kyokpa: [["kyokpa"], "Rotura de tablas", "Breaking", [guardia, patea("cargaLado"), patea("yeop")]],
   kamsahamnida: [["kamsa", "hamnida"], "Gracias", "Thank you", [{ ...firme, arms: "gracias", lean: [32, 0] }, { ...firme, arms: "gracias" }, { ...firme, arms: "gracias", lean: [32, 0] }], { vista: -40 }],
+
+  taekwondo: [["tae", "kwon", "do"], "El camino del pie y el puño", "The way of foot and fist", [guardia, [patea("rodilla"), patea("yeop")], [guardia, brazo("jireugi")]], { ...perfil, icono: patea("yeop") }],
+  gup: [["gup"], "Grado de cinturón de color", "Color belt grade", [{ stance: "naranhi", arms: "espalda" }, { stance: "naranhi", arms: "cinturon" }, { stance: "charyeot", arms: "cinturon" }]],
+  dan: [["dan"], "Grado de cinturón negro", "Black belt grade", [{ stance: "naranhi", arms: "cinturon" }, [firme, { ...firme, lean: [36, 0] }, firme], listo]],
+  poom: [["poomGrado"], "Grado negro de menores", "Junior black belt grade", [{ stance: "naranhi", arms: "cinturon" }, { stance: "charyeot", arms: "cinturon" }, listo]],
+  simsa: [["simsa"], "Examen de grado", "Grading exam", [[firme, { ...firme, lean: [38, 0] }, firme], listo, [carga, brazo("arae"), { ...brazo("jireugi"), side: "R" }]], { icono: brazo("arae"), vista: -42 }],
+  kukkiwon: [["kukki", "won"], "Sede mundial del Taekwondo", "World Taekwondo headquarters", [[firme, { ...firme, lean: [40, 0] }, firme], listo], { ...perfil, icono: { ...firme, lean: [40, 0] } }],
+  kyosa: [["kyosa"], "Instructor", "Instructor", [listo, [carga, brazo("an")], { stance: "naranhi", arms: "espalda" }]],
+  seonbae: [["seonbae"], "Compañero de mayor antigüedad", "Senior student", [listo, [firme, { ...firme, lean: [20, 0] }, firme], { stance: "naranhi", arms: "espalda" }]],
+  hubae: [["hubae"], "Compañero de menor antigüedad", "Junior student", [[firme, { ...firme, lean: [42, 0] }, firme], listo], { ...perfil, icono: { ...firme, lean: [42, 0] } }],
+  jeja: [["jeja"], "Discípulo", "Disciple", [[firme, { ...firme, lean: [36, 0] }], { ...firme, lean: [36, 0] }, listo], { ...perfil, icono: { ...firme, lean: [36, 0] } }],
+
+  kihap: [["kihap"], "Grito de energía", "Spirit yell", [jinete, [jinete, { ...jinete, arms: "jireugi", side: "R" }], { ...jinete, arms: "jireugi", side: "R" }], { icono: { ...jinete, arms: "jireugi", side: "R" }, vista: -40 }],
+  ki: [["ki"], "Energía vital", "Vital energy", [{ stance: "naranhi", arms: "costados" }, listo, { stance: "naranhi", arms: "guardia" }, listo], { icono: listo, vista: 16 }],
+  mudo: [["mu", "do"], "Camino marcial", "Martial way", [guardia, brazo("eolgul"), [carga, brazo("jireugi")]], { icono: brazo("eolgul"), vista: -42 }],
+  yeui: [["yeui"], "Cortesía", "Courtesy", [firme, { ...firme, lean: [40, 0] }, firme], { ...perfil, icono: { ...firme, lean: [40, 0] } }],
+  yeomchi: [["yeomchi"], "Integridad", "Integrity", [firme, { stance: "moa", arms: "boJumeok" }, firme], { icono: { stance: "moa", arms: "boJumeok" }, vista: 12 }],
+  innae: [["innae"], "Perseverancia", "Perseverance", [jinete, jinete, { ...jinete, arms: "jireugi", side: "L" }, jinete], { icono: jinete, vista: 14 }],
+  geukgi: [["geukgi"], "Autocontrol", "Self-control", [guardia, [patea("rodilla"), guardia], listo], { icono: listo, vista: 16 }],
+  "baekjeol-bulgul": [["baekjeol", "bulgul"], "Espíritu indomable", "Indomitable spirit", [guardia, [patea("saltoCarga"), patea("salto")], guardia], { ...perfil, icono: patea("salto") }],
+  jeongsin: [["jeongsin"], "Espíritu, mente", "Spirit, mind", [listo, { stance: "moa", arms: "boJumeok" }, listo], { icono: { stance: "moa", arms: "boJumeok" }, vista: 12 }],
+  taegeuk: [["taegeuk"], "Gran origen (yin-yang)", "Supreme ultimate", [listo, [carga, brazo("arae")], [carga, { ...brazo("jireugi"), side: "R" }], listo], { icono: brazo("arae"), vista: -42 }],
+  eumyang: [["eumyang"], "Yin y yang", "Yin and yang", [carga, brazo("an"), [carga, brazo("bakkat")]], { icono: brazo("an"), vista: -42 }],
+  hwarang: [["hwarang"], "Jóvenes guerreros de Silla", "Flower knights of Silla", [guardia, [patea("cargaLado"), patea("yeop")], guardia], { ...perfil, icono: patea("yeop") }],
+
+  jumeok: [["jumeok"], "Puño", "Fist", [jinete, [jinete, { ...jinete, arms: "jireugi", side: "R" }]], { icono: brazo("jireugi"), vista: -56 }],
+  sonnal: [["sonnal"], "Canto de la mano", "Hand blade", [brazo("carga", "dwitkubi"), brazo("sonnal", "dwitkubi")], { icono: brazo("sonnal", "dwitkubi"), vista: -48 }],
+  sonkkeut: [["sonkkeut"], "Punta de los dedos", "Fingertips", [brazo("sonnal"), [brazo("cintura"), brazo("punta")]], { icono: brazo("punta"), vista: -58 }],
+  batangson: [["batangson"], "Talón de la palma", "Palm heel", [brazo("cintura", "beom"), brazo("batangson", "beom")], { ...perfil, icono: brazo("batangson", "beom") }],
+  palkup: [["palkup"], "Codo", "Elbow", [carga, [carga, brazo("codo")]], { icono: brazo("codo"), vista: -40 }],
+  mureup: [["mureup"], "Rodilla", "Knee", [guardia, [guardia, patea("rodilla")], guardia], { ...perfil, icono: patea("rodilla") }],
+  balnal: [["balnal"], "Canto del pie", "Foot blade", [[guardia, patea("cargaLado")], patea("yeop"), guardia], { ...perfil, icono: patea("yeop") }],
+  apchuk: [["apchuk"], "Bola del pie", "Ball of the foot", [[guardia, patea("rodilla")], patea("ap"), guardia], { ...perfil, icono: patea("ap") }],
+  dwichuk: [["dwichuk"], "Talón", "Heel", [guardia, patea("cargaAtras"), patea("dwit"), guardia], { ...perfil, icono: patea("dwit") }],
+  baldeung: [["baldeung"], "Empeine", "Instep", [[guardia, patea("rodilla")], patea("dollyo"), guardia], { ...perfil, icono: patea("dollyo") }],
+
+  hong: [["hong"], "Rojo (competidor)", "Red competitor", [listo, guardia, [patea("cargaLado"), patea("dollyo"), guardia]], { ...perfil, icono: guardia }],
+  cheong: [["cheong"], "Azul (competidor)", "Blue competitor", [listo, guardia, [brazo("carga"), brazo("jireugi"), guardia]], { icono: guardia, vista: 60 }],
+  gyeonggo: [["gyeonggo"], "Advertencia", "Warning", [{ stance: "naranhi", arms: "costados" }, { stance: "naranhi", arms: "alto", side: "R" }], { icono: { stance: "naranhi", arms: "alto", side: "R" }, vista: -30 }],
+  gamjeom: [["gamjeom"], "Penalización", "Deduction", [{ stance: "naranhi", arms: "costados" }, { stance: "naranhi", arms: "cruz" }], { icono: { stance: "naranhi", arms: "cruz" }, vista: 8 }],
+  sigan: [["sigan"], "Tiempo", "Time", [guardia, { stance: "naranhi", arms: "alto", side: "R" }, { stance: "naranhi", arms: "cruz" }], { icono: { stance: "naranhi", arms: "cruz" }, vista: 8 }],
+  hoejeon: [["hoejeon"], "Asalto (round)", "Round", [listo, guardia, [patea("cargaLado"), patea("dollyo"), guardia]], { ...perfil, icono: patea("dollyo") }],
+  seung: [["seung"], "Ganador", "Winner", [listo, { stance: "naranhi", arms: "alto", side: "R" }], { icono: { stance: "naranhi", arms: "alto", side: "R" }, vista: -20 }],
 };
 
-conteo.forEach((id, indice) => {
+const conteoSino = ["il", "i", "sam", "sa", "o", "yuk", "chil", "pal", "gu", "sip"] as const;
+
+[conteo, conteoSino].forEach((lista) => lista.forEach((id, indice) => {
   const golpes = Array.from({ length: indice + 1 }, (_, n): PoseInput => ({
     ...jinete,
     arms: "jireugi",
     side: n % 2 ? "L" : "R",
   }));
   fichas[id] = [[id], enEspanol[indice]!, enIngles[indice]!, [jinete, golpes, jinete], { vista: 14 }];
-});
+}));
 
 const cache = new Map<string, MovimientoTermino>();
 

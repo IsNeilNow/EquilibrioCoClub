@@ -1,0 +1,117 @@
+html [data-reveal]:not([data-revealed]) {
+  opacity: 0;
+}
+
+html [data-reveal][data-revealed] {
+  --reveal-x: -3rem;
+  animation: 850ms cubic-bezier(0.18, 0.75, 0.2, 1) var(--reveal-delay, 0ms) backwards;
+}
+
+html [data-reveal-side="right"][data-revealed] {
+  --reveal-x: 3rem;
+}
+
+html [data-reveal="rise"][data-revealed] {
+  animation-name: card-reveal-rise;
+}
+
+html [data-reveal="ink"][data-revealed] {
+  animation-name: card-reveal-ink;
+  animation-duration: 1000ms;
+}
+
+html [data-reveal="tilt"][data-revealed] {
+  animation-name: card-reveal-tilt;
+  transform-origin: 0 100%;
+}
+
+html [data-reveal="slide"][data-revealed] {
+  animation-name: card-reveal-slide;
+}
+
+html [data-reveal="zoom"][data-revealed] {
+  animation-name: card-reveal-zoom;
+}
+
+html [data-reveal="fold"][data-revealed] {
+  animation-name: card-reveal-fold;
+  animation-duration: 950ms;
+}
+
+html [data-reveal="drift"][data-revealed] {
+  animation-name: card-reveal-drift;
+}
+
+@keyframes card-reveal-rise {
+  from {
+    opacity: 0;
+    translate: 0 2.5rem;
+  }
+}
+
+@keyframes card-reveal-ink {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+    filter: blur(6px);
+  }
+  60% {
+    opacity: 1;
+    filter: blur(0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes card-reveal-tilt {
+  from {
+    opacity: 0;
+    rotate: -3deg;
+    translate: 0 2rem;
+  }
+}
+
+@keyframes card-reveal-slide {
+  from {
+    opacity: 0;
+    translate: var(--reveal-x) 0;
+  }
+}
+
+@keyframes card-reveal-zoom {
+  from {
+    opacity: 0;
+    scale: 0.88;
+  }
+}
+
+@keyframes card-reveal-fold {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+    translate: 0 1rem;
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes card-reveal-drift {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+    rotate: 1.5deg;
+    filter: blur(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html [data-reveal]:not([data-revealed]) {
+    opacity: 1;
+  }
+
+  html [data-reveal][data-revealed] {
+    animation: none;
+  }
+}

@@ -26,7 +26,7 @@ type Stance = {
 };
 
 /** x positivo = hacia el lado del pie delantero. */
-export const STANCES: Record<StanceId, Stance> = {
+export const stances: Record<StanceId, Stance> = {
   charyeot: { height: 0.95, shift: 0, twist: 0, front: { x: 0.06, z: 0, yaw: 14 }, back: { x: 0.06, z: 0, yaw: 14 } },
   moa: { height: 0.95, shift: 0, twist: 0, front: { x: 0.055, z: 0, yaw: 0 }, back: { x: 0.055, z: 0, yaw: 0 } },
   naranhi: { height: 0.94, shift: 0, twist: 0, front: { x: 0.16, z: 0, yaw: 4 }, back: { x: 0.16, z: 0, yaw: 4 } },
@@ -45,63 +45,63 @@ export const STANCES: Record<StanceId, Stance> = {
 type HandSpec = { at: V3; elbow?: V3; open?: boolean };
 type ArmSpec = { main: HandSpec; other: HandSpec; twist?: number; look?: number; lean?: [number, number] };
 
-const DOWN: V3 = [0.35, -1, -0.35];
-const BACK: V3 = [0.25, -0.35, -1];
-const OUT: V3 = [1, -0.25, 0.1];
-const HIP: HandSpec = { at: [0.2, -0.33, 0.04], elbow: BACK };
-const ELBOW: HandSpec = { at: [0.0, 0.0, 0.14], elbow: [0.5, 0.1, 1] };
+const down: V3 = [0.35, -1, -0.35];
+const backOffset: V3 = [0.25, -0.35, -1];
+const out: V3 = [1, -0.25, 0.1];
+const hip: HandSpec = { at: [0.2, -0.33, 0.04], elbow: backOffset };
+const elbowOffset: HandSpec = { at: [0.0, 0.0, 0.14], elbow: [0.5, 0.1, 1] };
 
 /** x positivo = hacia el lado de la mano que ejecuta cada gesto. */
-export const ARMS = {
+export const armPoses = {
   costados: { main: { at: [0.21, -0.49, 0.03] }, other: { at: [0.21, -0.49, 0.03] } },
-  junbi: { main: { at: [0.06, -0.4, 0.25], elbow: OUT }, other: { at: [0.06, -0.4, 0.25], elbow: OUT } },
+  junbi: { main: { at: [0.06, -0.4, 0.25], elbow: out }, other: { at: [0.06, -0.4, 0.25], elbow: out } },
   guardia: { main: { at: [0.08, -0.04, 0.33] }, other: { at: [0.07, -0.16, 0.26] } },
-  cintura: { main: HIP, other: HIP },
-  espalda: { main: { at: [0.03, -0.33, -0.19], elbow: OUT, open: true }, other: { at: [0.03, -0.36, -0.2], elbow: OUT, open: true } },
-  cruz: { main: { at: [0.62, -0.04, 0.02], elbow: BACK, open: true }, other: { at: [0.62, -0.04, 0.02], elbow: BACK, open: true } },
-  alto: { main: { at: [0.06, 0.1, 0.48], open: true }, other: HIP },
+  cintura: { main: hip, other: hip },
+  espalda: { main: { at: [0.03, -0.33, -0.19], elbow: out, open: true }, other: { at: [0.03, -0.36, -0.2], elbow: out, open: true } },
+  cruz: { main: { at: [0.62, -0.04, 0.02], elbow: backOffset, open: true }, other: { at: [0.62, -0.04, 0.02], elbow: backOffset, open: true } },
+  alto: { main: { at: [0.06, 0.1, 0.48], open: true }, other: hip },
   carga: { main: { at: [-0.16, 0.02, 0.18] }, other: { at: [0.04, -0.28, 0.4] } },
-  gracias: { main: { at: [-0.02, -0.2, 0.16], elbow: OUT, open: true }, other: { at: [0.02, -0.4, 0.17], elbow: OUT, open: true } },
-  cinturon: { main: { at: [0.05, -0.38, 0.17], elbow: OUT }, other: { at: [0.05, -0.38, 0.17], elbow: OUT } },
-  arae: { main: { at: [0.19, -0.46, 0.23], elbow: OUT }, other: HIP },
-  araeSonnal: { main: { at: [0.2, -0.4, 0.3], elbow: OUT, open: true }, other: { at: [0.0, -0.24, 0.2], open: true } },
-  araeGoduro: { main: { at: [0.19, -0.44, 0.26], elbow: OUT }, other: { at: [0.0, -0.3, 0.2] } },
-  araeHecho: { main: { at: [0.27, -0.44, 0.17], elbow: OUT }, other: { at: [0.27, -0.44, 0.17], elbow: OUT } },
-  araeOtgoreo: { main: { at: [-0.02, -0.36, 0.36], elbow: OUT }, other: { at: [-0.02, -0.33, 0.33], elbow: OUT }, lean: [8, 0] },
-  an: { main: { at: [0.02, 0.0, 0.31] }, other: HIP, twist: -12 },
-  bakkat: { main: { at: [0.27, 0.0, 0.29] }, other: HIP },
+  gracias: { main: { at: [-0.02, -0.2, 0.16], elbow: out, open: true }, other: { at: [0.02, -0.4, 0.17], elbow: out, open: true } },
+  cinturon: { main: { at: [0.05, -0.38, 0.17], elbow: out }, other: { at: [0.05, -0.38, 0.17], elbow: out } },
+  arae: { main: { at: [0.19, -0.46, 0.23], elbow: out }, other: hip },
+  araeSonnal: { main: { at: [0.2, -0.4, 0.3], elbow: out, open: true }, other: { at: [0.0, -0.24, 0.2], open: true } },
+  araeGoduro: { main: { at: [0.19, -0.44, 0.26], elbow: out }, other: { at: [0.0, -0.3, 0.2] } },
+  araeHecho: { main: { at: [0.27, -0.44, 0.17], elbow: out }, other: { at: [0.27, -0.44, 0.17], elbow: out } },
+  araeOtgoreo: { main: { at: [-0.02, -0.36, 0.36], elbow: out }, other: { at: [-0.02, -0.33, 0.33], elbow: out }, lean: [8, 0] },
+  an: { main: { at: [0.02, 0.0, 0.31] }, other: hip, twist: -12 },
+  bakkat: { main: { at: [0.27, 0.0, 0.29] }, other: hip },
   bakkatGoduro: { main: { at: [0.25, 0.0, 0.31] }, other: { at: [0.02, -0.16, 0.22] } },
   hecho: { main: { at: [0.23, 0.0, 0.3] }, other: { at: [0.23, 0.0, 0.3] } },
-  eolgul: { main: { at: [-0.04, 0.3, 0.21], elbow: [1, 0.1, 0.35] }, other: HIP },
-  eolgulBakkat: { main: { at: [0.21, 0.2, 0.29] }, other: HIP },
-  bituro: { main: { at: [0.02, 0.17, 0.36], open: true }, other: HIP, twist: -38 },
+  eolgul: { main: { at: [-0.04, 0.3, 0.21], elbow: [1, 0.1, 0.35] }, other: hip },
+  eolgulBakkat: { main: { at: [0.21, 0.2, 0.29] }, other: hip },
+  bituro: { main: { at: [0.02, 0.17, 0.36], open: true }, other: hip, twist: -38 },
   sonnal: { main: { at: [0.17, 0.0, 0.37], open: true }, other: { at: [-0.02, -0.22, 0.2], open: true } },
-  hansonnal: { main: { at: [0.21, 0.01, 0.34], open: true }, other: HIP },
-  hansonnalYeop: { main: { at: [0.47, 0.0, 0.12], open: true }, other: HIP, look: 80 },
-  batangson: { main: { at: [0.0, -0.1, 0.36], open: true }, other: HIP, twist: -14 },
+  hansonnal: { main: { at: [0.21, 0.01, 0.34], open: true }, other: hip },
+  hansonnalYeop: { main: { at: [0.47, 0.0, 0.12], open: true }, other: hip, look: 80 },
+  batangson: { main: { at: [0.0, -0.1, 0.36], open: true }, other: hip, twist: -14 },
   batangsonGoduro: { main: { at: [0.0, -0.08, 0.36], open: true }, other: { at: [-0.06, -0.24, 0.24] }, twist: -14 },
-  gawi: { main: { at: [0.19, -0.45, 0.24], elbow: OUT }, other: { at: [0.22, 0.0, 0.3] } },
-  sanmak: { main: { at: [0.42, -0.38, 0.05], elbow: OUT }, other: { at: [0.36, 0.2, 0.08], elbow: OUT }, look: 78 },
+  gawi: { main: { at: [0.19, -0.45, 0.24], elbow: out }, other: { at: [0.22, 0.0, 0.3] } },
+  sanmak: { main: { at: [0.42, -0.38, 0.05], elbow: out }, other: { at: [0.36, 0.2, 0.08], elbow: out }, look: 78 },
   jebipoom: { main: { at: [0.02, 0.07, 0.48], open: true }, other: { at: [-0.04, 0.3, 0.2], elbow: [1, 0.1, 0.35], open: true }, twist: -28 },
-  jireugi: { main: { at: [0.0, -0.14, 0.52] }, other: HIP, twist: -16 },
-  jireugiEolgul: { main: { at: [0.0, 0.13, 0.51] }, other: HIP, twist: -16 },
-  jireugiYeop: { main: { at: [0.62, -0.06, 0.02] }, other: HIP, look: 80 },
+  jireugi: { main: { at: [0.0, -0.14, 0.52] }, other: hip, twist: -16 },
+  jireugiEolgul: { main: { at: [0.0, 0.13, 0.51] }, other: hip, twist: -16 },
+  jireugiYeop: { main: { at: [0.62, -0.06, 0.02] }, other: hip, look: 80 },
   jireugiDu: { main: { at: [0.07, -0.2, 0.42] }, other: { at: [0.07, -0.2, 0.42] }, lean: [6, 0] },
-  teok: { main: { at: [0.0, 0.12, 0.33] }, other: { at: [-0.1, -0.04, 0.15], elbow: OUT }, twist: -20 },
-  punta: { main: { at: [0.0, -0.13, 0.52], open: true }, other: { at: [-0.06, -0.24, 0.24], elbow: OUT, open: true }, twist: -18 },
-  sonnalAn: { main: { at: [0.0, 0.07, 0.47], open: true }, other: HIP, twist: -20 },
-  martillo: { main: { at: [0.52, 0.02, 0.08], elbow: [0, -1, -0.2] }, other: HIP, look: 80 },
-  reves: { main: { at: [0.0, 0.12, 0.38] }, other: HIP, twist: -14 },
-  revesGoduro: { main: { at: [0.0, 0.12, 0.38] }, other: { at: [-0.06, -0.14, 0.22], elbow: OUT }, twist: -14 },
-  revesBakkat: { main: { at: [0.18, 0.12, 0.44] }, other: HIP },
-  codo: { main: ELBOW, other: { at: [-0.02, -0.02, 0.2], elbow: OUT, open: true }, twist: -48 },
-  codoPyojeok: { main: ELBOW, other: { at: [0.0, 0.0, 0.3], elbow: OUT, open: true }, twist: -34 },
+  teok: { main: { at: [0.0, 0.12, 0.33] }, other: { at: [-0.1, -0.04, 0.15], elbow: out }, twist: -20 },
+  punta: { main: { at: [0.0, -0.13, 0.52], open: true }, other: { at: [-0.06, -0.24, 0.24], elbow: out, open: true }, twist: -18 },
+  sonnalAn: { main: { at: [0.0, 0.07, 0.47], open: true }, other: hip, twist: -20 },
+  martillo: { main: { at: [0.52, 0.02, 0.08], elbow: [0, -1, -0.2] }, other: hip, look: 80 },
+  reves: { main: { at: [0.0, 0.12, 0.38] }, other: hip, twist: -14 },
+  revesGoduro: { main: { at: [0.0, 0.12, 0.38] }, other: { at: [-0.06, -0.14, 0.22], elbow: out }, twist: -14 },
+  revesBakkat: { main: { at: [0.18, 0.12, 0.44] }, other: hip },
+  codo: { main: elbowOffset, other: { at: [-0.02, -0.02, 0.2], elbow: out, open: true }, twist: -48 },
+  codoPyojeok: { main: elbowOffset, other: { at: [0.0, 0.0, 0.3], elbow: out, open: true }, twist: -34 },
   jalar: { main: { at: [0.13, -0.32, 0.3] }, other: { at: [0.13, -0.32, 0.3] } },
-  boJumeok: { main: { at: [0.0, 0.0, 0.34], elbow: OUT }, other: { at: [-0.01, 0.0, 0.37], elbow: OUT, open: true } },
-  blanco: { main: { at: [0.12, -0.28, 0.12], elbow: BACK }, other: { at: [0.02, 0.02, 0.5], open: true } },
+  boJumeok: { main: { at: [0.0, 0.0, 0.34], elbow: out }, other: { at: [-0.01, 0.0, 0.37], elbow: out, open: true } },
+  blanco: { main: { at: [0.12, -0.28, 0.12], elbow: backOffset }, other: { at: [0.02, 0.02, 0.5], open: true } },
 } satisfies Record<string, ArmSpec>;
 
-export type ArmId = keyof typeof ARMS;
+export type ArmId = keyof typeof armPoses;
 
 export type KickId =
   | "rodilla"
@@ -133,7 +133,7 @@ type Kick = {
 };
 
 /** x positivo = hacia el lado de la pierna que patea. */
-export const KICKS: Record<KickId, Kick> = {
+export const kicks: Record<KickId, Kick> = {
   rodilla: { height: 0.93, foot: [0.06, 0.55, 0.16], toe: [0, -0.5, 1], knee: [0.05, 0.6, 1], twist: -6, lean: [-5, 0], support: 25 },
   ap: { height: 0.94, foot: [0.0, 1.3, 1.0], toe: [0, 0.9, 0.6], knee: [0, 1, 0.3], twist: -12, lean: [-14, 0], support: 35 },
   mireo: { height: 0.93, foot: [0.0, 0.98, 1.0], toe: [0, 1, 0.15], knee: [0, 1, 0.3], twist: -10, lean: [-18, 0], support: 35 },
@@ -170,12 +170,12 @@ export type PoseInput = {
 /** Desplazamiento local de un pie respecto al centro del cuerpo. */
 export function footOffset(input: PoseInput, foot: Side): V3 {
   if (input.kick) {
-    const spec = KICKS[input.kick];
+    const spec = kicks[input.kick];
     if (foot === input.side) return flip(spec.foot, signOf(foot));
     if (spec.tucked) return flip(spec.tucked, signOf(foot));
     return [0.05 * signOf(foot), 0, 0];
   }
-  const stance = STANCES[input.stance ?? "naranhi"];
+  const stance = stances[input.stance ?? "naranhi"];
   const spec = foot === (input.front ?? "L") ? stance.front : stance.back;
   return [spec.x * signOf(foot), spec.y ?? 0, spec.z - stance.shift];
 }
@@ -184,11 +184,11 @@ export function buildPose(input: PoseInput): FigurePose {
   const facing = input.facing ?? 0;
   const at = input.at ?? [0, 0];
   const side = input.side ?? "R";
-  const arm: ArmSpec = ARMS[input.arms];
+  const arm: ArmSpec = armPoses[input.arms];
   const armSign = signOf(side);
-  const stance = STANCES[input.stance ?? "naranhi"];
+  const stance = stances[input.stance ?? "naranhi"];
   const front = input.front ?? "L";
-  const kick = input.kick ? KICKS[input.kick] : undefined;
+  const kick = input.kick ? kicks[input.kick] : undefined;
   const local = (v: V3) => turnY(v, facing);
   const world = (v: V3): V3 => {
     const turned = local(v);
@@ -198,7 +198,7 @@ export function buildPose(input: PoseInput): FigurePose {
     const spec = which === side ? arm.main : arm.other;
     return {
       at: flip(spec.at, signOf(which)),
-      elbow: flip(spec.elbow ?? DOWN, signOf(which)),
+      elbow: flip(spec.elbow ?? down, signOf(which)),
       open: spec.open ? 1 : 0,
     };
   };
@@ -246,7 +246,7 @@ export function buildPose(input: PoseInput): FigurePose {
 }
 
 /** Fase previa de una patada: rodilla arriba antes de extender. */
-export const CHAMBER: Partial<Record<KickId, KickId>> = {
+export const chamber: Partial<Record<KickId, KickId>> = {
   ap: "rodilla",
   mireo: "rodilla",
   naeryeo: "naeryeoAlto",

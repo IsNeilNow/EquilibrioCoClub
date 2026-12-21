@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/taekwondo/ThemeToggle";
 import { EquilibrioMark } from "@/components/taekwondo/EquilibrioMark";
+import { externalLinkProps } from "@/lib/security/externalContent";
 
 const links = [
   { to: "/", label: "Taekwondo" },
@@ -101,24 +102,21 @@ export function SiteFooter() {
           <a
             className="block hover:text-foreground"
             href="https://www.worldtaekwondo.org/"
-            target="_blank"
-            rel="noreferrer"
+            {...externalLinkProps}
           >
             World Taekwondo
           </a>
           <a
             className="block hover:text-foreground"
             href="http://www.kukkiwon.or.kr/front/eng/main.action"
-            target="_blank"
-            rel="noreferrer"
+            {...externalLinkProps}
           >
             Kukkiwon
           </a>
           <a
             className="block hover:text-foreground"
             href="https://fedetaekwondo.com/"
-            target="_blank"
-            rel="noreferrer"
+            {...externalLinkProps}
           >
             Fedetaekwondo Colombia
           </a>

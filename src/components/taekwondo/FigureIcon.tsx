@@ -3,10 +3,10 @@ import { solve, turnY, type FigurePose, type V3 } from "@/lib/figure/solver";
 
 type Trazo = { depth: number; node: React.ReactNode };
 
-const INK = "var(--figure-ink)";
-const DOBOK = "var(--figure-dobok)";
-const SKIN = "#d9a07c";
-const HAIR = "#2a1f1b";
+const inkColor = "var(--figure-ink)";
+const dobokColor = "var(--figure-dobok)";
+const skinColor = "#d9a07c";
+const hairColor = "#2a1f1b";
 
 /** Dibujo a tinta de una postura: se calcula con la misma cinemática que el modelo 3D. */
 export function figureStrokes(pose: FigurePose, view: number) {
@@ -34,8 +34,8 @@ export function figureStrokes(pose: FigurePose, view: number) {
       depth: projected.reduce((sum, p) => sum + p[2], 0) / points.length + bias,
       node: (
         <g key={key} fill="none" strokeLinecap="round" strokeLinejoin="round">
-          <path d={path} stroke={INK} strokeWidth={width + 3.4} />
-          <path d={path} stroke={DOBOK} strokeWidth={width} />
+          <path d={path} stroke={inkColor} strokeWidth={width + 3.4} />
+          <path d={path} stroke={dobokColor} strokeWidth={width} />
         </g>
       ),
     });
@@ -53,8 +53,8 @@ export function figureStrokes(pose: FigurePose, view: number) {
       depth: (a[2] + b[2]) / 2 + bias,
       node: (
         <g key={key} strokeLinecap="round">
-          <path d={`M${at(from)}L${at(to)}`} stroke={INK} strokeWidth={width + 3} />
-          <path d={`M${at(from)}L${at(to)}`} stroke={SKIN} strokeWidth={width} />
+          <path d={`M${at(from)}L${at(to)}`} stroke={inkColor} strokeWidth={width + 3} />
+          <path d={`M${at(from)}L${at(to)}`} stroke={skinColor} strokeWidth={width} />
         </g>
       ),
     });
@@ -96,21 +96,21 @@ export function figureStrokes(pose: FigurePose, view: number) {
     depth: project(toward(pelvis, chest, 0.5))[2] + 0.015,
     node: (
       <g key="torso" strokeLinejoin="round" strokeLinecap="round">
-        <path d={`M${torso.map(at).join("L")}Z`} fill={DOBOK} stroke={INK} strokeWidth={5.2} />
-        <path d={`M${torso.map(at).join("L")}Z`} fill={DOBOK} stroke={DOBOK} strokeWidth={1.8} />
+        <path d={`M${torso.map(at).join("L")}Z`} fill={dobokColor} stroke={inkColor} strokeWidth={5.2} />
+        <path d={`M${torso.map(at).join("L")}Z`} fill={dobokColor} stroke={dobokColor} strokeWidth={1.8} />
         {facingFront > -0.15 && (
           <path
             d={`M${at(toward(chest, shoulderL, 0.36))}L${at(frontAt(toward(pelvis, chest, 0.6), 0.08))}L${at(toward(chest, shoulderR, 0.36))}`}
             fill="none"
-            stroke={INK}
+            stroke={inkColor}
             strokeWidth={3.6}
           />
         )}
-        <path d={`M${at(spread(waistL, waist, 1.45))}L${at(spread(waistR, waist, 1.45))}`} stroke={INK} strokeWidth={5.4} />
+        <path d={`M${at(spread(waistL, waist, 1.45))}L${at(spread(waistR, waist, 1.45))}`} stroke={inkColor} strokeWidth={5.4} />
         {facingFront > -0.15 && (
           <path
             d={`M${at(knot)}l-3.6 15M${at(knot)}l4.6 14`}
-            stroke={INK}
+            stroke={inkColor}
             strokeWidth={3.2}
             fill="none"
           />
@@ -127,16 +127,16 @@ export function figureStrokes(pose: FigurePose, view: number) {
     depth: head[2] + 0.06,
     node: (
       <g key="head" transform={`translate(${head[0]} ${head[1]})`}>
-        <ellipse rx={11.6} ry={12.6} cx={round(-gaze[0] * 2.4)} cy={1} fill={HAIR} stroke={INK} strokeWidth={1.8} />
-        <path d="M-11 3c-1 4 0 6-2 9 5 1 6-1 7-3M11 3c1 4 0 6 2 9-5 1-6-1-7-3" fill={HAIR} stroke={HAIR} strokeWidth={2} />
+        <ellipse rx={11.6} ry={12.6} cx={round(-gaze[0] * 2.4)} cy={1} fill={hairColor} stroke={inkColor} strokeWidth={1.8} />
+        <path d="M-11 3c-1 4 0 6-2 9 5 1 6-1 7-3M11 3c1 4 0 6 2 9-5 1-6-1-7-3" fill={hairColor} stroke={hairColor} strokeWidth={2} />
         {gaze[2] > -0.35 && (
           <g transform={`translate(${round(gaze[0] * 3.6)} 2.4)`}>
-            <ellipse rx={round(6.4 + gaze[2] * 1.4)} ry={8.6} fill={SKIN} />
+            <ellipse rx={round(6.4 + gaze[2] * 1.4)} ry={8.6} fill={skinColor} />
             <g fill="none" stroke="#7c2a24" strokeWidth={1.1} transform={`translate(${round(gaze[0] * 2.4)} -0.6)`}>
               {gaze[2] > 0.2 && <circle cx={-3.2} r={2.5} />}
               <circle cx={gaze[2] > 0.2 ? 3.2 : round(Math.sign(gaze[0]) * 2.4)} r={2.5} />
             </g>
-            <path d="M-8-4c3-6 12-7 16 0-5-2-9-3-16 0Z" fill={HAIR} />
+            <path d="M-8-4c3-6 12-7 16 0-5-2-9-3-16 0Z" fill={hairColor} />
           </g>
         )}
       </g>

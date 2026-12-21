@@ -161,11 +161,11 @@ export const paises: IPais[] = [
     bandera: "🇲🇽",
     desde: "1969",
     historia:
-      "Dai Won Moon y otros maestros coreanos comenzaron la enseñanza en Ciudad de México a finales de los 60. La federación mexicana se formalizó en los 70 y el país se transformó en una potencia olímpica, con oros en Sídney 2000, Atenas 2004 y Londres 2012.",
+      "Dai Won Moon y otros maestros coreanos comenzaron la enseñanza en Ciudad de México a finales de los 60. La federación mexicana se formalizó en los 70 y el país se transformó en una potencia olímpica, con medallas desde Sídney 2000 y doble oro en Pekín 2008.",
     hitos: [
       "1969 · Llegada de maestros coreanos",
-      "2000 · Primer oro olímpico",
-      "2012 · Nuevo oro olímpico",
+      "2000 · Primera medalla olímpica",
+      "2008 · Doble oro olímpico",
     ],
     legado: "Una tradición olímpica reconocida por su intensidad competitiva.",
     enfoque: "Kyorugi, selecciones estatales y formación de élite.",

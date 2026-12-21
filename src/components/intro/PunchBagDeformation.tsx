@@ -14,7 +14,7 @@ export interface PunchSurfaceImpact {
   ellipticity: number;
 }
 
-const MAX_IMPACTS = 16;
+const maxImpacts = 16;
 
 function DeformableSurface({
   impacts,
@@ -29,13 +29,13 @@ function DeformableSurface({
       uImpactCount: { value: 0 },
       uImpacts: {
         value: Array.from(
-          { length: MAX_IMPACTS },
+          { length: maxImpacts },
           () => new THREE.Vector4(),
         ),
       },
       uImpactDetails: {
         value: Array.from(
-          { length: MAX_IMPACTS },
+          { length: maxImpacts },
           () => new THREE.Vector4(),
         ),
       },
@@ -45,7 +45,7 @@ function DeformableSurface({
 
   useFrame(() => {
     uniforms.uResolution.value.set(size.width, size.height);
-    const activeImpacts = impacts.slice(-MAX_IMPACTS);
+    const activeImpacts = impacts.slice(-maxImpacts);
     uniforms.uImpactCount.value = activeImpacts.length;
 
     activeImpacts.forEach((impact, index) => {
@@ -80,8 +80,8 @@ function DeformableSurface({
         uniforms={uniforms}
         vertexShader={`
           uniform int uImpactCount;
-          uniform vec4 uImpacts[${MAX_IMPACTS}];
-          uniform vec4 uImpactDetails[${MAX_IMPACTS}];
+          uniform vec4 uImpacts[${maxImpacts}];
+          uniform vec4 uImpactDetails[${maxImpacts}];
           uniform vec2 uResolution;
           varying float vDent;
           varying float vRim;
@@ -93,7 +93,7 @@ function DeformableSurface({
             float aspect = uResolution.x / max(uResolution.y, 1.0);
             vec2 point = vec2(uv.x * aspect, uv.y);
 
-            for (int i = 0; i < ${MAX_IMPACTS}; i++) {
+            for (int i = 0; i < ${maxImpacts}; i++) {
               if (i < uImpactCount) {
                 vec4 impact = uImpacts[i];
                 vec4 details = uImpactDetails[i];

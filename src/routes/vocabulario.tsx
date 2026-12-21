@@ -9,6 +9,7 @@ import { useMemo, useState } from "react";
 import { TechniqueVisual } from "@/components/taekwondo/TechniqueVisual";
 import { createPageTitle } from "@/utils/pageTitle";
 import { AntiqueArtRails } from "@/components/sections/AntiqueArtRails";
+import { externalLinkProps } from "@/lib/security/externalContent";
 
 export const Route = createFileRoute("/vocabulario")({
   head: () => ({
@@ -52,7 +53,7 @@ function Vocabulario() {
           (categoriaSeleccionada === "Todos" ||
             termino.categoria === categoriaSeleccionada) &&
           (busqueda.trim() === "" ||
-            `${termino.romanizacion} ${termino.significado} ${termino.hangul}`
+            `${termino.romanizacion} ${termino.significado} ${termino.hangul} ${termino.hanja ?? ""}`
               .toLowerCase()
               .includes(busqueda.toLowerCase())),
       ),
@@ -62,7 +63,7 @@ function Vocabulario() {
   if (isTermDetail) return <Outlet />;
 
   return (
-    <div className="archive-art-page archive-art-page--vocabulary mx-auto max-w-[90rem] px-6 py-16 sm:px-8 sm:py-20 lg:px-10">
+    <div className="archive-art-page archive-art-page--vocabulary mx-auto max-w-[90rem] px-6 py-16 sm:px-8 sm:py-24 lg:px-10">
       <AntiqueArtRails />
       <p className="eyebrow reveal">한국어 · Lenguaje del dojang</p>
       <h1 className="reveal mt-4 text-4xl uppercase leading-[0.95] sm:text-5xl">
@@ -110,7 +111,7 @@ function Vocabulario() {
             key={termino.slug}
             to="/vocabulario/$slug"
             params={{ slug: termino.slug }}
-            className="vocabulary-card group grid grid-cols-[9rem_1fr] gap-4 border border-border bg-background p-4 transition-all duration-300 hover:-translate-y-1 hover:border-primary/70 hover:bg-card"
+            data-card className="vocabulary-card group grid grid-cols-[9rem_1fr] gap-4 border border-border bg-background p-4 transition-all duration-300 hover:-translate-y-1 hover:border-primary/70 hover:bg-card"
           >
             <TechniqueVisual
               label={termino.romanizacion}
@@ -119,7 +120,10 @@ function Vocabulario() {
               compact
             />
             <div className="min-w-0 self-center">
-              <p className="text-xl text-primary">{termino.hangul}</p>
+              <p className="text-xl text-primary" lang="ko">
+                {termino.hangul}
+                {termino.hanja && <span className="vocabulary-hanja" lang="zh-Hant">{termino.hanja}</span>}
+              </p>
               <h2 className="mt-2 font-display text-lg uppercase group-hover:text-primary">
                 {termino.romanizacion}
               </h2>
@@ -137,7 +141,7 @@ function Vocabulario() {
         <p className="mt-10 text-sm text-muted-foreground">Sin resultados.</p>
       )}
 
-      <section className="mt-16 border border-border bg-card/50 p-8">
+      <section data-card className="mt-16 border border-border bg-card/50 p-8">
         <p className="eyebrow">Fuentes oficiales</p>
         <h2 className="mt-3 text-3xl uppercase">Amplía el tema</h2>
         <div className="mt-6 grid gap-4 sm:grid-cols-3">
@@ -161,8 +165,8 @@ function Vocabulario() {
             <a
               key={t}
               href={href}
-              target="_blank"
-              rel="noreferrer"
+              {...externalLinkProps}
+              data-card
               className="group border border-border p-5 transition-all duration-300 hover:-translate-y-1 hover:border-primary"
             >
               <h3 className="text-lg uppercase group-hover:text-primary">

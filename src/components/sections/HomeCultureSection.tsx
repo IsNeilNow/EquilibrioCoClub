@@ -5,7 +5,7 @@ export function HomeCultureSection() {
     <section
       id="cultura"
       data-home-scene="dojo"
-      className="home-culture mx-auto max-w-[90rem] px-6 py-16 sm:px-8 sm:py-20 lg:px-10"
+      className="home-culture mx-auto max-w-[90rem] px-6 py-16 sm:px-8 sm:py-24 lg:px-10"
     >
       <header className="home-culture__heading">
         <p className="eyebrow">06 — Cultura</p>

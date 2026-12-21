@@ -8,9 +8,9 @@ import { useLightTheme } from "@/hooks/useLightTheme";
 type Rama = { padre: number; desde: number; dir: THREE.Vector3; largo: number; radio: number; nace: number; punta: boolean };
 
 /** Crecimiento del árbol en cada cinturón: de la semilla enterrada al pino sobre la roca. */
-const CRECIMIENTO = [0, 0.15, 0.6, 0.8, 0.92, 1];
-const FOLLAJE = ["#b9c46a", "#b9c46a", "#4f8f52", "#2f7a5b", "#c0392b", "#2d4a3a"];
-const TRONCO = ["#8aa05a", "#8aa05a", "#7b5a38", "#6b4c32", "#5d3f2c", "#2a211c"];
+const crecimiento = [0, 0.15, 0.6, 0.8, 0.92, 1];
+const follaje = ["#b9c46a", "#b9c46a", "#4f8f52", "#2f7a5b", "#c0392b", "#2d4a3a"];
+const tronco = ["#8aa05a", "#8aa05a", "#7b5a38", "#6b4c32", "#5d3f2c", "#2a211c"];
 
 const azar = (n: number) => {
   const v = Math.sin(n * 127.1 + 3.7) * 43758.5453;
@@ -50,8 +50,8 @@ function Arbol({ etapa, dan }: { etapa: number; dan: number }) {
     () => ({
       rama: new THREE.CylinderGeometry(0.62, 1, 1, 8).translate(0, 0.5, 0),
       hoja: new THREE.IcosahedronGeometry(0.17, 1).scale(1.25, 0.62, 1.25),
-      madera: new THREE.MeshStandardMaterial({ color: TRONCO[0], roughness: 0.9 }),
-      verde: new THREE.MeshStandardMaterial({ color: FOLLAJE[0], roughness: 0.85, flatShading: true }),
+      madera: new THREE.MeshStandardMaterial({ color: tronco[0], roughness: 0.9 }),
+      verde: new THREE.MeshStandardMaterial({ color: follaje[0], roughness: 0.85, flatShading: true }),
       raiz: new THREE.MeshStandardMaterial({ color: "#a5774a", roughness: 1 }),
     }),
     [],
@@ -78,13 +78,13 @@ function Arbol({ etapa, dan }: { etapa: number; dan: number }) {
     const delta = Math.min(bruto, 0.05);
     const t = clock.elapsedTime;
     const k = 1 - Math.exp(-delta * 1.9);
-    g.current += (CRECIMIENTO[etapa]! - g.current) * k;
+    g.current += (crecimiento[etapa]! - g.current) * k;
     const crecido = g.current;
     const negro = etapa === 5;
     const copa = 1 + (negro ? dan * 0.035 : 0);
 
-    recursos.madera.color.lerp(color.set(etapa === 5 && !light ? "#6b5546" : TRONCO[etapa]!), k);
-    recursos.verde.color.lerp(color.set(etapa === 5 && !light ? "#4d8468" : FOLLAJE[etapa]!), k);
+    recursos.madera.color.lerp(color.set(etapa === 5 && !light ? "#6b5546" : tronco[etapa]!), k);
+    recursos.verde.color.lerp(color.set(etapa === 5 && !light ? "#4d8468" : follaje[etapa]!), k);
 
     if (troncos.current) {
       const altura = 0.12 + tramo(crecido, 0.04, 0.75) * 0.88;

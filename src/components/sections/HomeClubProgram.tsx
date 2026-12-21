@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { videoFrameProps, youtubeEmbedUrl } from "@/lib/security/externalContent";
 
 type VideoCategory = "paz" | "todos" | "femenina" | "club";
 
@@ -47,7 +48,7 @@ export function ClubProgram() {
   return (
     <>
       <section id="club" className="club-program border-y border-border bg-card/30">
-        <div className="mx-auto max-w-[90rem] px-6 py-20 sm:px-8 sm:py-28 lg:px-10">
+        <div className="mx-auto max-w-[90rem] px-6 py-16 sm:px-8 sm:py-24 lg:px-10">
           <div className="grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:items-end">
             <div>
               <p className="eyebrow">04 — Club Equilibrio</p>
@@ -70,7 +71,7 @@ export function ClubProgram() {
               ["Visión", "Formar líderes, aprovechar el tiempo libre y brindar un entorno sano y libre de costos."],
               ["Comunidad", "Sin importar edad, capacidad, género, estrato social o discapacidad."],
             ].map(([title, detail]) => (
-              <article key={title} className="bg-background p-6 sm:p-8">
+              <article data-card key={title} className="bg-background p-6 sm:p-8">
                 <h3 className="font-display text-xl uppercase text-primary">{title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{detail}</p>
               </article>
@@ -80,7 +81,7 @@ export function ClubProgram() {
             <p className="eyebrow">Nuestras actividades</p>
             <div className="club-program__activities mt-6 grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-4">
               {activities.map(([number, title, detail]) => (
-                <article key={title} className="club-program__activity group bg-background p-5 transition-transform duration-300 hover:-translate-y-1">
+                <article data-card key={title} className="club-program__activity group bg-background p-5 transition-transform duration-300 hover:-translate-y-1">
                   <span className="font-display text-xs text-primary">{number}</span>
                   <h3 className="mt-8 text-lg uppercase">{title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{detail}</p>
@@ -115,7 +116,7 @@ export function ClubProgram() {
                   ["Cada 2 meses", "Talleres de crecimiento", "Espacios orientados por el psicólogo."],
                   ["4 al año", "Intercambios de clubes", "Jornadas para compartir experiencias y entrenamiento."],
                 ].map(([cadence, title, detail]) => (
-                  <article key={title} className="club-program__event bg-background p-4">
+                  <article data-card key={title} className="club-program__event bg-background p-4">
                     <span className="club-program__event-cadence font-display text-xs uppercase text-primary">{cadence}</span>
                     <h3 className="mt-2 font-display text-base uppercase">{title}</h3>
                     <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{detail}</p>
@@ -127,7 +128,7 @@ export function ClubProgram() {
         </div>
       </section>
       <section id="accion" className="club-videos border-b border-border">
-        <div className="mx-auto max-w-[90rem] px-6 py-20 sm:px-8 lg:px-10">
+        <div className="mx-auto max-w-[90rem] px-6 py-16 sm:px-8 sm:py-24 lg:px-10">
           <p className="eyebrow">05 — Equilibrio en acción</p>
           <h2 className="mt-3 text-4xl uppercase sm:text-5xl">Galería audiovisual</h2>
           <div className="mt-8 flex flex-wrap gap-2" role="tablist" aria-label="Categorías de videos">
@@ -144,9 +145,9 @@ export function ClubProgram() {
           </div>
           <div className="mt-8 grid gap-6 lg:grid-cols-3">
             {filteredVideos.map((video) => (
-              <article key={video.id} className="overflow-hidden border border-border bg-card">
+              <article data-card key={video.id} className="overflow-hidden border border-border bg-card">
                 <div className="aspect-video bg-black">
-                  <iframe className="h-full w-full" src={`https://www.youtube.com/embed/${video.id}`} title={video.title} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen />
+                  <iframe className="h-full w-full" src={youtubeEmbedUrl(video.id) ?? undefined} title={video.title} {...videoFrameProps} />
                 </div>
                 <div className="p-5"><h3 className="uppercase">{video.title}</h3><p className="mt-2 text-sm text-muted-foreground">{video.description}</p></div>
               </article>

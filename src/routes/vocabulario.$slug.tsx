@@ -6,6 +6,7 @@ import { DojangProp, hasDojangProp } from "@/components/taekwondo/DojangProps";
 import { DesgloseNombre, MovementPlayer } from "@/components/taekwondo/MovementPlayer";
 import { movimientoDe } from "@/data/vocabularioMotion";
 import { AntiqueArtRails } from "@/components/sections/AntiqueArtRails";
+import { externalLinkProps, videoFrameProps, youtubeEmbedUrl } from "@/lib/security/externalContent";
 
 export const Route = createFileRoute("/vocabulario/$slug")({
   loader: ({ params }) => {
@@ -79,7 +80,10 @@ function TerminoDetalle() {
       <header className="vocabulary-detail__hero mt-8 grid gap-8 sm:gap-10 md:grid-cols-[1fr_0.8fr] md:items-center">
         <div>
           <p className="eyebrow">{termino.categoria}</p>
-          <p className="mt-4 text-5xl text-primary">{termino.hangul}</p>
+          <p className="mt-4 text-5xl text-primary" lang="ko">
+            {termino.hangul}
+            {termino.hanja && <span className="vocabulary-hanja" lang="zh-Hant">{termino.hanja}</span>}
+          </p>
           <h1 className="mt-3 text-4xl uppercase leading-[0.95] sm:text-5xl">
             {termino.romanizacion}
           </h1>
@@ -149,18 +153,16 @@ function TerminoDetalle() {
           <div className="mt-5 aspect-video w-full border border-border">
             <iframe
               className="h-full w-full"
-              src={`https://www.youtube-nocookie.com/embed/${termino.idVideo}`}
+              src={youtubeEmbedUrl(termino.idVideo) ?? undefined}
               title={`Video de ${termino.romanizacion}`}
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
+              {...videoFrameProps}
             />
           </div>
         ) : (
           <a
             href={`https://www.youtube.com/results?search_query=${encodeURIComponent(busqueda)}`}
-            target="_blank"
-            rel="noreferrer"
+            {...externalLinkProps}
+            data-card
             className="group mt-5 block border border-border p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary"
           >
             <p className="text-lg uppercase group-hover:text-primary">
@@ -188,7 +190,7 @@ function TerminoDetalle() {
                 key={r.slug}
                 to="/vocabulario/$slug"
                 params={{ slug: r.slug }}
-                className="border border-border bg-background p-5 transition-all hover:-translate-y-1 hover:border-primary hover:bg-card"
+                data-card className="border border-border bg-background p-5 transition-all hover:-translate-y-1 hover:border-primary hover:bg-card"
               >
                 <p className="text-lg text-primary">{r.hangul}</p>
                 <p className="mt-1 font-display uppercase tracking-[0.1em]">

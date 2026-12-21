@@ -1,6 +1,6 @@
 import {
-  COUNT_TERMS,
-  JOINTS,
+  countTerms,
+  jointNames,
   neutral,
   poseFor,
   type Pose,
@@ -63,7 +63,7 @@ export function chamberOf(
   const c = {} as Required<Pose>;
   c.root = lerpR(n.root, t.root, 0.6);
   c.lift = t.lift > 0 ? t.lift * 0.25 : t.lift * 0.7;
-  for (const j of JOINTS) c[j] = lerpR(n[j], t[j], 0.55);
+  for (const j of jointNames) c[j] = lerpR(n[j], t[j], 0.55);
   for (const side of ["left", "right"] as const) {
     const leg = t[`${side}Leg`];
     const kick = ss(0.7, 1.4, Math.abs(leg[0]) + Math.abs(leg[2]) * 0.9);
@@ -89,15 +89,15 @@ export function chamberOf(
   return c;
 }
 
-const CYCLE = 3.6;
+const cycle = 3.6;
 const easeInOut = (x: number) =>
   x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
 const easeOutBack = (x: number) => {
   const c = 1.25;
   return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2);
 };
-const STATIC_TERMS = new Set([
-  ...COUNT_TERMS,
+const staticTerms = new Set([
+  ...countTerms,
   "charyeot",
   "swieo",
   "juchum-seogi",
@@ -114,7 +114,7 @@ const STATIC_TERMS = new Set([
   "kwanjangnim",
   "kamsahamnida",
 ]);
-export const KICKS = new Set([
+export const kicks = new Set([
   "ap-chagi",
   "dollyo-chagi",
   "yeop-chagi",
@@ -128,7 +128,7 @@ export const KICKS = new Set([
 
 /** 0 → 1 while the technique is fully executed (used for the counting number on the hand). */
 export function extensionAt(time: number) {
-  const p = (time % CYCLE) / CYCLE;
+  const p = (time % cycle) / cycle;
   return ss(0.28, 0.36, p) * (1 - ss(0.9, 0.98, p));
 }
 
@@ -139,9 +139,9 @@ export function samplePose(
   time: number,
   technique = "",
 ): Required<Pose> {
-  const p = (time % CYCLE) / CYCLE;
+  const p = (time % cycle) / cycle;
   let a: Required<Pose>, b: Required<Pose>, k: number;
-  if (STATIC_TERMS.has(technique)) {
+  if (staticTerms.has(technique)) {
     if (p < 0.08) {
       a = neutral;
       b = neutral;
@@ -159,7 +159,7 @@ export function samplePose(
       b = neutral;
       k = easeInOut((p - 0.92) / 0.08);
     }
-  } else if (KICKS.has(technique)) {
+  } else if (kicks.has(technique)) {
     if (p < 0.1) {
       a = neutral;
       b = neutral;
@@ -211,11 +211,11 @@ export function samplePose(
   const out = {} as Required<Pose>;
   out.root = lerpR(a.root, b.root, k);
   out.lift = a.lift + (b.lift - a.lift) * Math.min(k, 1);
-  for (const j of JOINTS) out[j] = lerpR(a[j], b[j], k);
+  for (const j of jointNames) out[j] = lerpR(a[j], b[j], k);
   const breathe =
-    Math.sin(time * 2.2) * (STATIC_TERMS.has(technique) ? 0.012 : 0.02);
+    Math.sin(time * 2.2) * (staticTerms.has(technique) ? 0.012 : 0.02);
   // secondary motion: weight shift and gentle torso sway keep the figure alive between phases
-  const sway = Math.sin(time * 1.3) * (STATIC_TERMS.has(technique) ? 0.35 : 1);
+  const sway = Math.sin(time * 1.3) * (staticTerms.has(technique) ? 0.35 : 1);
   out.root = [
     out.root[0] + Math.sin(time * 2.2) * 0.012,
     out.root[1] + Math.sin(time * 0.9) * 0.035,

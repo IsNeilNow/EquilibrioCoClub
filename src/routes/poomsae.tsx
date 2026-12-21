@@ -6,6 +6,7 @@ import { TechniqueAcademySection } from "@/components/sections/TechniqueAcademyS
 import { createPageTitle } from "@/utils/pageTitle";
 import { PoomsaeStudio } from "@/components/taekwondo/PoomsaeStudio";
 import { AntiqueArtRails } from "@/components/sections/AntiqueArtRails";
+import { externalLinkProps, videoFrameProps, youtubeEmbedUrl } from "@/lib/security/externalContent";
 
 export const Route = createFileRoute("/poomsae")({
   head: () => ({
@@ -31,7 +32,7 @@ export const Route = createFileRoute("/poomsae")({
   component: Poomsae,
 });
 
-const PLAYLIST = "PLgjWu0wTERydqRT7PpnEMYsLE2tXUmK1j";
+const playlist = "PLgjWu0wTERydqRT7PpnEMYsLE2tXUmK1j";
 
 type Forma = {
   n: string;
@@ -214,7 +215,7 @@ function Poomsae() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[90rem] px-6 py-12 sm:px-8 sm:py-16 lg:px-10">
+      <section className="mx-auto max-w-[90rem] px-6 py-16 sm:px-8 sm:py-24 lg:px-10">
         <div className="poomsae-selector -mx-5 flex gap-2 overflow-x-auto border-y border-border bg-background px-5 py-3">
           {formas.map((f, index) => (
             <button
@@ -242,11 +243,9 @@ function Poomsae() {
           <div className="poomsae-video aspect-video w-full bg-card lg:aspect-auto lg:min-h-[34rem]">
             <iframe
               className="h-full w-full"
-              src={`https://www.youtube.com/embed/${activa.videoId}`}
+              src={youtubeEmbedUrl(activa.videoId) ?? undefined}
               title={`Video de ${activa.n}`}
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-              loading="lazy"
+              {...videoFrameProps}
             />
           </div>
 
@@ -273,9 +272,8 @@ function Poomsae() {
               <p className="mt-2 text-muted-foreground">{activa.descripcion}</p>
 
               <a
-                href={`https://www.youtube.com/watch?v=${activa.videoId}&list=${PLAYLIST}`}
-                target="_blank"
-                rel="noreferrer"
+                href={`https://www.youtube.com/watch?v=${activa.videoId}&list=${playlist}`}
+                {...externalLinkProps}
                 className="mt-8 inline-block border border-primary px-5 py-3 font-display text-xs uppercase tracking-[0.15em] text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
               >
                 Ver la lista completa en YouTube
@@ -286,7 +284,7 @@ function Poomsae() {
       </section>
 
       <section className="poomsae-index border-t border-border bg-card/40">
-        <div className="mx-auto max-w-[90rem] px-6 py-12 sm:px-8 sm:py-16 lg:px-10">
+        <div className="mx-auto max-w-[90rem] px-6 py-16 sm:px-8 sm:py-24 lg:px-10">
           <p className="eyebrow">Referencia rápida</p>
           <h2 className="mt-3 text-3xl uppercase">Las ocho Taegeuk y Koryo</h2>
           <div className="mt-8 grid gap-px border border-border bg-border md:grid-cols-2">
@@ -296,7 +294,7 @@ function Poomsae() {
                 type="button"
                 onClick={() => setActiva(f)}
                 data-poomsae-index={index}
-                className="poomsae-row group grid w-full grid-cols-[auto_auto_minmax(0,1fr)] items-center gap-4 bg-background p-5 text-left transition-all duration-300 hover:bg-card"
+                data-card className="poomsae-row group grid w-full grid-cols-[auto_auto_minmax(0,1fr)] items-center gap-4 bg-background p-5 text-left transition-all duration-300 hover:bg-card"
               >
                 <span className="font-display text-2xl text-primary transition-transform duration-300 group-hover:scale-110">
                   {f.index}

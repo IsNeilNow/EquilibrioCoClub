@@ -13,6 +13,7 @@ import type { ReactNode } from "react";
 import { App } from "../App";
 import appCss from "../styles/globals.css?url";
 import yinYangImage from "../assets/equilibrio-yinyang.png";
+import { contentSecurityPolicy } from "@/lib/security/externalContent";
 
 function NotFoundComponent() {
   return (
@@ -78,6 +79,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { httpEquiv: "Content-Security-Policy", content: contentSecurityPolicy },
+      { name: "referrer", content: "strict-origin-when-cross-origin" },
       { title: "Equilibrio | Inicio" },
       {
         name: "description",

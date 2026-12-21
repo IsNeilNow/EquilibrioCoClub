@@ -1,8 +1,38 @@
+import { useLocation } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { railWordsFor } from "./railWords";
+
+function useScrollStep(steps: number) {
+  const [step, setStep] = useState(0);
+  useEffect(() => {
+    let frame = 0;
+    const measure = () => {
+      frame = 0;
+      const height = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = height > 0 ? window.scrollY / height : 0;
+      setStep(Math.min(steps - 1, Math.floor(progress * steps)));
+    };
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(measure);
+    };
+    measure();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.cancelAnimationFrame(frame);
+    };
+  }, [steps]);
+  return step;
+}
+
 export function AntiqueArtRails() {
+  const { pathname } = useLocation();
+  const sets = railWordsFor(pathname);
+  const words = sets[useScrollStep(sets.length)]!;
   return (
     <div className="antique-art-rails" aria-hidden="true">
       <div className="antique-art-rails__side antique-art-rails__side--left">
-        <span className="antique-art-rails__calligraphy">무도</span>
+        <span key={words.left} className="antique-art-rails__calligraphy" lang="ko">{words.left}</span>
         <svg viewBox="0 0 180 900">
           <path d="M0 690c35-30 54-45 87-48 24-2 42 13 68 14M0 742c40-25 76-31 117-18 25 8 41 22 63 26M0 811c47-21 94-20 142 2 17 8 29 18 38 29M0 872h180" />
           <path d="M16 676c-4-31 9-57 31-73 15 18 18 42 9 65m-5-42c-21-26-22-52-5-76 21 12 33 33 30 58m5 56c-3-33 10-59 35-76 16 21 18 46 7 68m-6-44c-17-28-15-54 4-77 20 15 29 37 22 61" />
@@ -16,10 +46,10 @@ export function AntiqueArtRails() {
           <path d="M23 130c22-17 46-17 70 0m-64-12c18-21 38-25 61-12m-47 36c21 2 38 12 49 30m18-42c20-20 42-21 67-4m-58-10c17-21 38-25 61-12m-45 43c22 2 40 12 52 30" />
           <path d="M20 111c12-23 27-36 47-39m-33 31c18-15 35-25 54-31m51 39c13-24 28-37 48-40m-33 32c18-15 35-25 54-31" />
         </svg>
-        <span className="antique-art-rails__seal">균형</span>
+        <span key={words.leftSeal} className="antique-art-rails__seal" lang="ko">{words.leftSeal}</span>
       </div>
       <div className="antique-art-rails__side antique-art-rails__side--right">
-        <span className="antique-art-rails__calligraphy">태권도</span>
+        <span key={words.right} className="antique-art-rails__calligraphy" lang="ko">{words.right}</span>
         <svg viewBox="0 0 180 900">
           <path d="M0 842h180m-180-31c42-13 80-19 118-10 23 5 43 15 62 25m-180-76c36-19 72-26 109-19 31 6 54 22 71 42" />
           <path d="M25 738v-39h130v39m-147-39 82-57 82 57M44 699l46-32 47 32m-87 39v-25m48 25v-25m48 25v-25" />
@@ -34,7 +64,7 @@ export function AntiqueArtRails() {
           <path d="M7 72c28-26 57-29 87-10m-79-20c24-30 51-38 83-22m-67 58c29 2 50 16 65 42m8-53c26-25 55-25 86-3m-75-16c22-28 50-35 81-18m-60 61c30 2 53 16 69 43" />
           <path d="M23 49c12-25 31-41 56-47m-39 39C62 20 84 7 108 0m34 50c13-25 32-41 57-47m-39 39c22-21 44-34 68-41" />
         </svg>
-        <span className="antique-art-rails__seal">수련</span>
+        <span key={words.rightSeal} className="antique-art-rails__seal" lang="ko">{words.rightSeal}</span>
       </div>
     </div>
   );

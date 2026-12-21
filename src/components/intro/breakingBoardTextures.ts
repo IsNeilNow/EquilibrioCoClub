@@ -1,6 +1,6 @@
 import * as THREE from "three";
 
-const BREAK_LINE = [
+const breakLine = [
   [-0.035, -0.5],
   [0.025, -0.38],
   [-0.03, -0.27],
@@ -22,13 +22,13 @@ function createBoardShape(
 
   if (side === "left") {
     shape.moveTo(-width / 2, -height / 2);
-    BREAK_LINE.forEach(([x, y]) => shape.lineTo(x * height, y * height));
+    breakLine.forEach(([x, y]) => shape.lineTo(x * height, y * height));
     shape.lineTo(-width / 2, height / 2);
   } else {
-    shape.moveTo(BREAK_LINE[0][0] * height, BREAK_LINE[0][1] * height);
+    shape.moveTo(breakLine[0][0] * height, breakLine[0][1] * height);
     shape.lineTo(width / 2, -height / 2);
     shape.lineTo(width / 2, height / 2);
-    BREAK_LINE.slice(1)
+    breakLine.slice(1)
       .reverse()
       .forEach(([x, y]) => shape.lineTo(x * height, y * height));
   }

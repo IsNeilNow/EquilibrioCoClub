@@ -574,6 +574,7 @@
 .arcade-board-wrap {
   position: relative;
   width: 100%;
+  aspect-ratio: 8 / 5;
   max-height: clamp(11rem, calc(100dvh - 15.5rem), 34.5rem);
   margin-inline: auto;
   overflow: hidden;
@@ -584,10 +585,12 @@
 .arcade-board {
   display: block;
   width: 100%;
-  height: auto;
-  max-height: inherit;
-  aspect-ratio: 8 / 5;
+  height: 100%;
   touch-action: none;
+}
+
+.arcade-board--loading {
+  background: radial-gradient(circle at 50% 60%, #2a2118, #15110d 70%);
 }
 
 .arcade-board-overlay {

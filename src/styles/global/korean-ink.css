@@ -986,3 +986,279 @@
     animation: none;
   }
 }
+
+.ley-musashi {
+  cursor: pointer;
+  outline: none;
+}
+
+.ley-musashi:focus-visible,
+.ley-musashi[data-active] {
+  background: color-mix(in oklab, var(--color-primary) 9%, transparent);
+}
+
+.ley-musashi:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--color-primary);
+}
+
+.ley-musashi__progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 100%;
+  background: var(--color-primary);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 200ms ease;
+}
+
+.ley-musashi:hover .ley-musashi__progress {
+  transform: scaleX(1);
+  transition: transform 650ms linear;
+}
+
+.ley-musashi[data-active] .ley-musashi__progress {
+  transform: scaleX(1);
+}
+
+.musashi-vision {
+  position: fixed;
+  z-index: 80;
+  display: grid;
+  overflow: hidden auto;
+  max-height: calc(100vh - 88px);
+  border: 1px solid color-mix(in oklab, var(--hanji-accent) 45%, transparent);
+  background: var(--hanji-panel);
+  box-shadow: 0 24px 60px rgb(0 0 0 / 38%);
+  backdrop-filter: blur(10px);
+  animation: musashi-vision-in 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.musashi-vision__scene {
+  position: relative;
+  height: 15rem;
+  background:
+    radial-gradient(circle at 50% 35%, color-mix(in oklab, var(--hanji-accent) 16%, transparent), transparent 65%),
+    var(--hanji-monte) bottom / 100% 45% no-repeat;
+}
+
+.musashi-vision__scene canvas {
+  display: block;
+}
+
+.musashi-vision__number {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.8rem;
+  color: var(--hanji-accent);
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  letter-spacing: 0.04em;
+}
+
+.musashi-vision__body {
+  display: grid;
+  gap: 0.45rem;
+  padding: 0.9rem 1.1rem 1.1rem;
+  color: var(--hanji-ink);
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+.musashi-vision__title {
+  color: var(--hanji-accent);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.musashi-vision__law {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.95rem;
+  font-style: italic;
+}
+
+@keyframes musashi-vision-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .musashi-vision {
+    animation: none;
+  }
+}
+
+.archive-art-page--poomsae .poomsae-hero__image {
+  mask-image: linear-gradient(90deg, #000 25%, transparent 60%);
+}
+
+.archive-art-page--poomsae .poomsae-hero__wash {
+  background:
+    linear-gradient(90deg, color-mix(in oklab, var(--color-background) 96%, transparent) 10%, color-mix(in oklab, var(--color-background) 60%, transparent) 46%, transparent 66%),
+    linear-gradient(0deg, var(--color-background), transparent 35%);
+}
+
+.archive-art-page--poomsae .poomsae-hero__glyph {
+  opacity: 0.35;
+}
+
+/* Tarjetas interactivas: luz que sigue al puntero, esquinas de tinta e inclinación suave */
+html .route-experience [data-card][data-card] {
+  position: relative;
+  background-color: color-mix(in oklab, var(--color-background) 92%, transparent);
+}
+
+html .route-experience [data-card][data-card]::before {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(26rem circle at var(--card-x, 50%) var(--card-y, 50%), color-mix(in oklab, var(--color-primary) 14%, transparent), transparent 62%),
+    linear-gradient(var(--color-primary), var(--color-primary)) left top / 1.4rem 2px no-repeat,
+    linear-gradient(var(--color-primary), var(--color-primary)) left top / 2px 1.4rem no-repeat,
+    linear-gradient(var(--color-primary), var(--color-primary)) right bottom / 1.4rem 2px no-repeat,
+    linear-gradient(var(--color-primary), var(--color-primary)) right bottom / 2px 1.4rem no-repeat;
+  transition: opacity 280ms ease;
+}
+
+html .route-experience [data-card][data-card-active] {
+  z-index: 2;
+  box-shadow:
+    0 18px 44px rgb(0 0 0 / 26%),
+    0 0 0 1px color-mix(in oklab, var(--color-primary) 35%, transparent);
+  transform: perspective(1100px) rotateX(var(--card-rx, 0deg)) rotateY(var(--card-ry, 0deg));
+  transition:
+    transform 160ms ease-out,
+    box-shadow 300ms ease;
+}
+
+html .route-experience [data-card][data-card-active]::before,
+html .route-experience [data-card][data-card]:focus-visible::before,
+html .route-experience [data-card][data-card]:focus-within::before {
+  opacity: 1;
+}
+
+html.light .route-experience [data-card][data-card-active] {
+  box-shadow:
+    0 16px 36px rgb(60 40 20 / 16%),
+    0 0 0 1px color-mix(in oklab, var(--color-primary) 30%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html .route-experience [data-card][data-card-active] {
+    transform: none;
+  }
+}
+
+/* Símbolos de poomsae: marco, trigrama, pictograma y hanja en posiciones fijas */
+.taegeuk-symbol {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.taegeuk-symbol .taegeuk-frame {
+  stroke: var(--color-foreground);
+  stroke-width: 1.5;
+  opacity: 0.22;
+}
+
+.taegeuk-symbol .taegeuk-corners {
+  stroke-width: 3;
+}
+
+.taegeuk-symbol .taegeuk-trigram {
+  stroke: var(--color-foreground);
+  stroke-width: 8;
+  stroke-linecap: butt;
+  opacity: 0.82;
+}
+
+.taegeuk-symbol .taegeuk-ink {
+  width: auto;
+  height: auto;
+  padding: 0;
+  stroke-width: 9;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.taegeuk-symbol .taegeuk-hanja {
+  fill: var(--color-primary);
+  stroke: none;
+  font-family: "Noto Serif KR", "Noto Serif SC", serif;
+  font-size: 20px;
+  text-anchor: middle;
+  opacity: 0.85;
+}
+
+.taegeuk-element--compact .taegeuk-symbol .taegeuk-trigram {
+  stroke-width: 10;
+}
+
+.taegeuk-element--compact .taegeuk-symbol .taegeuk-ink {
+  stroke-width: 11;
+}
+
+.taegeuk-element--compact .taegeuk-symbol .taegeuk-corners {
+  stroke-width: 5;
+}
+
+.taegeuk-element .taegeuk-caption {
+  top: 9%;
+  bottom: auto;
+}
+
+.poomsae-row:hover .taegeuk-symbol .taegeuk-trigram {
+  stroke: var(--color-primary);
+}
+
+.taegeuk-element.taegeuk-element--compact {
+  width: 3.75rem;
+}
+
+.antique-art-rails__calligraphy,
+.antique-art-rails__seal {
+  animation: rail-word-in 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes rail-word-in {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .antique-art-rails__calligraphy,
+  .antique-art-rails__seal {
+    animation: none;
+  }
+}
+
+.vocabulary-hanja {
+  margin-left: 0.5em;
+  font-family: "Noto Serif KR", "Noto Serif TC", serif;
+  font-size: 0.62em;
+  letter-spacing: 0.08em;
+  color: var(--color-muted-foreground);
+  opacity: 0.85;
+}

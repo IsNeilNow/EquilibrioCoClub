@@ -2,7 +2,7 @@
 // when h3 has already swallowed the throw into a generic 500 Response.
 
 let lastCapturedError: { error: unknown; at: number } | undefined;
-const TTL_MS = 5_000;
+const ttlMs = 5_000;
 
 function record(error: unknown) {
   lastCapturedError = { error, at: Date.now() };
@@ -12,13 +12,13 @@ function record(error: unknown) {
 // no stack, no cause — so a plain console.error(error) reaches the log pipeline with
 // the failure detail stripped. Expand Error-like args into a string that keeps the
 // message, stack, and the full cause chain.
-const CAUSE_DEPTH_LIMIT = 5;
-const DESCRIPTION_LENGTH_LIMIT = 8_000;
+const causeDepthLimit = 5;
+const descriptionLengthLimit = 8_000;
 
 export function describeError(error: unknown): string {
   const parts: string[] = [];
   let current: unknown = error;
-  for (let depth = 0; depth < CAUSE_DEPTH_LIMIT && current != null; depth++) {
+  for (let depth = 0; depth < causeDepthLimit && current != null; depth++) {
     if (!(current instanceof Error)) {
       parts.push(typeof current === "string" ? current : safeStringify(current));
       break;
@@ -28,7 +28,7 @@ export function describeError(error: unknown): string {
     parts.push(`${label}${current.stack ?? `${current.name}: ${current.message}`}${status}`);
     current = current.cause;
   }
-  return parts.join("\n").slice(0, DESCRIPTION_LENGTH_LIMIT);
+  return parts.join("\n").slice(0, descriptionLengthLimit);
 }
 
 function describeStatus(error: Error): string {
@@ -71,7 +71,7 @@ if (typeof globalThis.addEventListener === "function") {
 
 export function consumeLastCapturedError(): unknown {
   if (!lastCapturedError) return undefined;
-  if (Date.now() - lastCapturedError.at > TTL_MS) {
+  if (Date.now() - lastCapturedError.at > ttlMs) {
     lastCapturedError = undefined;
     return undefined;
   }

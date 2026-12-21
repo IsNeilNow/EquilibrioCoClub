@@ -31,6 +31,24 @@ export default defineConfig({
       "@": srcDirectory,
     },
   },
+  environments: {
+    client: {
+      build: {
+        rolldownOptions: {
+          output: {
+            codeSplitting: {
+              groups: [
+                {
+                  name: "three-vendor",
+                  test: /node_modules[\\/](three|@react-three|three-stdlib|camera-controls|maath|troika-|meshline|its-fine|suspend-react|zustand)/,
+                },
+              ],
+            },
+          },
+        },
+      },
+    },
+  },
   server: {
     port: 3000,
     strictPort: false,

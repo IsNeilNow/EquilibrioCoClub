@@ -76,15 +76,18 @@ const significado: Record<string, [LucideIcon, string]> = {
   kamsahamnida: [Heart, "gracias"],
 };
 
-const INK = "var(--figure-ink)";
+const inkColor = "var(--figure-ink)";
 const numeros = ["hana", "dul", "set", "net", "daseot", "yeoseot", "ilgop", "yeodeol", "ahop", "yeol"];
+const numerosSino = ["il", "i", "sam", "sa", "o", "yuk", "chil", "pal", "gu", "sip"];
+const cinturones = ["ti", "gup", "dan", "poom"];
+const numeroDe = (slug: string) => Math.max(numeros.indexOf(slug), numerosSino.indexOf(slug)) + 1;
 const guardiaIzquierda = buildPose({ stance: "guardia", front: "L", arms: "guardia", side: "L" });
 const patadaCombate = buildPose({ kick: "dollyo", arms: "guardia", side: "R" });
 
 function Mano({ dedos, x, espejo }: { dedos: number; x: number; espejo: boolean }) {
   const puntas: [number, number, number][] = [[13, 46, 8], [21, 42, 2], [29, 43, -3], [37, 47, -9]];
   return (
-    <g transform={`translate(${x} 0) ${espejo ? "scale(-1 1) translate(-50 0)" : ""}`} stroke={INK} strokeLinecap="round">
+    <g transform={`translate(${x} 0) ${espejo ? "scale(-1 1) translate(-50 0)" : ""}`} stroke={inkColor} strokeLinecap="round">
       {puntas.map(([px, py, tilt], index) => {
         const arriba = dedos > index;
         const d = arriba ? `M${px + 1} ${py + 10}l${-tilt / 2} -30` : `M${px + 1} ${py + 8}v-6`;
@@ -106,7 +109,7 @@ function Mano({ dedos, x, espejo }: { dedos: number; x: number; espejo: boolean 
 }
 
 function Objeto({ slug }: { slug: string }) {
-  const numero = numeros.indexOf(slug) + 1;
+  const numero = numeroDe(slug);
   if (numero)
     return (
       <svg className="figure-icon" viewBox={numero > 5 ? "-4 0 108 100" : "-29 0 108 100"} aria-hidden="true">
@@ -117,7 +120,7 @@ function Objeto({ slug }: { slug: string }) {
   if (slug === "dojang")
     return (
       <svg className="figure-icon" viewBox="0 0 100 100" aria-hidden="true">
-        <g stroke={INK} strokeWidth="2.400" strokeLinejoin="round" strokeLinecap="round">
+        <g stroke={inkColor} strokeWidth="2.400" strokeLinejoin="round" strokeLinecap="round">
           <path d="M20 52h60v30H20Z" fill="var(--figure-dobok)" />
           <path d="M20 52v30M36 52v30M64 52v30M80 52v30" stroke="#9c2a24" strokeWidth="5" />
           <path d="M40 82V60h20v22M50 60v22M40 67h20M40 74h20" fill="#efd9ae" />
@@ -130,7 +133,7 @@ function Objeto({ slug }: { slug: string }) {
   if (slug === "dobok")
     return (
       <svg className="figure-icon" viewBox="0 0 100 100" aria-hidden="true">
-        <g stroke={INK} strokeWidth="2.400" strokeLinejoin="round" strokeLinecap="round">
+        <g stroke={inkColor} strokeWidth="2.400" strokeLinejoin="round" strokeLinecap="round">
           <path d="m36 14-20 9-9 27 13 5 8-16v27h44V39l8 16 13-5-9-27-20-9-14 8Z" fill="var(--figure-dobok)" />
           <path d="m37 15 13 26 13-26" fill="none" strokeWidth="5" />
           <path d="M27 53h46" strokeWidth="6" />
@@ -139,18 +142,18 @@ function Objeto({ slug }: { slug: string }) {
         </g>
       </svg>
     );
-  if (slug === "ti")
+  if (cinturones.includes(slug))
     return (
       <svg className="figure-icon" viewBox="0 0 100 100" aria-hidden="true">
         <g fill="none" strokeLinecap="round" strokeLinejoin="round">
-          {["#f4efe3", "#e0b13a", "#2f8f4e", "#2f6fb4", "#b9302a", INK].map((color, index) => (
+          {["#f4efe3", "#e0b13a", "#2f8f4e", "#2f6fb4", "#b9302a", inkColor].map((color, index) => (
             <g key={index} transform={`translate(0 ${index * 10.500})`}>
-              <path d="M14 20c22 7 50 7 72 0" stroke={INK} strokeWidth="9.500" />
+              <path d="M14 20c22 7 50 7 72 0" stroke={inkColor} strokeWidth="9.500" />
               <path d="M14 20c22 7 50 7 72 0" stroke={color} strokeWidth="6.500" />
             </g>
           ))}
-          <path d="m50 79-11 16m11-16 12 15" stroke={INK} strokeWidth="7" />
-          <path d="M44 74h12v9H44Z" fill={INK} stroke="#f4ead3" strokeWidth="1.200" />
+          <path d="m50 79-11 16m11-16 12 15" stroke={inkColor} strokeWidth="7" />
+          <path d="M44 74h12v9H44Z" fill={inkColor} stroke="#f4ead3" strokeWidth="1.200" />
           <path d="m42 90 4 3" stroke={"#d8a441"} strokeWidth="2.600" />
         </g>
       </svg>
@@ -161,13 +164,13 @@ function Objeto({ slug }: { slug: string }) {
         <g fill="#b9302a" opacity=".85">
           <path d="M12 12h76v12H12ZM20 44h60v12H20ZM12 76h76v12H12ZM44 24h12v52H44Z" />
         </g>
-        <g fill={INK}>
+        <g fill={inkColor}>
           {[[18, 18], [82, 18], [26, 50], [74, 50], [18, 82], [82, 82], [50, 18], [50, 82]].map(([x, y], index) => (
             <circle key={index} cx={x} cy={y} r="3.600" />
           ))}
         </g>
-        <circle cx="50" cy="50" r="13" fill="#f4ead3" stroke={INK} strokeWidth="2" />
-        <path d="M50 37a13 13 0 0 1 0 26 6.500 6.500 0 0 1 0-13 6.500 6.500 0 0 0 0-13Z" fill={INK} />
+        <circle cx="50" cy="50" r="13" fill="#f4ead3" stroke={inkColor} strokeWidth="2" />
+        <path d="M50 37a13 13 0 0 1 0 26 6.500 6.500 0 0 1 0-13 6.500 6.500 0 0 0 0-13Z" fill={inkColor} />
       </svg>
     );
   if (slug === "kyorugi")
@@ -180,7 +183,7 @@ function Objeto({ slug }: { slug: string }) {
   return null;
 }
 
-const conObjeto = new Set([...numeros, "dojang", "dobok", "ti", "poomsae", "kyorugi"]);
+const conObjeto = new Set([...numeros, ...numerosSino, ...cinturones, "dojang", "dobok", "poomsae", "kyorugi"]);
 const leyenda: Record<string, string> = {
   dojang: "sala",
   dobok: "uniforme",
@@ -188,6 +191,9 @@ const leyenda: Record<string, string> = {
   poomsae: "forma",
   kyorugi: "combate",
   kyokpa: "rotura",
+  gup: "grado",
+  dan: "cinturón negro",
+  poom: "rojo y negro",
 };
 
 export function VocabularyIcon({ slug }: { slug: string }) {
@@ -195,7 +201,7 @@ export function VocabularyIcon({ slug }: { slug: string }) {
   const marca = significado[slug];
   const trazo = useMemo(() => estelaDe(slug), [slug]);
   const Marca = marca?.[0];
-  const numero = numeros.indexOf(slug) + 1;
+  const numero = numeroDe(slug);
   return (
     <span className="vocabulary-icon">
       <span className="vocabulary-icon__art">
@@ -205,7 +211,7 @@ export function VocabularyIcon({ slug }: { slug: string }) {
           movimiento && (
             <FigureIcon pose={movimiento.icono} view={movimiento.vista} trazo={trazo}>
               {slug === "kyokpa" && (
-                <g stroke={INK} strokeWidth="2" fill="#c08a4e">
+                <g stroke={inkColor} strokeWidth="2" fill="#c08a4e">
                   <path d="m-112-152 14 4-5 14 7 6-5 13-17-4ZM-90-147l11 3-6 40-10-3 4-13-6-7Z" />
                 </g>
               )}

@@ -6,12 +6,12 @@ import * as THREE from "three";
 import {
   chamberOf,
   constrain,
-  KICKS,
+  kicks,
   lerpR,
   samplePose,
 } from "./useTechniqueMotion";
 import {
-  JOINTS,
+  jointNames,
   neutral,
   poseFor,
   type JointName,
@@ -49,15 +49,15 @@ export function useTechniqueRig(
     const root = t.root.current;
     if (!root) return;
     const goal = samplePose(target, chamber, clock.elapsedTime, technique);
-    const k = 1 - Math.exp(-(KICKS.has(technique) ? 15 : 11) * dt);
+    const k = 1 - Math.exp(-(kicks.has(technique) ? 15 : 11) * dt);
     if (!state.cur) state.cur = constrain(neutral);
     const cur = state.cur;
     const next = {} as Required<Pose>;
     next.root = lerpR(cur.root, goal.root, k);
     next.lift = cur.lift + (goal.lift - cur.lift) * k;
-    for (const j of JOINTS) next[j] = lerpR(cur[j], goal[j], k);
+    for (const j of jointNames) next[j] = lerpR(cur[j], goal[j], k);
     state.cur = next;
-    for (const j of JOINTS) {
+    for (const j of jointNames) {
       const obj = t.joints[j];
       if (!obj) continue;
       const v = next[j];

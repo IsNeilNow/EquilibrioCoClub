@@ -8,7 +8,7 @@ import { haloOutline, inkOutline } from "@/lib/figure/fighter";
 
 export type InteractiveSymbolKind = "cobra" | "rosa" | "taegeuk";
 
-const COLORS = {
+const symbolColors = {
   ink: "#17130f",
   ivory: "#f4ead3",
   red: "#b9302a",
@@ -18,7 +18,7 @@ const COLORS = {
 };
 
 function useInk(width: number) {
-  const material = useMemo(() => inkOutline(width, COLORS.ink), [width]);
+  const material = useMemo(() => inkOutline(width, symbolColors.ink), [width]);
   useEffect(() => () => material.dispose(), [material]);
   return material;
 }
@@ -186,24 +186,24 @@ function Cobra() {
         {[1, -1].map((sign) => (
           <group key={sign}>
             <mesh geometry={shapes.eye} position={[sign * 0.135, 0.045, 0.14]}>
-              <meshStandardMaterial color={COLORS.gold} emissive={COLORS.gold} emissiveIntensity={0.45} />
+              <meshStandardMaterial color={symbolColors.gold} emissive={symbolColors.gold} emissiveIntensity={0.45} />
             </mesh>
             <mesh geometry={shapes.pupil} position={[sign * 0.152, 0.047, 0.163]} scale={[0.5, 1.3, 0.8]}>
-              <meshBasicMaterial color={COLORS.ink} />
+              <meshBasicMaterial color={symbolColors.ink} />
             </mesh>
             <Inked geometry={shapes.brow} color="#0f0d0e" ink={ink} position={[sign * 0.11, 0.088, 0.13]} rotation={[0.25, sign * 0.25, sign * 0.5]} scale={[1, 0.36, 1.35]} />
             <mesh geometry={shapes.fang} position={[sign * 0.05, -0.12, 0.23]} rotation={[Math.PI, 0, 0]}>
-              <meshStandardMaterial color={COLORS.ivory} />
+              <meshStandardMaterial color={symbolColors.ivory} />
             </mesh>
           </group>
         ))}
         <group ref={tongue} position={[0, -0.075, 0.28]}>
           <mesh geometry={shapes.fork} position={[0, 0, 0.08]} rotation={[Math.PI / 2, 0, 0]}>
-            <meshBasicMaterial color={COLORS.red} />
+            <meshBasicMaterial color={symbolColors.red} />
           </mesh>
           {[1, -1].map((sign) => (
             <mesh key={sign} geometry={shapes.fork} position={[sign * 0.018, 0, 0.21]} rotation={[Math.PI / 2, 0, -sign * 0.4]} scale={[0.7, 0.5, 0.7]}>
-              <meshBasicMaterial color={COLORS.red} />
+              <meshBasicMaterial color={symbolColors.red} />
             </mesh>
           ))}
         </group>
@@ -248,7 +248,7 @@ function leafGeometry() {
   return geometry;
 }
 
-const PETALS = Array.from({ length: 24 }, (_, index) => {
+const petalList = Array.from({ length: 24 }, (_, index) => {
   const k = index / 23;
   return {
     angle: index * 2.39996,
@@ -295,7 +295,7 @@ function Rosa() {
     }
     const bloom = 0.78 + Math.sin(time * 0.8) * 0.2;
     petals.current.forEach((petal, index) => {
-      if (petal) petal.rotation.x = PETALS[index]!.lean * bloom;
+      if (petal) petal.rotation.x = petalList[index]!.lean * bloom;
     });
   });
 
@@ -303,24 +303,24 @@ function Rosa() {
   const outer = new THREE.Color("#d8453c");
   return (
     <group ref={group} position={[0, 0.34, 0]} rotation={[0.3, 0, 0]}>
-      {PETALS.map((petal, index) => (
+      {petalList.map((petal, index) => (
         <group key={index} rotation={[0, petal.angle, 0]} position={[0, petal.height, 0]}>
           <group ref={(node) => { petals.current[index] = node; }} position={[0, 0, petal.radius]}>
             <Inked geometry={shapes.petals[petal.size]!} color={`#${inner.clone().lerp(outer, petal.shade).getHexString()}`} ink={ink} />
           </group>
         </group>
       ))}
-      <Inked geometry={shapes.cup} color={COLORS.green} ink={ink} position={[0, -0.09, 0]} scale={[1.2, 0.9, 1.2]} />
+      <Inked geometry={shapes.cup} color={symbolColors.green} ink={ink} position={[0, -0.09, 0]} scale={[1.2, 0.9, 1.2]} />
       {[0, 1, 2, 3, 4].map((sepal) => (
         <group key={sepal} rotation={[0, (sepal / 5) * Math.PI * 2, 0]} position={[0, -0.1, 0]}>
-          <Inked geometry={shapes.leaf} color={COLORS.green} ink={ink} rotation={[1.9, 0, 0]} scale={[0.34, 0.52, 0.5]} />
+          <Inked geometry={shapes.leaf} color={symbolColors.green} ink={ink} rotation={[1.9, 0, 0]} scale={[0.34, 0.52, 0.5]} />
         </group>
       ))}
-      <Inked geometry={shapes.stem} color={COLORS.green} ink={ink} />
+      <Inked geometry={shapes.stem} color={symbolColors.green} ink={ink} />
       {([[-0.02, -0.42, 1.2], [0.02, -0.66, -1.2], [-0.05, -0.9, 1.1], [0.0, -1.18, -1.1]] as const).map(([x, y, tilt]) => (
         <Inked key={y} geometry={shapes.thorn} color="#8a5a34" ink={ink} position={[x, y, 0.02]} rotation={[0, 0, tilt]} />
       ))}
-      <Inked geometry={shapes.leaf} color={COLORS.green} ink={ink} position={[0.02, -0.56, 0]} rotation={[0.5, 0.6, -1.05]} />
+      <Inked geometry={shapes.leaf} color={symbolColors.green} ink={ink} position={[0.02, -0.56, 0]} rotation={[0.5, 0.6, -1.05]} />
       <Inked geometry={shapes.leaf} color="#4d7f58" ink={ink} position={[-0.03, -0.82, 0]} rotation={[0.4, -0.5, 1.1]} scale={0.86} />
     </group>
   );
@@ -342,11 +342,11 @@ function crescent(radius: number, thickness: number, from: number, to: number) {
   return new THREE.ExtrudeGeometry(shape, { depth: 0.08, bevelEnabled: true, bevelSize: 0.012, bevelThickness: 0.02, bevelSegments: 2 });
 }
 
-const ASPAS = [
-  { radius: 1.04, thickness: 0.15, from: 0.2, to: 3.5, color: COLORS.ink, speed: 0.34 },
-  { radius: 1.06, thickness: 0.12, from: 3.5, to: 6.1, color: COLORS.red, speed: 0.34 },
-  { radius: 1.27, thickness: 0.17, from: 1.5, to: 4.4, color: COLORS.red, speed: -0.2 },
-  { radius: 1.27, thickness: 0.14, from: 4.8, to: 7.4, color: COLORS.ink, speed: -0.2 },
+const aspas = [
+  { radius: 1.04, thickness: 0.15, from: 0.2, to: 3.5, color: symbolColors.ink, speed: 0.34 },
+  { radius: 1.06, thickness: 0.12, from: 3.5, to: 6.1, color: symbolColors.red, speed: 0.34 },
+  { radius: 1.27, thickness: 0.17, from: 1.5, to: 4.4, color: symbolColors.red, speed: -0.2 },
+  { radius: 1.27, thickness: 0.14, from: 4.8, to: 7.4, color: symbolColors.ink, speed: -0.2 },
 ] as const;
 
 function Taegeuk() {
@@ -361,7 +361,7 @@ function Taegeuk() {
     return {
       half: new THREE.ExtrudeGeometry(half, { depth: 0.16, bevelEnabled: true, bevelSize: 0.014, bevelThickness: 0.035, bevelSegments: 3, curveSegments: 40 }).translate(0, 0, -0.08),
       dot: new THREE.CylinderGeometry(0.12, 0.12, 0.27, 28).rotateX(Math.PI / 2),
-      blades: ASPAS.map(({ radius, thickness, from, to }) => crescent(radius, thickness, from, to)),
+      blades: aspas.map(({ radius, thickness, from, to }) => crescent(radius, thickness, from, to)),
     };
   }, []);
   useEffect(
@@ -380,7 +380,7 @@ function Taegeuk() {
     }
     blades.current.forEach((blade, index) => {
       if (!blade) return;
-      blade.rotation.z += delta * ASPAS[index]!.speed;
+      blade.rotation.z += delta * aspas[index]!.speed;
       blade.rotation.y = Math.sin(clock.elapsedTime * 0.7 + index) * 0.16;
     });
   });
@@ -388,25 +388,25 @@ function Taegeuk() {
   return (
     <group rotation={[-0.12, 0, 0]}>
       <group ref={disc}>
-        <Inked geometry={shapes.half} color={COLORS.ivory} ink={ink} />
+        <Inked geometry={shapes.half} color={symbolColors.ivory} ink={ink} />
         <Inked geometry={shapes.half} color="#26211d" ink={ink} rotation={[0, 0, Math.PI]} />
         <mesh geometry={shapes.dot} position={[0, -0.44, 0]}>
           <meshStandardMaterial color="#26211d" roughness={0.6} />
         </mesh>
         <mesh geometry={shapes.dot} position={[0, 0.44, 0]}>
-          <meshStandardMaterial color={COLORS.ivory} roughness={0.6} />
+          <meshStandardMaterial color={symbolColors.ivory} roughness={0.6} />
         </mesh>
       </group>
-      {ASPAS.map((blade, index) => (
+      {aspas.map((blade, index) => (
         <group key={index} ref={(node) => { blades.current[index] = node; }}>
-          <Inked geometry={shapes.blades[index]!} color={blade.color === COLORS.ink ? "#26211d" : blade.color} ink={ink} position={[0, 0, -0.04]} />
+          <Inked geometry={shapes.blades[index]!} color={blade.color === symbolColors.ink ? "#26211d" : blade.color} ink={ink} position={[0, 0, -0.04]} />
         </group>
       ))}
     </group>
   );
 }
 
-const PISOS = ["#7d1f1c", "#b9302a", "#c9762f", "#d8a441", "#f0e3c4"];
+const pisos = ["#7d1f1c", "#b9302a", "#c9762f", "#d8a441", "#f0e3c4"];
 
 function etiqueta(texto: string, fondo: string, numero: number) {
   const canvas = document.createElement("canvas");
@@ -415,7 +415,7 @@ function etiqueta(texto: string, fondo: string, numero: number) {
   const context = canvas.getContext("2d")!;
   context.fillStyle = fondo;
   context.fillRect(0, 0, 512, 128);
-  context.fillStyle = numero > 2 ? COLORS.ink : COLORS.ivory;
+  context.fillStyle = numero > 2 ? symbolColors.ink : symbolColors.ivory;
   context.globalAlpha = 0.5;
   context.fillRect(0, 8, 512, 4);
   context.fillRect(0, 116, 512, 4);
@@ -442,7 +442,7 @@ function Piso({ index, total, texto, activo, onSelect }: { index: number; total:
   const ink = useInk(0.014);
   const alto = 0.46;
   const radio = (nivel: number) => 1.72 - (nivel / total) * 1.5;
-  const color = PISOS[index]!;
+  const color = pisos[index]!;
   const shapes = useMemo(() => {
     const bottom = radio(index);
     const top = radio(index + 0.86);

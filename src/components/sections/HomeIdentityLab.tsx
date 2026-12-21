@@ -73,7 +73,7 @@ export function HomeIdentityLab() {
       data-home-scene="history"
       className="identity-lab relative overflow-hidden border-y border-border"
     >
-      <div className="mx-auto max-w-[90rem] px-6 py-20 sm:px-8 sm:py-28 lg:px-10">
+      <div className="mx-auto max-w-[90rem] px-6 py-16 sm:px-8 sm:py-24 lg:px-10">
         <div className="grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-end">
           <div>
             <p className="eyebrow">02 — Símbolos de equilibrio</p>

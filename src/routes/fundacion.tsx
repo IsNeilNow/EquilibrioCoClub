@@ -117,7 +117,7 @@ function Fundacion() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[90rem] px-6 py-16 sm:px-8 sm:py-20 lg:px-10">
+      <section className="mx-auto max-w-[90rem] px-6 py-16 sm:px-8 sm:py-24 lg:px-10">
         <div className="mb-12 grid gap-6 border-y border-border py-8 md:grid-cols-[auto_1fr_1fr] md:items-center">
           <p className="font-display text-6xl text-primary">2009</p>
           <div>
@@ -148,7 +148,7 @@ function Fundacion() {
       <ViperSystemSection />
 
       <section className="border-t border-border bg-card/40">
-        <div className="mx-auto max-w-[90rem] px-6 py-16 sm:px-8 sm:py-20 lg:px-10">
+        <div className="mx-auto max-w-[90rem] px-6 py-16 sm:px-8 sm:py-24 lg:px-10">
           <p className="eyebrow">Cuerpo técnico</p>
           <h2 className="mt-3 text-4xl uppercase">Nuestros maestros</h2>
           <p className="mt-3 text-sm text-muted-foreground">
@@ -158,7 +158,7 @@ function Fundacion() {
 
           <div className="mt-10 grid gap-6 lg:grid-cols-2">
             {maestros.map((m) => (
-              <article
+              <article data-card
                 key={m.nombre}
                 className="group border border-border bg-background p-5 transition-all duration-500 hover:-translate-y-1 hover:border-primary/60 sm:p-8"
               >

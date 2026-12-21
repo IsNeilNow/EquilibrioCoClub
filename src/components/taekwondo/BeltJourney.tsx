@@ -4,7 +4,7 @@ import { GrowthTreeScene } from "./GrowthTreeScene";
 import { danes, etapasArbol } from "@/data/beltJourney";
 import { grados } from "@/data/home";
 
-const NEGRO = grados.length - 1;
+const blackBeltStage = grados.length - 1;
 
 export function BeltJourney() {
   const [etapa, setEtapa] = useState(0);
@@ -13,7 +13,7 @@ export function BeltJourney() {
   const historia = etapasArbol[etapa]!;
   const detalle = danes[dan - 1]!;
   const elegirDan = (valor: number) => {
-    setEtapa(NEGRO);
+    setEtapa(blackBeltStage);
     setDan(valor);
   };
 
@@ -47,7 +47,7 @@ export function BeltJourney() {
           <input
             type="range"
             min={0}
-            max={NEGRO}
+            max={blackBeltStage}
             step={1}
             value={etapa}
             onChange={(event) => setEtapa(Number(event.target.value))}
@@ -61,7 +61,7 @@ export function BeltJourney() {
           <h3>{historia.titulo}</h3>
           <p>{historia.filosofia}</p>
           <p className="belt-journey__study"><strong>Qué se trabaja</strong>{historia.estudio}</p>
-          {etapa < NEGRO && (
+          {etapa < blackBeltStage && (
             <button type="button" className="belt-journey__next" onClick={() => setEtapa(etapa + 1)}>
               Hacer crecer →
             </button>
@@ -76,7 +76,7 @@ export function BeltJourney() {
         </div>
         <div className="dan-panel__list" role="group" aria-label="Elige un dan">
           {danes.map((item) => (
-            <button key={item.dan} type="button" aria-pressed={etapa === NEGRO && item.dan === dan} onClick={() => elegirDan(item.dan)}>
+            <button key={item.dan} type="button" aria-pressed={etapa === blackBeltStage && item.dan === dan} onClick={() => elegirDan(item.dan)}>
               <strong>{item.dan}.º</strong>
               <span lang="ko">{item.hangul}</span>
             </button>

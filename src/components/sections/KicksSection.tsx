@@ -8,12 +8,12 @@ export function KicksSection() {
       data-home-scene="dojo"
       className="border-y border-border bg-card/40"
     >
-      <div className="mx-auto max-w-[90rem] px-6 py-16 sm:px-8 sm:py-20 lg:px-10">
+      <div className="mx-auto max-w-[90rem] px-6 py-16 sm:px-8 sm:py-24 lg:px-10">
         <p className="eyebrow">05 — Técnica de piernas</p>
         <h2 className="mt-3 text-4xl uppercase">Patadas esenciales</h2>
         <div className="kick-perspective mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {kicks.map((kick, index) => (
-            <article
+            <article data-card
               key={kick.name}
               className="kick-card group relative min-h-72 overflow-hidden border border-border bg-background p-6"
               data-kick-index={index}

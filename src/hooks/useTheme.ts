@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 
 export type Theme = "light" | "dark";
 
-const THEME_KEY = "equilibrio-theme";
+const themeKey = "equilibrio-theme";
 
 function applyTheme(theme: Theme) {
   document.documentElement.classList.remove("light", "dark");
@@ -14,7 +14,12 @@ export function useTheme() {
   const [theme, setTheme] = useState<Theme>("dark");
 
   useEffect(() => {
-    const saved = window.localStorage.getItem(THEME_KEY);
+    let saved: string | null = null;
+    try {
+      saved = window.localStorage.getItem(themeKey);
+    } catch {
+      saved = null;
+    }
     const initialTheme: Theme = saved === "light" ? "light" : "dark";
     setTheme(initialTheme);
     applyTheme(initialTheme);
@@ -23,7 +28,11 @@ export function useTheme() {
   const toggleTheme = useCallback(() => {
     setTheme((current) => {
       const next = current === "dark" ? "light" : "dark";
-      window.localStorage.setItem(THEME_KEY, next);
+      try {
+        window.localStorage.setItem(themeKey, next);
+      } catch {
+        /* almacenamiento no disponible: el tema solo dura esta sesión */
+      }
       applyTheme(next);
       return next;
     });

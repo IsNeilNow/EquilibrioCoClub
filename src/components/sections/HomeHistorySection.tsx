@@ -38,7 +38,7 @@ export function HomeHistorySection() {
       data-home-scene="history"
       className="relative isolate overflow-hidden border-y border-border bg-card/40"
     >
-      <div className="relative mx-auto max-w-[90rem] px-6 py-16 sm:px-8 sm:py-20 lg:px-10">
+      <div className="relative mx-auto max-w-[90rem] px-6 py-16 sm:px-8 sm:py-24 lg:px-10">
         <p className="eyebrow">01 — Historia</p>
         <div className="mt-3 grid gap-6 md:grid-cols-[1fr_1.1fr] md:items-end">
           <h2 className="home-scroll-title text-4xl uppercase sm:text-5xl">

@@ -59,7 +59,7 @@ export function ViperSystemSection() {
         </div>
         <div className="mt-12 grid gap-px border border-border bg-border sm:grid-cols-2">
           {principles.map((principle) => (
-            <article
+            <article data-card
               key={principle.number}
               className="bg-background p-6 sm:p-8"
             >

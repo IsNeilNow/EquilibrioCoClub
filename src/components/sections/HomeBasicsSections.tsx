@@ -102,7 +102,7 @@ export function HomeFoundationSection() {
       data-home-scene="dojo"
       className="home-foundation relative overflow-hidden border-y border-border/70"
     >
-      <div className="mx-auto max-w-[90rem] px-6 py-20 sm:px-8 sm:py-28 lg:px-10">
+      <div className="mx-auto max-w-[90rem] px-6 py-16 sm:px-8 sm:py-24 lg:px-10">
         <p className="eyebrow">02 — Fundamento</p>
         <h2 className="mt-3 max-w-3xl text-4xl uppercase sm:text-6xl">
           Tres sílabas. <span className="text-primary">Un camino.</span>
@@ -113,7 +113,7 @@ export function HomeFoundationSection() {
             ["권", "Kwon", "Puño", "Precisión y control"],
             ["도", "Do", "Camino", "Disciplina para toda la vida"],
           ].map(([hangul, romanization, meaning, value], index) => (
-            <article
+            <article data-card
               key={romanization}
               className="home-concept group relative min-h-60 border-b border-border/70 p-6 last:border-0 md:border-b-0 md:border-r md:p-8 md:last:border-0"
             >
@@ -178,7 +178,7 @@ export function HomePrinciplesSection() {
         </header>
         <div className="home-principles__grid mt-10 grid sm:mt-14">
           {principios.map((principle) => (
-            <article
+            <article data-card
               key={principle.es}
               className="home-principle group relative transition-colors duration-300"
             >
@@ -209,7 +209,7 @@ export function HomeBeltsSection() {
       data-home-scene="history"
       className="home-belts relative overflow-hidden border-y border-border"
     >
-      <div className="mx-auto max-w-[90rem] px-6 py-20 sm:px-8 sm:py-28 lg:px-10">
+      <div className="mx-auto max-w-[90rem] px-6 py-16 sm:px-8 sm:py-24 lg:px-10">
         <div className="grid gap-6 md:grid-cols-[0.8fr_1.2fr_0.8fr] md:items-start">
           <p className="eyebrow pt-2">04 — Progresión</p>
           <h2 className="home-belts__title text-4xl uppercase leading-[0.95] sm:text-6xl">

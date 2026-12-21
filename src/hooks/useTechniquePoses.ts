@@ -31,7 +31,7 @@ function merge(pose: Pose): Required<Pose> {
   return { ...neutral, ...pose };
 }
 
-export const COUNT_TERMS = [
+export const countTerms = [
   "hana",
   "dul",
   "set",
@@ -45,7 +45,7 @@ export const COUNT_TERMS = [
 ];
 
 export function poseFor(id: string): Required<Pose> {
-  const count = COUNT_TERMS.indexOf(id) + 1;
+  const count = countTerms.indexOf(id) + 1;
   if (count)
     return merge({
       lift: -0.12,
@@ -358,7 +358,7 @@ export function poseFor(id: string): Required<Pose> {
 }
 
 export type JointName = Exclude<keyof Pose, "root" | "lift">;
-export const JOINTS: JointName[] = [
+export const jointNames: JointName[] = [
   "leftArm",
   "leftForearm",
   "rightArm",

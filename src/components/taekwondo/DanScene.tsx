@@ -2,6 +2,7 @@ import { useFrame } from "@react-three/fiber";
 import { useCallback, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { MovementStage } from "./MovementStage";
+import { DanEmblem } from "./dan/DanEmblem";
 import { buildPose, type PoseInput } from "@/lib/figure/moves";
 
 const listo: PoseInput = { stance: "naranhi", arms: "junbi" };
@@ -16,7 +17,7 @@ const grulla: PoseInput = { stance: "hakdari", front: "L", arms: "sanmak", side:
 const jinete = (arms: PoseInput["arms"]): PoseInput => ({ stance: "juchum", arms });
 
 /** Gestos inspirados en la poomsae de estudio de cada dan. */
-const GESTOS: PoseInput[][] = [
+const danGestures: PoseInput[][] = [
   [listo, pie("sonnal", "dwitkubi"), patada("cargaLado"), patada("yeop"), pie("sonnalAn"), pie("jireugi", "apkubi", "R")],
   [listo, pie("hecho"), pie("batangson"), grulla, jinete("sanmak"), jinete("cintura")],
   [listo, pie("araeHecho", "beom"), patada("rodilla"), patada("ap"), pie("jireugi", "apkubi", "R"), pie("sanmak", "dwitkubi"), patada("yeop")],
@@ -28,7 +29,7 @@ const GESTOS: PoseInput[][] = [
   [{ stance: "moa", arms: "boJumeok" }, pie("sonnal", "dwitkubi"), pie("jebipoom"), grulla, patada("yeop"), pie("punta", "hakdari"), pie("cruz", "naranhi")],
 ];
 
-const guiones = GESTOS.map((gestos) =>
+const guiones = danGestures.map((gestos) =>
   gestos.map((input) => {
     const golpe = (Boolean(input.kick) && !/rodilla|carga/.test(input.kick!)) || /^(jireugi|punta|codo|jebi|sonnalAn)/.test(input.arms);
     const pose = buildPose(input);
@@ -101,6 +102,7 @@ export function DanScene({ dan, label }: { dan: number; label: string }) {
       dan={dan}
     >
       <Aura dan={dan} />
+      <DanEmblem key={dan} dan={dan} />
     </MovementStage>
   );
 }

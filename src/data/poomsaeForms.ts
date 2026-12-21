@@ -1,7 +1,7 @@
 import {
   buildPose,
   footOffset,
-  CHAMBER,
+  chamber,
   type ArmId,
   type KickId,
   type PoseInput,
@@ -456,7 +456,7 @@ function construir(lista: Movimiento[]): PasoFigura[] {
         anotar(input, final);
       } else {
         const apoyo = opuesto(side);
-        const carga = CHAMBER[tecnica.kick];
+        const carga = chamber[tecnica.kick];
         if (carga) {
           const pose = buildPose(ubicar({ ...base, kick: carga }, apoyo));
           cuadros.push({ pose, duracion: 0.38 });

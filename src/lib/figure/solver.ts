@@ -43,7 +43,7 @@ export type Joints = {
   ankleR: V3;
 };
 
-export const BODY = {
+export const body = {
   thigh: 0.44,
   shin: 0.44,
   upperArm: 0.27,
@@ -54,7 +54,7 @@ export const BODY = {
   spine: 0.44,
 };
 
-const RAD = Math.PI / 180;
+const rad = Math.PI / 180;
 export const add = (a: V3, b: V3): V3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
 export const sub = (a: V3, b: V3): V3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
 export const mul = (a: V3, k: number): V3 => [a[0] * k, a[1] * k, a[2] * k];
@@ -69,8 +69,8 @@ export const norm = (a: V3): V3 => {
   return length < 1e-6 ? [0, 1, 0] : mul(a, 1 / length);
 };
 export const turnY = (v: V3, degrees: number): V3 => {
-  const s = Math.sin(degrees * RAD);
-  const c = Math.cos(degrees * RAD);
+  const s = Math.sin(degrees * rad);
+  const c = Math.cos(degrees * rad);
   return [v[0] * c + v[2] * s, v[1], -v[0] * s + v[2] * c];
 };
 
@@ -101,16 +101,16 @@ export function solve(pose: FigurePose): Joints {
   const { facing } = pose;
   const front = turnY([0, 0, 1], facing);
   const side = turnY([1, 0, 0], facing);
-  const pitch = Math.sin(pose.lean[0] * RAD);
-  const roll = Math.sin(pose.lean[1] * RAD);
+  const pitch = Math.sin(pose.lean[0] * rad);
+  const roll = Math.sin(pose.lean[1] * rad);
   const rise = Math.sqrt(Math.max(0.02, 1 - pitch * pitch - roll * roll));
   const up = norm(add(add(mul(front, pitch), mul(side, roll)), [0, rise, 0]));
   const baseForward = norm(sub(front, mul(up, dot(front, up))));
   const baseLeft = cross(up, baseForward);
   const spin = (degrees: number): V3 =>
     add(
-      mul(baseForward, Math.cos(degrees * RAD)),
-      mul(baseLeft, Math.sin(degrees * RAD)),
+      mul(baseForward, Math.cos(degrees * rad)),
+      mul(baseLeft, Math.sin(degrees * rad)),
     );
   const forward = spin(pose.twist);
   const left = cross(up, forward);
@@ -118,57 +118,57 @@ export function solve(pose: FigurePose): Joints {
   const hipLeft = cross([0, 1, 0], hipForward);
 
   let height = pose.center[1];
-  const legLimit = (BODY.thigh + BODY.shin) * 0.995;
+  const legLimit = (body.thigh + body.shin) * 0.995;
   for (const [foot, sign] of [
     [pose.footL, 1],
     [pose.footR, -1],
   ] as const) {
     if (foot[1] > 0.12) continue;
-    const dx = foot[0] - (pose.center[0] + hipLeft[0] * BODY.hip * sign);
-    const dz = foot[2] - (pose.center[2] + hipLeft[2] * BODY.hip * sign);
+    const dx = foot[0] - (pose.center[0] + hipLeft[0] * body.hip * sign);
+    const dz = foot[2] - (pose.center[2] + hipLeft[2] * body.hip * sign);
     const flat = Math.min(dx * dx + dz * dz, legLimit * legLimit * 0.8);
     height = Math.min(
       height,
-      foot[1] + BODY.ankle + Math.sqrt(legLimit * legLimit - flat),
+      foot[1] + body.ankle + Math.sqrt(legLimit * legLimit - flat),
     );
   }
   const pelvis: V3 = [pose.center[0], height, pose.center[2]];
-  const chest = add(pelvis, mul(up, BODY.spine));
+  const chest = add(pelvis, mul(up, body.spine));
   const neck = add(chest, mul(up, 0.08));
   const head = add(chest, mul(norm(add(up, [0, 0.6, 0])), 0.225));
-  const shoulderL = add(chest, mul(left, BODY.shoulder));
-  const shoulderR = add(chest, mul(left, -BODY.shoulder));
-  const hipL = add(pelvis, mul(hipLeft, BODY.hip));
-  const hipR = add(pelvis, mul(hipLeft, -BODY.hip));
+  const shoulderL = add(chest, mul(left, body.shoulder));
+  const shoulderR = add(chest, mul(left, -body.shoulder));
+  const hipL = add(pelvis, mul(hipLeft, body.hip));
+  const hipR = add(pelvis, mul(hipLeft, -body.hip));
   const place = (v: V3) => turnY(v, facing);
   const [elbowL, wristL] = bend(
     shoulderL,
     add(chest, place(pose.handL)),
     place(pose.elbowL),
-    BODY.upperArm,
-    BODY.forearm,
+    body.upperArm,
+    body.forearm,
   );
   const [elbowR, wristR] = bend(
     shoulderR,
     add(chest, place(pose.handR)),
     place(pose.elbowR),
-    BODY.upperArm,
-    BODY.forearm,
+    body.upperArm,
+    body.forearm,
   );
-  const lift: V3 = [0, BODY.ankle, 0];
+  const lift: V3 = [0, body.ankle, 0];
   const [kneeL, ankleL] = bend(
     hipL,
     add(pose.footL, lift),
     pose.kneeL,
-    BODY.thigh,
-    BODY.shin,
+    body.thigh,
+    body.shin,
   );
   const [kneeR, ankleR] = bend(
     hipR,
     add(pose.footR, lift),
     pose.kneeR,
-    BODY.thigh,
-    BODY.shin,
+    body.thigh,
+    body.shin,
   );
   return {
     pelvis,

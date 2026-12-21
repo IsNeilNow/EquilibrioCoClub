@@ -45,7 +45,7 @@ const punchSounds: PunchSound[] = [
   { korean: "짝!", romanized: "¡PAF!" },
 ];
 
-const MAX_VISIBLE_IMPACTS = 16;
+const maxVisibleImpacts = 16;
 
 export function usePunchInteraction(): PunchInteraction {
   const [impacts, setImpacts] = useState<PunchImpact[]>([]);
@@ -151,7 +151,7 @@ export function usePunchInteraction(): PunchInteraction {
         kind,
       };
       setImpacts((current) => [
-        ...current.slice(-(MAX_VISIBLE_IMPACTS - 1)),
+        ...current.slice(-(maxVisibleImpacts - 1)),
         impact,
       ]);
     },

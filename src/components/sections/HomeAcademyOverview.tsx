@@ -29,7 +29,7 @@ const sinoNumbers = [
 export function HomeAcademyOverview() {
   return (
     <section id="academia" className="academy-overview border-b border-border">
-      <div className="mx-auto max-w-[90rem] px-6 py-20 sm:px-8 sm:py-28 lg:px-10">
+      <div className="mx-auto max-w-[90rem] px-6 py-16 sm:px-8 sm:py-24 lg:px-10">
         <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
           <div>
             <p className="eyebrow">06 — Academia Equilibrio</p>
@@ -49,7 +49,7 @@ export function HomeAcademyOverview() {
             ["Técnicas de brazo", "Bloqueos, golpes y defensas organizados con el material audiovisual disponible en el club.", "/poomsae#tecnicas-academia"],
             ["Técnicas de pie y piso", "Patadas, movilidad y trabajo corporal con enfoque progresivo, deportivo y seguro.", "/poomsae#tecnicas-academia"],
           ].map(([title, detail, href]) => (
-            <a key={title} href={href} className="group bg-background p-6 transition-colors hover:bg-card sm:p-8">
+            <a key={title} href={href} data-card className="group bg-background p-6 transition-colors hover:bg-card sm:p-8">
               <span className="font-display text-xs text-primary">01 / ACADEMIA</span>
               <h3 className="mt-8 text-2xl uppercase transition-colors group-hover:text-primary">{title}</h3>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{detail}</p>
@@ -74,7 +74,7 @@ export function HomeAcademyOverview() {
               ["Nativo", nativeNumbers],
               ["Sino-coreano", sinoNumbers],
             ].map(([title, numbers]) => (
-              <div key={title as string} className="border border-border bg-card/40 p-5">
+              <div key={title as string} data-card className="border border-border bg-card/40 p-5">
                 <h4 className="font-display text-sm uppercase text-primary">{title as string}</h4>
                 <div className="mt-4 grid grid-cols-2 gap-2">
                   {(numbers as string[][]).map(([hangul, romanization, number]) => (

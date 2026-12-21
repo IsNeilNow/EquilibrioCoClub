@@ -78,7 +78,7 @@ export function TechniqueAcademySection() {
         </div>
         <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {techniques[category].map(([title, source], index) => (
-            <article key={title} className="technique-academy__card overflow-hidden border border-border bg-background">
+            <article data-card key={title} className="technique-academy__card overflow-hidden border border-border bg-background">
               <div className="relative aspect-video bg-black">
                 <video
                   className="h-full w-full object-cover"

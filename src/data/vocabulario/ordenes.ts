@@ -19,6 +19,7 @@ export const ordenes: ITermino[] = [
   {
     slug: "kyeong-nye",
     hangul: "경례",
+    hanja: "敬禮",
     romanizacion: "Kyeong-nye",
     significado: "Saludo (reverencia)",
     categoria: "Órdenes",
@@ -34,6 +35,7 @@ export const ordenes: ITermino[] = [
   {
     slug: "junbi",
     hangul: "준비",
+    hanja: "準備",
     romanizacion: "Junbi",
     significado: "Preparados",
     categoria: "Órdenes",
@@ -49,6 +51,7 @@ export const ordenes: ITermino[] = [
   {
     slug: "sijak",
     hangul: "시작",
+    hanja: "始作",
     romanizacion: "Sijak",
     significado: "Comenzar",
     categoria: "Órdenes",
@@ -119,6 +122,7 @@ export const ordenes: ITermino[] = [
   {
     slug: "kyesok",
     hangul: "계속",
+    hanja: "繼續",
     romanizacion: "Kyesok",
     significado: "Continuar",
     categoria: "Órdenes",

@@ -3,12 +3,12 @@ import { useFrame } from "@react-three/fiber";
 import type { Group, Mesh } from "three";
 
 /** Procedural 3D props for the "Dojang y etiqueta" terms, placed next to the mannequin. */
-const FLOOR = -1.7;
-const WHITE = "#f4f1ea";
-const DARK = "#141416";
-const RED = "#c81e1e";
-const BLUE = "#1d4ed8";
-const WOOD = "#b4824e";
+const floor = -1.7;
+const white = "#f4f1ea";
+const dark = "#141416";
+const red = "#c81e1e";
+const blue = "#1d4ed8";
+const wood = "#b4824e";
 
 function Spin({
   children,
@@ -56,39 +56,39 @@ function Box({
 function Dobok() {
   return (
     <group scale={0.85}>
-      <Box args={[0.9, 1, 0.38]} position={[0, 0.5, 0]} color={WHITE} />
+      <Box args={[0.9, 1, 0.38]} position={[0, 0.5, 0]} color={white} />
       <mesh position={[-0.62, 0.78, 0]} rotation={[0, 0, 1.1]} castShadow>
         <cylinderGeometry args={[0.13, 0.16, 0.6, 10]} />
-        <meshStandardMaterial color={WHITE} roughness={0.8} />
+        <meshStandardMaterial color={white} roughness={0.8} />
       </mesh>
       <mesh position={[0.62, 0.78, 0]} rotation={[0, 0, -1.1]} castShadow>
         <cylinderGeometry args={[0.13, 0.16, 0.6, 10]} />
-        <meshStandardMaterial color={WHITE} roughness={0.8} />
+        <meshStandardMaterial color={white} roughness={0.8} />
       </mesh>
       <Box
         args={[0.07, 0.6, 0.02]}
         position={[-0.13, 0.72, 0.2]}
         rotation={[0, 0, -0.45]}
-        color={DARK}
+        color={dark}
       />
       <Box
         args={[0.07, 0.6, 0.02]}
         position={[0.13, 0.72, 0.2]}
         rotation={[0, 0, 0.45]}
-        color={DARK}
+        color={dark}
       />
-      <Box args={[0.94, 0.1, 0.42]} position={[0, 0.08, 0]} color={DARK} />
+      <Box args={[0.94, 0.1, 0.42]} position={[0, 0.08, 0]} color={dark} />
       <Box
         args={[0.36, 0.9, 0.34]}
         position={[-0.22, -0.45, 0]}
-        color={WHITE}
+        color={white}
       />
-      <Box args={[0.36, 0.9, 0.34]} position={[0.22, -0.45, 0]} color={WHITE} />
+      <Box args={[0.36, 0.9, 0.34]} position={[0.22, -0.45, 0]} color={white} />
     </group>
   );
 }
 
-function Belt({ color = DARK }: { color?: string }) {
+function Belt({ color = dark }: { color?: string }) {
   return (
     <group>
       <mesh rotation-x={Math.PI / 2} castShadow>
@@ -124,13 +124,13 @@ function Dojang() {
           key={`${x}${z}`}
           args={[0.58, 0.05, 0.58]}
           position={[x * 0.6, 0.025, z * 0.6]}
-          color={(x + z) % 2 === 0 ? RED : BLUE}
+          color={(x + z) % 2 === 0 ? red : blue}
         />,
       );
   return (
     <group>
       {tiles}
-      <Box args={[1.9, 1.3, 0.06]} position={[0, 0.7, -0.95]} color={WHITE} />
+      <Box args={[1.9, 1.3, 0.06]} position={[0, 0.7, -0.95]} color={white} />
       <Box
         args={[0.6, 0.4, 0.02]}
         position={[-0.45, 0.9, -0.91]}
@@ -138,7 +138,7 @@ function Dojang() {
       />
       <mesh position={[-0.45, 0.9, -0.895]}>
         <circleGeometry args={[0.1, 20]} />
-        <meshStandardMaterial color={RED} />
+        <meshStandardMaterial color={red} />
       </mesh>
       <Box
         args={[0.6, 0.4, 0.02]}
@@ -147,7 +147,7 @@ function Dojang() {
       />
       <mesh position={[0.45, 0.9, -0.895]}>
         <circleGeometry args={[0.1, 20]} />
-        <meshStandardMaterial color={BLUE} />
+        <meshStandardMaterial color={blue} />
       </mesh>
     </group>
   );
@@ -156,11 +156,11 @@ function Dojang() {
 function Plaque({ dan, gold }: { dan: number; gold?: boolean }) {
   return (
     <group>
-      <Box args={[0.7, 0.8, 0.5]} position={[0, 0.4, 0]} color={WOOD} />
+      <Box args={[0.7, 0.8, 0.5]} position={[0, 0.4, 0]} color={wood} />
       <Box
         args={[0.8, 0.06, 0.6]}
         position={[0, 0.83, 0]}
-        color={gold ? "#d4a017" : DARK}
+        color={gold ? "#d4a017" : dark}
       />
       {Array.from({ length: dan }, (_, i) => (
         <Box
@@ -203,8 +203,8 @@ function PoomsaeLines() {
         <mesh key={i} position={[x, 0.03, z]} receiveShadow>
           <boxGeometry args={[w, 0.03, d]} />
           <meshStandardMaterial
-            color={RED}
-            emissive={RED}
+            color={red}
+            emissive={red}
             emissiveIntensity={0.4}
           />
         </mesh>
@@ -219,17 +219,17 @@ function Hogu() {
       <group>
         <mesh scale={[1, 1.2, 0.55]} castShadow>
           <sphereGeometry args={[0.42, 20, 14]} />
-          <meshStandardMaterial color={BLUE} roughness={0.45} />
+          <meshStandardMaterial color={blue} roughness={0.45} />
         </mesh>
         <mesh position={[0, -0.05, 0.24]}>
           <circleGeometry args={[0.16, 24]} />
-          <meshStandardMaterial color={WHITE} />
+          <meshStandardMaterial color={white} />
         </mesh>
         <mesh position={[0, 0.85, 0]} castShadow>
           <sphereGeometry
             args={[0.26, 18, 12, 0, Math.PI * 2, 0, Math.PI * 0.62]}
           />
-          <meshStandardMaterial color={RED} roughness={0.45} />
+          <meshStandardMaterial color={red} roughness={0.45} />
         </mesh>
       </group>
     </Spin>
@@ -261,10 +261,10 @@ function Kyokpa() {
         color={"#9ca3af"}
       />
       <group ref={l} position={[-0.01, 0.62, 0]}>
-        <Box args={[0.6, 0.07, 0.45]} position={[-0.3, 0, 0]} color={WOOD} />
+        <Box args={[0.6, 0.07, 0.45]} position={[-0.3, 0, 0]} color={wood} />
       </group>
       <group ref={r} position={[0.01, 0.62, 0]}>
-        <Box args={[0.6, 0.07, 0.45]} position={[0.3, 0, 0]} color={WOOD} />
+        <Box args={[0.6, 0.07, 0.45]} position={[0.3, 0, 0]} color={wood} />
       </group>
     </group>
   );
@@ -276,13 +276,13 @@ function Thanks() {
       <group>
         <mesh castShadow>
           <torusKnotGeometry args={[0.22, 0.07, 64, 10]} />
-          <meshStandardMaterial color={RED} roughness={0.4} />
+          <meshStandardMaterial color={red} roughness={0.4} />
         </mesh>
         <mesh position={[0, 0.58, 0]} rotation-x={Math.PI / 2}>
           <ringGeometry args={[0.22, 0.28, 32]} />
           <meshStandardMaterial
-            color={WHITE}
-            emissive={RED}
+            color={white}
+            emissive={red}
             emissiveIntensity={0.35}
             side={2}
           />
@@ -292,7 +292,7 @@ function Thanks() {
   );
 }
 
-const PROPS: Record<string, () => React.ReactNode> = {
+const propCatalog: Record<string, () => React.ReactNode> = {
   dojang: () => <Dojang />,
   dobok: () => (
     <Spin speed={0.5} y={0.75}>
@@ -312,13 +312,13 @@ const PROPS: Record<string, () => React.ReactNode> = {
   kamsahamnida: () => <Thanks />,
 };
 
-export const hasDojangProp = (id: string) => id in PROPS;
+export const hasDojangProp = (id: string) => id in propCatalog;
 
 export function DojangProp({ technique }: { technique: string }) {
-  const render = PROPS[technique];
+  const render = propCatalog[technique];
   if (!render) return null;
   return (
-    <group position={[-2.1, FLOOR, -0.9]} scale={1.45}>
+    <group position={[-2.1, floor, -0.9]} scale={1.45}>
       {render()}
     </group>
   );

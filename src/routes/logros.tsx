@@ -71,7 +71,7 @@ const logros: readonly Logro[] = [
 
 function Logros() {
   return (
-    <div className="archive-art-page archive-art-page--achievements mx-auto max-w-[90rem] px-6 py-16 sm:px-8 sm:py-20 lg:px-10">
+    <div className="archive-art-page archive-art-page--achievements mx-auto max-w-[90rem] px-6 py-16 sm:px-8 sm:py-24 lg:px-10">
       <AntiqueArtRails />
       <p className="eyebrow reveal">Experiencia · Trayectoria · Logros</p>
       <h1 className="reveal mt-4 text-5xl uppercase leading-[0.95]">
@@ -84,7 +84,7 @@ function Logros() {
 
       <div className="mt-12 grid gap-px border border-border bg-border md:grid-cols-2">
         {logros.map((logro) => (
-          <article
+          <article data-card
             key={logro.numero}
             className="group bg-background p-6 transition-colors duration-300 hover:bg-card sm:p-8"
           >
