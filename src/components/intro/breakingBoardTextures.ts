@@ -68,7 +68,11 @@ export function createBoardGeometry(
   return geometry;
 }
 
+const inkEmblems = new WeakMap<HTMLImageElement, HTMLCanvasElement>();
+
 function createInkEmblem(image: HTMLImageElement) {
+  const cached = inkEmblems.get(image);
+  if (cached) return cached;
   const canvas = document.createElement("canvas");
   canvas.width = image.naturalWidth;
   canvas.height = image.naturalHeight;
@@ -93,6 +97,7 @@ function createInkEmblem(image: HTMLImageElement) {
   }
 
   context.putImageData(pixels, 0, 0);
+  inkEmblems.set(image, canvas);
   return canvas;
 }
 
@@ -102,7 +107,7 @@ export function createBoardTexture(
   height: number,
 ) {
   const canvas = document.createElement("canvas");
-  canvas.width = 1800;
+  canvas.width = 1280;
   canvas.height = Math.round(canvas.width / (width / height));
   const context = canvas.getContext("2d");
   if (!context) {
@@ -196,7 +201,8 @@ export function createBoardTexture(
 
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
-  texture.anisotropy = 8;
+  texture.generateMipmaps = false;
+  texture.minFilter = THREE.LinearFilter;
   return texture;
 }
 

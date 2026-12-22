@@ -294,28 +294,19 @@ function Board({ brokenAt }: { brokenAt: number | null }) {
         position={[-4, 6, 9]}
         intensity={3.8}
         color="#ffe2bd"
-        castShadow
       />
       <pointLight position={[5, -2, 5]} intensity={12} color="#d27335" />
-      <mesh position={[0, 0, -0.5]} receiveShadow>
-        <planeGeometry args={[boardWidth * 2, boardHeight * 2]} />
-        <shadowMaterial transparent opacity={0.3} />
-      </mesh>
       <group ref={board}>
         <group ref={leftPiece}>
           <mesh
             geometry={leftGeometry}
             material={[materials.face, materials.edge]}
-            castShadow
-            receiveShadow
           />
         </group>
         <group ref={rightPiece}>
           <mesh
             geometry={rightGeometry}
             material={[materials.face, materials.edge]}
-            castShadow
-            receiveShadow
           />
         </group>
       </group>
@@ -330,7 +321,6 @@ function Board({ brokenAt }: { brokenAt: number | null }) {
           position={[splinter.x, splinter.y, splinter.z]}
           scale={[splinter.scale, splinter.scale * 2.4, splinter.scale * 0.55]}
           visible={false}
-          castShadow
         />
       ))}
       <points ref={dustRef} geometry={dustGeometry} visible={brokenAt !== null}>
@@ -352,10 +342,9 @@ export function BreakingBoardScene({
   return (
     <Canvas
       aria-hidden="true"
-      dpr={[1, 1.5]}
+      dpr={[1, 1.25]}
       camera={{ fov: 36, position: [0, 0, 10] }}
       eventSource={eventSource}
-      shadows
       gl={{ alpha: true, antialias: true }}
       className="breaking-board-intro__canvas"
     >
