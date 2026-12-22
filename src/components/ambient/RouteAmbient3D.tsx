@@ -1,5 +1,4 @@
 import { Canvas } from "@react-three/fiber";
-import { useEffect, useState } from "react";
 import { useLightTheme } from "@/hooks/useLightTheme";
 import { ambientScene, ambientSceneFor, type AmbientScene } from "./ambientScenes";
 import { CraneFlock } from "./creatures/CraneFlock";
@@ -28,32 +27,15 @@ function FeaturedCreature({ scene, light }: { scene: AmbientScene; light: boolea
   }
 }
 
-function useHomeSection(pathname: string) {
-  const [section, setSection] = useState("");
-  useEffect(() => {
-    setSection("");
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.find((entry) => entry.isIntersecting);
-        if (visible) setSection((visible.target as HTMLElement).dataset.homeScene ?? "");
-      },
-      { rootMargin: "-50% 0px -49% 0px" },
-    );
-    document.querySelectorAll(".home-experience [data-home-scene]").forEach((node) => observer.observe(node));
-    return () => observer.disconnect();
-  }, [pathname]);
-  return section;
-}
-
 export function RouteAmbient3D({ pathname }: { pathname: string }) {
   const light = useLightTheme();
-  const scene = ambientSceneFor(pathname, useHomeSection(pathname));
+  const scene = ambientSceneFor(pathname);
 
   return (
     <Canvas
       resize={{ offsetSize: true }}
       frameloop="demand"
-      dpr={1}
+      dpr={0.75}
       camera={{ position: [0, 0, 9], fov: 50 }}
       gl={{ antialias: false, alpha: false, powerPreference: "low-power" }}
     >

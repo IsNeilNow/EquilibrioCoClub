@@ -1,4 +1,4 @@
-import type { CSSProperties, RefObject } from "react";
+import { useState, type CSSProperties, type RefObject } from "react";
 import { PunchBagDeformation } from "@/components/intro/PunchBagDeformation";
 import type { PunchImpact } from "@/features/punch-interaction/hooks/usePunchInteraction";
 
@@ -13,9 +13,12 @@ export function PunchInteractionLayer({
   cursorRef,
   onImpactEnd,
 }: PunchInteractionLayerProps) {
+  const [hasPunched, setHasPunched] = useState(false);
+  if (!hasPunched && impacts.length > 0) setHasPunched(true);
+
   return (
     <>
-      {impacts.length > 0 && <PunchBagDeformation impacts={impacts} />}
+      {hasPunched && <PunchBagDeformation impacts={impacts} />}
       <div ref={cursorRef} className="site-punch-cursor" aria-hidden="true">
         <svg
           viewBox="0 0 128 112"

@@ -1,6 +1,6 @@
 import { useLocation } from "@tanstack/react-router";
 import { lazy, Suspense } from "react";
-import { useIdleReady } from "@/hooks/useIdleReady";
+import { useIdleReady, useIntroFinished } from "@/hooks/useIdleReady";
 import { useCardReveal } from "@/hooks/useCardReveal";
 import { useInteractiveCards } from "@/hooks/useInteractiveCards";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
@@ -9,7 +9,9 @@ const RouteAmbient3D = lazy(() => import("@/components/ambient/RouteAmbient3D").
 
 export function RouteExperience({ children }: { children: React.ReactNode }) {
   const pathname = useLocation({ select: (location) => location.pathname });
-  const ambientReady = useIdleReady();
+  const idle = useIdleReady();
+  const introFinished = useIntroFinished();
+  const ambientReady = idle && introFinished;
   useScrollReveal(pathname);
   useInteractiveCards();
   useCardReveal(pathname);

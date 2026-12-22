@@ -148,12 +148,13 @@ export function PunchBagDeformation({
   impacts: PunchSurfaceImpact[];
 }) {
   return (
-    <div className="site-punch-canvas-wrap" aria-hidden="true">
+    <div className="site-punch-canvas-wrap" aria-hidden="true" style={{ visibility: impacts.length ? "visible" : "hidden" }}>
       <Canvas
         className="site-punch-canvas"
         camera={{ position: [0, 0, 5], fov: 50 }}
         gl={{ alpha: true, antialias: true }}
         dpr={[1, 1.5]}
+        frameloop={impacts.length ? "always" : "never"}
       >
         <DeformableSurface impacts={impacts} />
       </Canvas>

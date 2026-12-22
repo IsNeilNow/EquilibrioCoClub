@@ -13,3 +13,21 @@ export function useIdleReady(timeout = 1200) {
   }, [timeout]);
   return ready;
 }
+
+/** Se vuelve `true` cuando ya no hay intro en pantalla, para no competir con su escena 3D. */
+export function useIntroFinished(selector = ".app-content--intro") {
+  const [finished, setFinished] = useState(false);
+  useEffect(() => {
+    if (!document.querySelector(selector)) {
+      setFinished(true);
+      return;
+    }
+    const id = window.setInterval(() => {
+      if (document.querySelector(selector)) return;
+      window.clearInterval(id);
+      setFinished(true);
+    }, 400);
+    return () => window.clearInterval(id);
+  }, [selector]);
+  return finished;
+}

@@ -13,7 +13,11 @@ const degrees = Math.PI / 180;
 function toVector(lat: number, lon: number, radius = 1) {
   const phi = lat * degrees;
   const lambda = lon * degrees;
-  return new THREE.Vector3(Math.cos(phi) * Math.sin(lambda), Math.sin(phi), Math.cos(phi) * Math.cos(lambda)).multiplyScalar(radius);
+  return new THREE.Vector3(
+    Math.cos(phi) * Math.sin(lambda),
+    Math.sin(phi),
+    Math.cos(phi) * Math.cos(lambda),
+  ).multiplyScalar(radius);
 }
 
 function placeVector(id: PlaceId, radius = 1) {
@@ -26,7 +30,11 @@ function insidePolygon(lon: number, lat: number, polygon: [number, number][]) {
   for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i++) {
     const [xi, yi] = polygon[i]!;
     const [xj, yj] = polygon[j]!;
-    if (yi > lat !== yj > lat && lon < ((xj - xi) * (lat - yi)) / (yj - yi) + xi) inside = !inside;
+    if (
+      yi > lat !== yj > lat &&
+      lon < ((xj - xi) * (lat - yi)) / (yj - yi) + xi
+    )
+      inside = !inside;
   }
   return inside;
 }
@@ -42,8 +50,18 @@ function landGeometry() {
     }
   }
   const geometry = new THREE.BufferGeometry();
-  geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+  geometry.setAttribute(
+    "position",
+    new THREE.Float32BufferAttribute(positions, 3),
+  );
   return geometry;
+}
+
+let landCache: THREE.BufferGeometry | null = null;
+
+function sharedLand() {
+  landCache ??= landGeometry();
+  return landCache;
 }
 
 function arcPoints(from: THREE.Vector3, to: THREE.Vector3) {
@@ -68,10 +86,16 @@ function arcPoints(from: THREE.Vector3, to: THREE.Vector3) {
 function focusOf({ places, routes }: GlobeFocus) {
   const ids = [...places, ...routes.flat()];
   const vectors = ids.map((id) => placeVector(id));
-  const center = vectors.reduce((sum, vector) => sum.add(vector), new THREE.Vector3());
+  const center = vectors.reduce(
+    (sum, vector) => sum.add(vector),
+    new THREE.Vector3(),
+  );
   if (center.lengthSq() < 1e-6) center.set(0, 0, 1);
   center.normalize();
-  const spread = Math.max(0, ...vectors.map((vector) => vector.angleTo(center)));
+  const spread = Math.max(
+    0,
+    ...vectors.map((vector) => vector.angleTo(center)),
+  );
   return {
     lat: Math.asin(center.y),
     lon: Math.atan2(center.x, center.z),
@@ -79,21 +103,50 @@ function focusOf({ places, routes }: GlobeFocus) {
   };
 }
 
-function Route({ from, to, started, color }: { from: PlaceId; to: PlaceId; started: number; color: string }) {
+function Route({
+  from,
+  to,
+  started,
+  color,
+}: {
+  from: PlaceId;
+  to: PlaceId;
+  started: number;
+  color: string;
+}) {
   const { line, plane } = useMemo(() => {
-    const geometry = new THREE.BufferGeometry().setFromPoints(arcPoints(placeVector(from), placeVector(to)));
+    const geometry = new THREE.BufferGeometry().setFromPoints(
+      arcPoints(placeVector(from), placeVector(to)),
+    );
     geometry.setDrawRange(0, 0);
-    const material = new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.95 });
-    return { line: new THREE.Line(geometry, material), plane: new THREE.Group() };
+    const material = new THREE.LineBasicMaterial({
+      color,
+      transparent: true,
+      opacity: 0.95,
+    });
+    return {
+      line: new THREE.Line(geometry, material),
+      plane: new THREE.Group(),
+    };
   }, [from, to, color]);
-  const points = useMemo(() => arcPoints(placeVector(from), placeVector(to)), [from, to]);
-  useEffect(() => () => {
-    line.geometry.dispose();
-    (line.material as THREE.Material).dispose();
-  }, [line]);
+  const points = useMemo(
+    () => arcPoints(placeVector(from), placeVector(to)),
+    [from, to],
+  );
+  useEffect(
+    () => () => {
+      line.geometry.dispose();
+      (line.material as THREE.Material).dispose();
+    },
+    [line],
+  );
 
   useFrame(({ clock }) => {
-    const progress = THREE.MathUtils.clamp((clock.elapsedTime - started) / flightSeconds, 0, 1);
+    const progress = THREE.MathUtils.clamp(
+      (clock.elapsedTime - started) / flightSeconds,
+      0,
+      1,
+    );
     const eased = 1 - Math.pow(1 - progress, 3);
     const index = Math.round(eased * arcSegments);
     line.geometry.setDrawRange(0, index + 1);
@@ -121,13 +174,24 @@ function Route({ from, to, started, color }: { from: PlaceId; to: PlaceId; start
   );
 }
 
-function Pin({ id, color, delay }: { id: PlaceId; color: string; delay: number }) {
+function Pin({
+  id,
+  color,
+  delay,
+}: {
+  id: PlaceId;
+  color: string;
+  delay: number;
+}) {
   const ring = useRef<THREE.Mesh>(null);
   const { position, quaternion } = useMemo(() => {
     const normal = placeVector(id).normalize();
     return {
       position: normal.clone().multiplyScalar(1.012),
-      quaternion: new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), normal),
+      quaternion: new THREE.Quaternion().setFromUnitVectors(
+        new THREE.Vector3(0, 0, 1),
+        normal,
+      ),
     };
   }, [id]);
   useFrame(({ clock }) => {
@@ -160,16 +224,18 @@ function Globe({ focus, light }: { focus: GlobeFocus; light: boolean }) {
   const view = useRef({ lat: 0.6, lon: 2.2, distance: 3.6 });
   const [started, setStarted] = useState(0);
   const { camera, clock } = useThree();
-  const land = useMemo(landGeometry, []);
+  const land = useMemo(sharedLand, []);
   const target = useMemo(() => focusOf(focus), [focus]);
-  useEffect(() => () => land.dispose(), [land]);
   useEffect(() => setStarted(clock.elapsedTime + 0.35), [focus, clock]);
 
   useFrame((state, frameDelta) => {
     const delta = Math.min(frameDelta, 1 / 20);
     const ease = 1 - Math.exp(-delta * 2.6);
     const current = view.current;
-    const lonTurn = Math.atan2(Math.sin(target.lon - current.lon), Math.cos(target.lon - current.lon));
+    const lonTurn = Math.atan2(
+      Math.sin(target.lon - current.lon),
+      Math.cos(target.lon - current.lon),
+    );
     current.lon += lonTurn * ease;
     current.lat += (target.lat - current.lat) * ease;
     current.distance += (target.distance - current.distance) * ease;
@@ -189,13 +255,28 @@ function Globe({ focus, light }: { focus: GlobeFocus; light: boolean }) {
       <group ref={spin}>
         <mesh>
           <sphereGeometry args={[1, 64, 48]} />
-          <meshStandardMaterial color={light ? "#e6dccb" : "#121820"} roughness={0.9} />
+          <meshStandardMaterial
+            color={light ? "#e6dccb" : "#121820"}
+            roughness={0.9}
+          />
         </mesh>
         <points geometry={land}>
-          <pointsMaterial color={light ? "#6b5a45" : "#c9b48f"} size={0.012} sizeAttenuation transparent opacity={0.9} />
+          <pointsMaterial
+            color={light ? "#6b5a45" : "#c9b48f"}
+            size={0.012}
+            sizeAttenuation
+            transparent
+            opacity={0.9}
+          />
         </points>
         {focus.routes.map(([from, to], index) => (
-          <Route key={`${from}-${to}-${started}`} from={from} to={to} started={started + index * 0.18} color={routeColor} />
+          <Route
+            key={`${from}-${to}-${started}`}
+            from={from}
+            to={to}
+            started={started + index * 0.18}
+            color={routeColor}
+          />
         ))}
         {pins.map((id, index) => (
           <Pin key={id} id={id} color={pinColor} delay={index * 0.4} />
@@ -209,31 +290,55 @@ export default function TimelineGlobe({ focus }: { focus: GlobeFocus }) {
   const light = useLightTheme();
   const host = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
+  const [mounted, setMounted] = useState(false);
   useEffect(() => {
     const node = host.current;
     if (!node) return;
-    const observer = new IntersectionObserver(([entry]) => setVisible(Boolean(entry?.isIntersecting)));
-    observer.observe(node);
-    return () => observer.disconnect();
+    const onScreen = new IntersectionObserver(([entry]) =>
+      setVisible(Boolean(entry?.isIntersecting)),
+    );
+    const near = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) setMounted(true);
+      },
+      { rootMargin: "80% 0px" },
+    );
+    onScreen.observe(node);
+    near.observe(node);
+    return () => {
+      onScreen.disconnect();
+      near.disconnect();
+    };
   }, []);
 
   return (
     <div ref={host} className="timeline-globe" aria-hidden="true">
-      <Canvas
-        dpr={[1, 1.75]}
-        frameloop={visible ? "always" : "never"}
-        camera={{ position: [0, 0, 3.6], fov: 34 }}
-        resize={{ offsetSize: true }}
-        gl={{ alpha: true, antialias: true }}
-      >
-        <ambientLight intensity={light ? 1.4 : 0.7} />
-        <directionalLight position={[-3, 2, 4]} intensity={light ? 1.2 : 2.2} color="#ffe6c4" />
-        <mesh scale={1.06}>
-          <sphereGeometry args={[1, 48, 32]} />
-          <meshBasicMaterial color={light ? "#b3261e" : "#ff6a4d"} transparent opacity={0.07} side={THREE.BackSide} />
-        </mesh>
-        <Globe focus={focus} light={light} />
-      </Canvas>
+      {mounted && (
+        <Canvas
+          dpr={[1, 1.75]}
+          frameloop={visible ? "always" : "never"}
+          camera={{ position: [0, 0, 3.6], fov: 34 }}
+          resize={{ offsetSize: true }}
+          gl={{ alpha: true, antialias: true }}
+        >
+          <ambientLight intensity={light ? 1.4 : 0.7} />
+          <directionalLight
+            position={[-3, 2, 4]}
+            intensity={light ? 1.2 : 2.2}
+            color="#ffe6c4"
+          />
+          <mesh scale={1.06}>
+            <sphereGeometry args={[1, 48, 32]} />
+            <meshBasicMaterial
+              color={light ? "#b3261e" : "#ff6a4d"}
+              transparent
+              opacity={0.07}
+              side={THREE.BackSide}
+            />
+          </mesh>
+          <Globe focus={focus} light={light} />
+        </Canvas>
+      )}
     </div>
   );
 }

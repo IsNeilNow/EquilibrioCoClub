@@ -8,12 +8,10 @@ export const ambientScene = {
 
 export type AmbientScene = (typeof ambientScene)[keyof typeof ambientScene];
 
-export function ambientSceneFor(pathname: string, homeSection: string): AmbientScene {
+export function ambientSceneFor(pathname: string): AmbientScene {
   if (pathname.includes("/fundacion")) return ambientScene.foundation;
   if (pathname.includes("/vocabulario")) return ambientScene.vocabulary;
   if (pathname.includes("/poomsae")) return ambientScene.poomsae;
   if (pathname.includes("/logros")) return ambientScene.achievements;
-  if (homeSection === "history") return ambientScene.foundation;
-  if (homeSection === "world") return ambientScene.achievements;
   return ambientScene.home;
 }

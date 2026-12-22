@@ -260,7 +260,15 @@ export function TechniqueScene3D({
 }) {
   const [mounted, setMounted] = useState(false);
   const [visible, setVisible] = useState(!compact);
+  const [onScreen, setOnScreen] = useState(true);
   const host = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const node = host.current;
+    if (!node) return;
+    const observer = new IntersectionObserver(([entry]) => setOnScreen(Boolean(entry?.isIntersecting)));
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
   useEffect(() => {
     setMounted(true);
     const node = host.current;
@@ -286,6 +294,7 @@ export function TechniqueScene3D({
       {mounted && visible && (
         <Canvas
           dpr={compact ? 1 : [1, 1.5]}
+          frameloop={onScreen ? "always" : "never"}
           shadows
           camera={{
             position: compact ? [4.8, 3.2, 6.6] : [5.2, 3.5, 7.2],
